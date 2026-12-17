@@ -5,7 +5,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const canMove = () => !reduced.matches && !document.documentElement.classList.contains('home-motion-off');
   const active = new Map();
-  const selector = '.featured-folder, .project-folder, .question-card, .home-chapter .chapter-intro, .home-ai .chapter-intro, .path-stops > li, .method-readings > a, .ai-notes > article, .quiet-note';
+  const selector = '.featured-folder, .project-folder, .tool-folder, .question-card, .home-chapter .chapter-intro, .home-ai .chapter-intro, .path-stops > li, .method-readings > a, .ai-notes > article, .quiet-note';
   const targets = [...shell.querySelectorAll(selector)];
   const cancelAll = () => {
     [...active.values()].forEach(animation => animation.cancel());
