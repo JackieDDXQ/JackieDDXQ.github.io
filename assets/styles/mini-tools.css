@@ -272,6 +272,8 @@
   height: 100%;
   border-radius: 99px;
   background: linear-gradient(90deg, #34d399, #10b981);
+  transform-origin: left;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .mini-week-dots {
@@ -382,6 +384,7 @@
   background: #f3effa;
   border: 1px solid #e4dcf0;
   transform: rotate(3deg);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .mini-loomish-front {
@@ -395,6 +398,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s;
 }
 
 .mini-loomish-art {
@@ -553,8 +557,10 @@ body.tool-case-page {
   display: flex;
   justify-content: space-between;
   gap: 14px;
-  padding-top: 10px;
+  padding: 10px 8px 4px;
+  margin: 0 -8px;
   border-top: 1px solid #18212618;
+  border-radius: 10px;
   font-size: 12px;
 }
 
@@ -680,6 +686,7 @@ body.tool-case-page {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
   color: #111827;
   font-size: 11px;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s;
 }
 
 .phone-notch {
@@ -1011,6 +1018,7 @@ body.tool-case-page {
 
 .mf-metric-grid > div {
   background: #f8fafc;
+  border: 1px solid transparent;
   border-radius: 8px;
   padding: 6px 8px;
 }
@@ -1473,18 +1481,434 @@ body.tool-case-page {
   }
 }
 
+.tool-case-loomish .phone-stage-item.is-highlighted {
+  border-color: #b19fd4;
+  box-shadow: 0 18px 36px rgba(98, 78, 138, 0.15);
+}
+
+/* Tactile hover & dwell choreography across mini-tool pages and shelf previews */
+.tool-status-card,
+.tool-status-card dl > div,
+.tool-status-note,
+.decision-card,
+.decision-kicker,
+.decision-delta,
+.tool-notes summary,
+.tool-breadcrumb a,
+.tool-bottom-nav a,
+.mf-card,
+.mf-hero-card,
+.mf-progress-bar i,
+.mf-ring,
+.mf-box-intake,
+.mf-box-burn,
+.mf-macro-track i,
+.mf-body-3 > div,
+.mf-metric-grid > div,
+.mf-pill-btn,
+.mf-repeat-pill,
+.lm-deck-back,
+.lm-deck-front,
+.lm-swatches span,
+.lm-cat-card,
+.lm-card,
+.lm-share-hero,
+.lm-peach-btn,
+.lm-tabs span.is-on,
+.lm-bento-3 > div {
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s, border-color 0.3s, background-color 0.3s, color 0.3s, opacity 0.3s;
+}
+
+.tool-status-dot {
+  animation: toolOnlinePulse 3.4s ease-in-out infinite;
+}
+
+.screen-tabs button.is-hovered:not([aria-pressed="true"]) {
+  background: #f5f9f8;
+  color: #1f332c;
+}
+
+.tool-case-loomish .screen-tabs button.is-hovered:not([aria-pressed="true"]) {
+  background: #f8f6fc;
+  color: #362f42;
+}
+
+.lm-list-hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.lm-list-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.65) 50%, transparent 78%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+
+.tool-notes details[open] p,
+.tool-notes details[open] ul {
+  animation: toolNoteFade 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Hover / dwell responses on fine-pointer desktop and keyboard focus */
+@media (hover: hover) and (pointer: fine) {
+  .tool-folder:hover .mini-myfitness-track i,
+  .tool-folder:focus-within .mini-myfitness-track i {
+    animation: mfBarReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .tool-folder:hover .mini-loomish-back,
+  .tool-folder:focus-within .mini-loomish-back {
+    transform: rotate(5.5deg) translate(4px, -2px);
+  }
+
+  .tool-folder:hover .mini-loomish-front,
+  .tool-folder:focus-within .mini-loomish-front {
+    transform: translateY(-2px) rotate(-1deg);
+    box-shadow: 0 12px 22px rgba(130, 114, 158, 0.2);
+  }
+
+  .tool-breadcrumb a:hover,
+  .tool-bottom-nav a:hover {
+    color: #182126;
+    border-bottom-color: #4f7766;
+  }
+
+  .screen-tabs button:hover:not([aria-pressed="true"]) {
+    background: #ffffff99;
+    color: #182126;
+  }
+
+  .tool-status-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px #354b6616;
+  }
+
+  .tool-status-card:hover .tool-status-note {
+    background: #ffffffcc;
+  }
+
+  .tool-status-card dl > div:hover {
+    background: rgba(255, 255, 255, 0.42);
+  }
+
+  .phone-gallery:has(.phone-stage-item:hover) .phone-stage-item:not(:hover) {
+    opacity: 0.84;
+    transform: none;
+    border-color: #fff;
+    box-shadow: 0 12px 26px #354b660a;
+  }
+
+  .phone-stage-item:hover,
+  .phone-stage-item:focus-within {
+    transform: translateY(-6px);
+    border-color: #84b4a0;
+    box-shadow: 0 22px 42px #26483b1c;
+    opacity: 1;
+  }
+
+  .tool-case-loomish .phone-stage-item:hover,
+  .tool-case-loomish .phone-stage-item:focus-within {
+    border-color: #b19fd4;
+    box-shadow: 0 22px 42px rgba(92, 72, 134, 0.17);
+  }
+
+  .phone-stage-item:hover .phone-frame,
+  .phone-stage-item:focus-within .phone-frame {
+    transform: translateY(-4px) scale(1.012);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.65), 0 14px 26px rgba(20, 32, 42, 0.12);
+  }
+
+  /* MyFitness interactive internal UI states on hover / dwell */
+  .phone-stage-item:hover .mf-progress-bar i,
+  .phone-stage-item:focus-within .mf-progress-bar i,
+  .phone-stage-item.is-just-selected .mf-progress-bar i {
+    animation: mfBarReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .phone-stage-item:hover .mini-week-dots span.is-on,
+  .phone-stage-item:focus-within .mini-week-dots span.is-on,
+  .phone-stage-item.is-just-selected .mini-week-dots span.is-on {
+    animation: mfDotPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .phone-stage-item:hover .mini-week-dots span.is-on:nth-of-type(3),
+  .phone-stage-item:focus-within .mini-week-dots span.is-on:nth-of-type(3) {
+    animation-delay: 0.08s;
+  }
+
+  .phone-stage-item:hover .mini-week-dots span.is-on:nth-of-type(5),
+  .phone-stage-item:focus-within .mini-week-dots span.is-on:nth-of-type(5) {
+    animation-delay: 0.16s;
+  }
+
+  .phone-stage-item:hover .mf-pill-btn,
+  .phone-stage-item:focus-within .mf-pill-btn {
+    background: rgba(110, 231, 183, 0.28);
+  }
+
+  .phone-stage-item:hover .mf-repeat-pill,
+  .phone-stage-item:focus-within .mf-repeat-pill,
+  .phone-stage-item.is-just-selected .mf-repeat-pill {
+    box-shadow: 0 0 0 4px rgba(110, 231, 183, 0.26);
+    transform: translateY(-1px);
+  }
+
+  .phone-stage-item:hover .mf-ring,
+  .phone-stage-item:focus-within .mf-ring {
+    transform: scale(1.06) rotate(10deg);
+    box-shadow: 0 6px 14px rgba(16, 185, 129, 0.22);
+  }
+
+  .phone-stage-item:hover .mf-ring span,
+  .phone-stage-item:focus-within .mf-ring span {
+    transform: rotate(-10deg);
+    display: grid;
+  }
+
+  .phone-stage-item:hover .mf-macro-track i,
+  .phone-stage-item:focus-within .mf-macro-track i,
+  .phone-stage-item.is-just-selected .mf-macro-track i {
+    transform-origin: left;
+    animation: mfBarReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .phone-stage-item:hover .mf-macro:nth-of-type(3) .mf-macro-track i { animation-delay: 0.08s; }
+  .phone-stage-item:hover .mf-macro:nth-of-type(4) .mf-macro-track i { animation-delay: 0.16s; }
+
+  .phone-stage-item:hover .mf-box-intake { transform: translateY(-2px); }
+  .phone-stage-item:hover .mf-box-burn { transform: translateY(-2px); transition-delay: 0.05s; }
+
+  .phone-stage-item:hover .mf-body-3 > div {
+    transform: translateY(-2px);
+  }
+  .phone-stage-item:hover .mf-body-3 > div:nth-child(2) { transition-delay: 0.05s; }
+  .phone-stage-item:hover .mf-body-3 > div:nth-child(3) { transition-delay: 0.1s; }
+
+  .phone-stage-item:hover .mf-metric-grid > div {
+    border: 1px solid #d4ebe1;
+    background: #ffffff;
+  }
+  .mf-metric-grid > div:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.12);
+  }
+
+  .phone-stage-item:hover .mf-card {
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+  }
+  .mf-card:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Loomish interactive internal UI states on hover / dwell */
+  .phone-stage-item:hover .lm-deck-back,
+  .phone-stage-item:focus-within .lm-deck-back,
+  .phone-stage-item.is-just-selected .lm-deck-back {
+    transform: rotate(6.2deg) translate(7px, -4px);
+  }
+
+  .phone-stage-item:hover .lm-deck-front,
+  .phone-stage-item:focus-within .lm-deck-front,
+  .phone-stage-item.is-just-selected .lm-deck-front {
+    transform: translateY(-3px) rotate(-1.2deg);
+    box-shadow: 0 14px 26px rgba(138, 120, 172, 0.24);
+  }
+
+  .phone-stage-item:hover .lm-bento-3 > div {
+    transform: translateY(-2px);
+    border-color: #dfd4f2;
+  }
+  .phone-stage-item:hover .lm-bento-3 > div:nth-child(2) { transition-delay: 0.05s; }
+  .phone-stage-item:hover .lm-bento-3 > div:nth-child(3) { transition-delay: 0.1s; }
+
+  .phone-stage-item:hover .lm-swatches span,
+  .phone-stage-item:focus-within .lm-swatches span {
+    transform: translateY(-3px) scale(1.12);
+  }
+  .phone-stage-item:hover .lm-swatches span:nth-child(2) { transition-delay: 0.04s; }
+  .phone-stage-item:hover .lm-swatches span:nth-child(3) { transition-delay: 0.08s; }
+  .phone-stage-item:hover .lm-swatches span:nth-child(4) { transition-delay: 0.12s; }
+  .phone-stage-item:hover .lm-swatches span:nth-child(5) { transition-delay: 0.16s; }
+
+  .phone-stage-item:hover .lm-cat-card {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 14px rgba(130, 114, 158, 0.12);
+  }
+  .phone-stage-item:hover .lm-cat-card:nth-of-type(3) { transition-delay: 0.05s; }
+  .phone-stage-item:hover .lm-cat-card:nth-of-type(4) { transition-delay: 0.1s; }
+  .lm-cat-card:hover {
+    transform: translate(3px, -3px) !important;
+  }
+
+  .phone-stage-item:hover .lm-peach-btn,
+  .phone-stage-item:focus-within .lm-peach-btn {
+    transform: translateY(-1px) scale(1.04);
+    box-shadow: 0 6px 14px rgba(245, 154, 98, 0.42);
+  }
+
+  .phone-stage-item:hover .lm-card {
+    box-shadow: 0 8px 18px rgba(154, 140, 182, 0.16);
+  }
+  .lm-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .phone-stage-item:hover .lm-list-hero::after,
+  .phone-stage-item:focus-within .lm-list-hero::after,
+  .phone-stage-item.is-just-selected .lm-list-hero::after {
+    animation: lmSheenSweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .phone-stage-item:hover .lm-tabs span.is-on {
+    box-shadow: 0 4px 10px rgba(154, 140, 182, 0.24);
+  }
+
+  /* Decision cards & FAQ hover feedback */
+  .decision-card:hover,
+  .decision-card:focus-within {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 34px #354b6616;
+    border-color: #9dc2b1;
+  }
+
+  .tool-case-loomish .decision-card:hover,
+  .tool-case-loomish .decision-card:focus-within {
+    border-color: #c2b3dc;
+  }
+
+  .decision-card:hover .decision-kicker {
+    color: #364e4b;
+  }
+
+  .decision-card:hover .decision-delta {
+    border-top-color: #18212628;
+    color: #204637;
+  }
+
+  .tool-case-loomish .decision-card:hover .decision-delta {
+    color: #463a62;
+  }
+
+  .tool-notes summary:hover {
+    color: #224437;
+    transform: translateX(4px);
+  }
+
+  .tool-case-loomish .tool-notes summary:hover {
+    color: #483966;
+  }
+}
+
+@keyframes toolOnlinePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.38);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(16, 185, 129, 0);
+  }
+}
+
+@keyframes mfBarReveal {
+  from {
+    transform: scaleX(0.32);
+    opacity: 0.75;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes mfDotPop {
+  0% {
+    transform: scale(0.88);
+  }
+  55% {
+    transform: scale(1.16);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes lmSheenSweep {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(130%);
+  }
+}
+
+@keyframes toolNoteFade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tool-folder,
   .tool-mini-phone,
+  .mini-myfitness-track i,
+  .mini-loomish-back,
+  .mini-loomish-front,
   .phone-stage-item,
-  .screen-tabs button {
+  .phone-frame,
+  .screen-tabs button,
+  .tool-status-card,
+  .tool-status-card dl > div,
+  .tool-status-note,
+  .decision-card,
+  .decision-kicker,
+  .decision-delta,
+  .tool-notes summary,
+  .mf-card,
+  .mf-hero-card,
+  .mf-progress-bar i,
+  .mf-ring,
+  .mf-box-intake,
+  .mf-box-burn,
+  .mf-macro-track i,
+  .mf-body-3 > div,
+  .mf-metric-grid > div,
+  .mf-pill-btn,
+  .mf-repeat-pill,
+  .lm-deck-back,
+  .lm-deck-front,
+  .lm-swatches span,
+  .lm-cat-card,
+  .lm-card,
+  .lm-peach-btn,
+  .lm-bento-3 > div {
     transition: none !important;
+    animation: none !important;
+  }
+  .tool-status-dot,
+  .lm-list-hero::after,
+  .tool-notes details[open] p,
+  .tool-notes details[open] ul {
+    animation: none !important;
   }
   .tool-folder:hover,
   .tool-folder:focus-within,
   .tool-folder:hover .tool-mini-phone,
   .tool-folder:focus-within .tool-mini-phone,
-  .phone-stage-item.is-highlighted {
+  .phone-stage-item.is-highlighted,
+  .phone-stage-item:hover,
+  .phone-stage-item:focus-within,
+  .phone-stage-item:hover .phone-frame,
+  .decision-card:hover,
+  .decision-card:focus-within,
+  .tool-status-card:hover,
+  .tool-notes summary:hover {
     transform: none !important;
   }
 }
@@ -1492,6 +1916,8 @@ body.tool-case-page {
 .home-motion-off .tool-folder:hover,
 .home-motion-off .tool-folder:focus-within,
 .home-motion-off .tool-folder:hover .tool-mini-phone,
-.home-motion-off .tool-folder:focus-within .tool-mini-phone {
+.home-motion-off .tool-folder:focus-within .tool-mini-phone,
+.home-motion-off .phone-stage-item:hover,
+.home-motion-off .decision-card:hover {
   transform: none !important;
 }
