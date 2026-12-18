@@ -318,9 +318,12 @@
     [mapCenter].forEach((node, index) => animate(node, [
       {opacity: 0, translate: '0 14px'}, {opacity: 1, translate: '0 0'}
     ], {duration: 750, delay: index * 65, fill: 'backwards', easing: 'cubic-bezier(.22,1,.36,1)'}));
+    const identityBaseDelay = mobile.matches ? 160 : 650;
+    const identityDuration = mobile.matches ? 550 : 850;
+    const identityStep = mobile.matches ? 55 : 85;
     [...identity.children].forEach((node, index) => animate(node, [
       {opacity: 0, translate: '12px 16px'}, {opacity: 1, translate: '0 0'}
-    ], {duration: 850, delay: 650 + index * 85, fill: 'backwards', easing: 'cubic-bezier(.22,1,.36,1)'}));
+    ], {duration: identityDuration, delay: identityBaseDelay + index * identityStep, fill: 'backwards', easing: 'cubic-bezier(.22,1,.36,1)'}));
     surfaces.forEach(({surface}, index) => {
       const rect = surface.getBoundingClientRect();
       const dx = mobile.matches ? 0 : (center.left + center.width / 2 - rect.left - rect.width / 2) * .42;
