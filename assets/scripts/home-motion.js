@@ -29,7 +29,14 @@
       animation.onfinish = animation.oncancel = () => active.delete(entry.target);
     });
   }, {threshold: .08, rootMargin: '0px 0px -24px 0px'});
-  targets.forEach(target => observer.observe(target));
+  const startObserving = () => {
+    targets.forEach(target => observer.observe(target));
+  };
+  if (document.documentElement.classList.contains('is-prelude-active')) {
+    window.addEventListener('portfolio:prelude-unfold', startObserving, {once: true});
+  } else {
+    startObserving();
+  }
   document.addEventListener('portfolio:motionchange', event => {
     if (!event.detail.enabled) cancelAll();
   });
