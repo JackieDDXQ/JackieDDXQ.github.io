@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>会员中心 · 和包出行充电（Figma 复刻预览）</title>
+  <meta name="description" content="金科-特来电项目植入 App 端「会员中心（尊享/优享/轻享未开通）」Figma 设计稿前端复刻预览。">
+  <meta name="theme-color" content="#131620">
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./preview.css">
+  <link rel="stylesheet" href="./membership-center.css">
+</head>
+<body>
+  <header class="preview-toolbar" aria-label="单页预览导航">
+    <div class="preview-toolbar-left">
+      <a class="preview-back" href="./index.html#membership-center">← 返回演示台</a>
+      <span class="preview-badge">权益支线 · 会员中心</span>
+    </div>
+    <div class="preview-toolbar-right">
+      <div class="preview-step-links">
+        <a class="preview-step-link" href="./station-list.html">← 找站首页</a>
+        <a class="preview-step-link" href="./station-detail.html">电站详情 →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="preview-stage">
+    <div class="phone-frame phone-frame--dark" id="mc-frame" role="region" aria-label="会员中心页面预览">
+      <article class="mc-screen" id="mc-screen" data-tier="zunxiang">
+        <!-- Hero Ambient Background -->
+        <section class="mc-hero" aria-label="当前会员方案卡片">
+          <div class="mc-hero-texture" aria-hidden="true">
+            <div class="mc-hero-image574">
+              <img src="./assets/membership/bfebea420d1a3f17.png" alt="">
+            </div>
+            <img class="mc-hero-layer" src="./assets/membership/5b5f15c79195fa2b.png" alt="">
+            <div class="mc-hero-fade"></div>
+          </div>
+
+          <!-- Header -->
+          <header class="mc-header">
+            <div class="mc-statusbar" aria-hidden="true">
+              <p class="mc-status-time">9:41</p>
+              <img class="mc-status-icon mc-status-cellular" src="./assets/membership/c06675b55708d55a.svg" width="17" height="11" alt="">
+              <img class="mc-status-icon mc-status-wifi" src="./assets/membership/c6e315e1de241c14.svg" width="16" height="11" alt="">
+              <img class="mc-status-icon mc-status-battery" src="./assets/membership/c316baff3461295a.svg" width="25" height="12" alt="">
+            </div>
+            <div class="mc-navbar">
+              <a class="mc-nav-back" href="./station-detail.html" data-flow-back aria-label="返回上一页">
+                <img src="./assets/membership/769bf19265596f0f.svg" width="24" height="24" alt="">
+              </a>
+              <h1 class="mc-nav-title">会员中心</h1>
+            </div>
+          </header>
+
+          <!-- Floating Card -->
+          <div class="mc-card-wrap">
+            <div class="mc-hero-card">
+              <div class="mc-card-bg" aria-hidden="true">
+                <div class="mc-card-image574">
+                  <img src="./assets/membership/bfebea420d1a3f17.png" alt="">
+                </div>
+                <img class="mc-card-layer" src="./assets/membership/3a7c6b273b811043.png" alt="">
+                <img class="mc-card-watermark" src="./assets/membership/15f445d826600ac3.svg" width="221" height="199" alt="">
+              </div>
+
+              <div class="mc-card-content">
+                <div class="mc-card-top">
+                  <div class="mc-card-heading">
+                    <h2 class="mc-card-title" id="tier-title">尊享会员</h2>
+                    <p class="mc-card-desc" id="tier-desc">适合高频充电，单次优惠力度更高</p>
+                  </div>
+                  <div class="mc-card-chips" id="tier-chips">
+                    <span class="mc-chip">充电<strong>91</strong>折</span>
+                    <span class="mc-chip">赠<strong>15元</strong>优惠券</span>
+                  </div>
+                </div>
+                <div class="mc-card-banner" id="tier-banner">
+                  <strong>70</strong>元充电约省<strong>21.3</strong>元，一单回本
+                </div>
+              </div>
+
+              <div class="mc-card-price" aria-label="每月20元">
+                <span class="mc-card-currency">¥</span>
+                <span class="mc-card-amount" id="tier-price">20</span>
+                <span class="mc-card-period">/月</span>
+              </div>
+            </div>
+
+            <!-- Overlapping 3D Gem -->
+            <div class="mc-hero-gem" id="tier-gem" aria-hidden="true">
+              <span class="mc-hero-gem-zunxiang">
+                <img src="./assets/membership/6a7d864394b19cf8.png" alt="">
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Overlapping Sheet with Curved Tier Tabs -->
+        <section class="mc-sheet" aria-label="会员方案切换与权益对比">
+          <div class="mc-tabbar" role="tablist" aria-label="选择会员等级">
+            <!-- 轻享会员 -->
+            <button type="button" class="mc-tab" role="tab" aria-selected="false" data-tier-tab="qingxiang">
+              <img class="mc-tab-curve mc-tab-curve--left" src="./assets/membership/cd166f796f82cd42.svg" width="137" height="56" alt="" aria-hidden="true">
+              <span class="mc-tab-content">
+                <span class="mc-gem-24 mc-gem-24--qing" aria-hidden="true">
+                  <img src="./assets/membership/f09e39de232b3356.png" alt="">
+                </span>
+                <span class="mc-tab-copy">
+                  <span class="mc-tab-name">轻享会员</span>
+                  <span class="mc-tab-sub">充电97折</span>
+                </span>
+              </span>
+            </button>
+
+            <!-- 优享会员 -->
+            <button type="button" class="mc-tab" role="tab" aria-selected="false" data-tier-tab="youxiang">
+              <svg class="mc-tab-curve mc-tab-curve--center" viewBox="0 0 149 56" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 56C8 56 12 46 14 28C16 10 21 0 32 0H117C128 0 133 10 135 28C137 46 141 56 149 56H0Z" fill="#ffffff"/>
+              </svg>
+              <span class="mc-tab-content">
+                <span class="mc-gem-24 mc-gem-24--you" aria-hidden="true">
+                  <img class="mc-you-diamond" src="./assets/membership/a3359f36c7bcac5b.png" alt="">
+                  <img class="mc-you-orbit" src="./assets/membership/18fc913f6de64f8f.svg" width="24" height="10" alt="">
+                  <img class="mc-you-s1" src="./assets/membership/4f3549b56e7d054c.svg" width="2" height="2" alt="">
+                  <img class="mc-you-s2" src="./assets/membership/cb8e4e31c5f7b2cc.svg" width="8" height="8" alt="">
+                  <img class="mc-you-s3" src="./assets/membership/5c2d87cf28175683.svg" width="3" height="3" alt="">
+                </span>
+                <span class="mc-tab-copy">
+                  <span class="mc-tab-name">优享会员</span>
+                  <span class="mc-tab-sub">充电95折</span>
+                </span>
+              </span>
+            </button>
+
+            <!-- 尊享会员 -->
+            <button type="button" class="mc-tab" role="tab" aria-selected="true" data-tier-tab="zunxiang">
+              <img class="mc-tab-curve mc-tab-curve--right" src="./assets/membership/cd166f796f82cd42.svg" width="137" height="56" alt="" aria-hidden="true">
+              <span class="mc-tab-content">
+                <span class="mc-gem-24 mc-gem-24--zun" aria-hidden="true">
+                  <span class="mc-gem-24--zun-inner">
+                    <img src="./assets/membership/6a7d864394b19cf8.png" alt="">
+                  </span>
+                </span>
+                <span class="mc-tab-copy">
+                  <span class="mc-tab-name">尊享会员</span>
+                  <span class="mc-tab-sub">充电91折</span>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Lower Cards -->
+          <div class="mc-body">
+            <!-- Comparison Table Card -->
+            <section class="mc-card" aria-labelledby="compare-heading">
+              <div class="mc-card-head">
+                <h2 id="compare-heading">权益对比</h2>
+              </div>
+              <div class="mc-card-pad">
+                <div class="mc-table-shell">
+                  <table class="mc-table">
+                    <colgroup>
+                      <col class="col-label">
+                      <col>
+                      <col>
+                      <col>
+                    </colgroup>
+                    <thead>
+                      <tr>
+                        <th scope="col" class="mc-head-label">权益</th>
+                        <th scope="col" data-col="qingxiang">
+                          <button type="button" class="mc-col-tier-btn" data-tier-tab="qingxiang">
+                            <span class="mc-gem-24 mc-gem-24--qing" aria-hidden="true">
+                              <img src="./assets/membership/f09e39de232b3356.png" alt="">
+                            </span>
+                            <span>轻享</span>
+                          </button>
+                        </th>
+                        <th scope="col" data-col="youxiang">
+                          <button type="button" class="mc-col-tier-btn" data-tier-tab="youxiang">
+                            <span class="mc-gem-24 mc-gem-24--you" aria-hidden="true">
+                              <img class="mc-you-diamond" src="./assets/membership/a3359f36c7bcac5b.png" alt="">
+                              <img class="mc-you-orbit" src="./assets/membership/18fc913f6de64f8f.svg" width="24" height="10" alt="">
+                              <img class="mc-you-s1" src="./assets/membership/4f3549b56e7d054c.svg" width="2" height="2" alt="">
+                              <img class="mc-you-s2" src="./assets/membership/11d791c20d047496.svg" width="8" height="8" alt="">
+                              <img class="mc-you-s3" src="./assets/membership/5c2d87cf28175683.svg" width="3" height="3" alt="">
+                            </span>
+                            <span>优享</span>
+                          </button>
+                        </th>
+                        <th scope="col" data-col="zunxiang" class="is-active">
+                          <button type="button" class="mc-col-tier-btn" data-tier-tab="zunxiang">
+                            <span class="mc-gem-24 mc-gem-24--zun" aria-hidden="true">
+                              <span class="mc-gem-24--zun-inner">
+                                <img src="./assets/membership/6a7d864394b19cf8.png" alt="">
+                              </span>
+                            </span>
+                            <span>尊享</span>
+                          </button>
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row" class="mc-row-label">价格</th>
+                        <td class="mc-cell-qing" data-col="qingxiang">¥3/月</td>
+                        <td class="mc-cell-you" data-col="youxiang">¥10/月</td>
+                        <td class="mc-cell-zun is-active" data-col="zunxiang">¥20/月</td>
+                      </tr>
+                      <tr>
+                        <th scope="row" class="mc-row-label">充电折扣</th>
+                        <td class="mc-cell-qing" data-col="qingxiang">97折</td>
+                        <td class="mc-cell-you" data-col="youxiang">95折</td>
+                        <td class="mc-cell-zun is-active" data-col="zunxiang">91折</td>
+                      </tr>
+                      <tr>
+                        <th scope="row" class="mc-row-label mc-row-label--tall">赠送<br>优惠券</th>
+                        <td class="mc-cell-qing" data-col="qingxiang">
+                          ¥1
+                          <span class="mc-coupon-sub">本周期首次充电成功后自动发放</span>
+                        </td>
+                        <td class="mc-cell-you" data-col="youxiang">
+                          ¥7
+                          <span class="mc-coupon-sub">开通即可领取</span>
+                        </td>
+                        <td class="mc-cell-zun is-active" data-col="zunxiang">
+                          ¥15
+                          <span class="mc-coupon-sub">开通即可领取</span>
+                        </td>
+                      </tr>
+                      <tr>
+                        <th scope="row" class="mc-row-label">适合人群</th>
+                        <td class="mc-cell-qing" data-col="qingxiang">偶尔补电</td>
+                        <td class="mc-cell-you" data-col="youxiang">日常通勤</td>
+                        <td class="mc-cell-zun is-active" data-col="zunxiang">高频充电</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <!-- Usage Rules Card -->
+            <section class="mc-card" aria-labelledby="rules-heading">
+              <div class="mc-card-head">
+                <h2 id="rules-heading">使用说明</h2>
+              </div>
+              <div class="mc-card-pad">
+                <div class="mc-rules-box">
+                  <ol>
+                    <li>1. 会员购买成功后立即生效，有效期30天（自购买时刻起算，非自然月），到期自动失效。</li>
+                    <li>2. 会员充电折扣仅限指定充电桩，可用站点动态调整，以充电站点列表实时展示为准。</li>
+                    <li>3. 轻享会员在每个会员周期内首次充电成功，可获赠 1 元充电优惠券 1 张，每周期限赠 1 张；会员周期的归属以充电启动时间为准，订单发生退款或取消的不计入首次充电成功，该会员周期内的赠送机会仍予保留；优惠券于该笔充电订单成功完成后自动发放至账户，自发放之日起 30 天内有效，逾期作废。</li>
+                    <li>4. 开通后可领取会员专属充电优惠券，券有效期及使用门槛以券面规则为准。</li>
+                    <li>5. 页面展示优惠金额为权益示意，受站点电价调整、营销活动互斥等因素影响，实际优惠以订单结算页为准。</li>
+                    <li>6. 会员折扣按30天周期累计计算:轻享会员每周期97折充电折扣优惠金额无上限，优享会员95折每周期优惠上限20元，尊享会员91折每周期优惠上限32元;达到上限后本周期内不再享受会员折扣，下一周期重新计算。</li>
+                  </ol>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- Sticky Bottom Agreement + CTA -->
+        <footer class="mc-bottom-bar">
+          <div class="mc-agreement">
+            <button type="button" class="mc-check-btn" id="agree-btn" role="checkbox" aria-checked="false" aria-label="同意会员服务协议">
+              <img src="./assets/membership/25e4b1fc85d39b17.svg" width="16" height="16" alt="">
+            </button>
+            <p class="mc-agreement-text">
+              我已阅读并同意
+              <a href="#agreement" data-toast="预览模式：《移动出行用户服务协议》">《移动出行用户服务协议》</a><a href="#auth" data-toast="预览模式：《用户授权协议》">《用户授权协议》</a><a href="#privacy" data-toast="预览模式：《移动出行隐私权协议》">《移动出行隐私权协议》</a>
+            </p>
+          </div>
+
+          <div class="mc-cta-row">
+            <button type="button" class="mc-orders-btn" data-toast="预览模式：查看会员订购记录">
+              <img src="./assets/membership/32f6abbdd0cba755.svg" width="24" height="24" alt="" aria-hidden="true">
+              <span>订购记录</span>
+            </button>
+            <button type="button" class="mc-cta-btn" id="buy-btn">
+              <span class="mc-cta-bg-clip" aria-hidden="true">
+                <span class="mc-cta-image574">
+                  <img src="./assets/membership/bfebea420d1a3f17.png" alt="">
+                </span>
+                <img class="mc-cta-layer" src="./assets/membership/039db0bb834a6263.png" alt="">
+              </span>
+              <span class="mc-cta-label" id="cta-label">¥20元/月 立即开通</span>
+              <span class="mc-cta-badge-wrap">
+                <img class="mc-cta-badge-svg" src="./assets/membership/9aee2f830c32e45e.svg" width="55" height="18" alt="" aria-hidden="true">
+                <span class="mc-cta-badge-text" id="cta-badge">尊享会员</span>
+              </span>
+            </button>
+          </div>
+
+          <div class="mc-home-indicator" aria-hidden="true">
+            <span class="mc-home-pill"></span>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <div class="app-toast" id="app-toast" role="status" aria-live="polite"></div>
+
+  <script src="./flow-nav.js"></script>
+  <script>
+    (function () {
+      const TIERS = {
+        qingxiang: {
+          name: '轻享会员',
+          desc: '适合偶尔补电，门槛低轻松开通',
+          price: '3',
+          chips: '<span class="mc-chip">充电<strong>97</strong>折</span>',
+          banner: '充电优惠不封顶，充越多省越多',
+          cta: '¥3元/月 立即开通',
+          themeColor: '#d9ecff',
+          darkFrame: false,
+          gemHtml: '<img class="mc-hero-gem-img" src="./assets/membership/f09e39de232b3356.png" alt="">'
+        },
+        youxiang: {
+          name: '优享会员',
+          desc: '适合日常通勤，折扣与赠券更均衡',
+          price: '10',
+          chips: '<span class="mc-chip">充电<strong>95</strong>折</span><span class="mc-chip">赠<strong>7元</strong>优惠券</span>',
+          banner: '<strong>70</strong>元充电约省<strong>10.5</strong>元，一单回本',
+          cta: '¥10元/月 立即开通',
+          themeColor: '#f6e7cb',
+          darkFrame: false,
+          gemHtml: '<img class="mc-hero-gem-img" src="./assets/membership/a3359f36c7bcac5b.png" alt="">'
+        },
+        zunxiang: {
+          name: '尊享会员',
+          desc: '适合高频充电，单次优惠力度更高',
+          price: '20',
+          chips: '<span class="mc-chip">充电<strong>91</strong>折</span><span class="mc-chip">赠<strong>15元</strong>优惠券</span>',
+          banner: '<strong>70</strong>元充电约省<strong>21.3</strong>元，一单回本',
+          cta: '¥20元/月 立即开通',
+          themeColor: '#131620',
+          darkFrame: true,
+          gemHtml: '<span class="mc-hero-gem-zunxiang"><img src="./assets/membership/6a7d864394b19cf8.png" alt=""></span>'
+        }
+      };
+
+      const screen = document.getElementById('mc-screen');
+      const frame = document.getElementById('mc-frame');
+      const tierTitle = document.getElementById('tier-title');
+      const tierDesc = document.getElementById('tier-desc');
+      const tierChips = document.getElementById('tier-chips');
+      const tierBanner = document.getElementById('tier-banner');
+      const tierPrice = document.getElementById('tier-price');
+      const tierGem = document.getElementById('tier-gem');
+      const ctaLabel = document.getElementById('cta-label');
+      const ctaBadge = document.getElementById('cta-badge');
+      const toast = document.getElementById('app-toast');
+      const agreeBtn = document.getElementById('agree-btn');
+      const buyBtn = document.getElementById('buy-btn');
+
+      let currentTier = 'zunxiang';
+      let agreed = false;
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2200);
+      }
+
+      function setTier(key) {
+        const data = TIERS[key];
+        if (!data) return;
+        currentTier = key;
+        screen.dataset.tier = key;
+        frame.classList.toggle('phone-frame--dark', data.darkFrame);
+        tierTitle.textContent = data.name;
+        tierDesc.textContent = data.desc;
+        tierChips.innerHTML = data.chips;
+        tierBanner.innerHTML = data.banner;
+        tierPrice.textContent = data.price;
+        tierGem.innerHTML = data.gemHtml;
+        ctaLabel.textContent = data.cta;
+        ctaBadge.textContent = data.name;
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', data.themeColor);
+
+        document.querySelectorAll('.mc-tab[data-tier-tab]').forEach((btn) => {
+          btn.setAttribute('aria-selected', String(btn.dataset.tierTab === key));
+        });
+        document.querySelectorAll('[data-col]').forEach((cell) => {
+          cell.classList.toggle('is-active', cell.dataset.col === key);
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        const tabBtn = e.target.closest('[data-tier-tab]');
+        if (tabBtn) {
+          setTier(tabBtn.dataset.tierTab);
+          return;
+        }
+        const toastBtn = e.target.closest('[data-toast]');
+        if (toastBtn) {
+          if (toastBtn.tagName === 'A') e.preventDefault();
+          showToast(toastBtn.getAttribute('data-toast'));
+        }
+      });
+
+      agreeBtn.addEventListener('click', () => {
+        agreed = !agreed;
+        agreeBtn.setAttribute('aria-checked', String(agreed));
+      });
+
+      document.querySelector('.mc-agreement').addEventListener('click', (e) => {
+        if (e.target.closest('a') || e.target.closest('#agree-btn')) return;
+        agreed = !agreed;
+        agreeBtn.setAttribute('aria-checked', String(agreed));
+      });
+
+      buyBtn.addEventListener('click', () => {
+        if (!agreed) {
+          showToast('请先阅读并勾选下方用户协议');
+          return;
+        }
+        const data = TIERS[currentTier];
+        showToast(`预览模式：准备拉起和包收银台开通「${data.name}」(${data.price}元/月)`);
+      });
+    })();
+  </script>
+</body>
+</html>

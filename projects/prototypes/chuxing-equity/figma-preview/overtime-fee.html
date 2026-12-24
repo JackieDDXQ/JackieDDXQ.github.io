@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>超时占位待付款 · 和包出行充电（Figma 复刻预览）</title>
+  <meta name="description" content="金科-特来电项目植入 App 端「占位计费结束待付款」Figma 设计稿前端复刻预览。">
+  <meta name="theme-color" content="#e6f2ff">
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./preview.css">
+  <link rel="stylesheet" href="./order.css">
+</head>
+<body>
+  <header class="preview-toolbar" aria-label="单页预览导航">
+    <div class="preview-toolbar-left">
+      <a class="preview-back" href="./index.html#overtime-fee">← 返回演示台</a>
+      <span class="preview-badge">独立单据 · 超时占位费</span>
+    </div>
+    <div class="preview-toolbar-right">
+      <div class="preview-step-links">
+        <a class="preview-step-link" href="./order-completed.html">关联已完成单</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="preview-stage">
+    <div class="phone-frame" role="region" aria-label="超时占位待付款预览">
+      <article class="ord-screen ord-screen--overtime">
+        <div class="ord-top-bg" aria-hidden="true">
+          <img src="./assets/station/c0d72ea379194346.svg" width="375" height="586" alt="">
+        </div>
+
+        <header class="ord-header">
+          <div class="ord-statusbar" aria-hidden="true">
+            <p class="ord-status-time">9:41</p>
+            <img class="ord-status-cellular" src="./assets/station/3e53a42667b03793.svg" width="17" height="11" alt="">
+            <img class="ord-status-wifi" src="./assets/station/142384550c89e2f1.svg" width="16" height="11" alt="">
+            <div class="ord-status-battery">
+              <div class="ord-battery-border"></div>
+              <img class="ord-battery-cap" src="./assets/station/df91f70f7db22ffd.svg" width="2" height="4" alt="">
+              <div class="ord-battery-fill"></div>
+            </div>
+          </div>
+          <div class="ord-navbar">
+            <a class="ord-nav-back" href="./order-completed.html" data-flow-back aria-label="返回上一页">
+              <img src="./assets/list/0efe84779726375d.svg" width="24" height="24" alt="">
+            </a>
+          </div>
+        </header>
+
+        <div class="ord-stack ord-stack--has-bar">
+          <!-- Hero status -->
+          <div class="ord-hero-status">
+            <div class="ord-circle-badge ord-circle-badge--orange" aria-hidden="true">
+              <img src="./assets/order/cacd1247070f87a3.svg" width="26" height="26" alt="">
+            </div>
+            <h1 class="ord-status-title">超时占位待付款</h1>
+            <p class="ord-status-sub">计费已结束，待付款</p>
+          </div>
+
+          <!-- Fee card -->
+          <section class="ord-card ord-card--tight" aria-labelledby="ot-fee-title">
+            <h2 class="ord-card-title" id="ot-fee-title">费用信息</h2>
+            <div class="ord-rows">
+              <div class="ord-row">
+                <span class="ord-row-key">超时占位费</span>
+                <span class="ord-row-val ord-row-val--num">¥6.00</span>
+              </div>
+              <div class="ord-row">
+                <span class="ord-row-key">减免金额</span>
+                <span class="ord-row-val ord-row-val--discount">-¥2.00</span>
+              </div>
+              <div class="ord-row">
+                <span class="ord-row-key">已付金额</span>
+                <span class="ord-row-val ord-row-val--num">¥0.00</span>
+              </div>
+            </div>
+            <div class="ord-total-row ord-total-row--no-pad">
+              <span class="ord-total-key">应付</span>
+              <span class="ord-total-val">¥4.00</span>
+            </div>
+          </section>
+
+          <!-- Order info card -->
+          <section class="ord-card ord-card--tight" aria-labelledby="ot-ord-title">
+            <h2 class="ord-card-title" id="ot-ord-title">订单信息</h2>
+            <div class="ord-rows">
+              <div class="ord-row">
+                <span class="ord-row-key">超时占位费订单</span>
+                <span class="ord-row-val">
+                  <span>OT0101</span>
+                  <span class="ord-vsep" aria-hidden="true"></span>
+                  <button type="button" class="ord-copy-btn" data-copy="OT0101">复制</button>
+                </span>
+              </div>
+              <div class="ord-row">
+                <span class="ord-row-key">关联充电订单</span>
+                <span class="ord-row-val">
+                  <a href="./order-completed.html" style="color:inherit;text-decoration:none;">ORDER0101</a>
+                  <span class="ord-vsep" aria-hidden="true"></span>
+                  <button type="button" class="ord-copy-btn" data-copy="ORDER0101">复制</button>
+                </span>
+              </div>
+              <div class="ord-row"><span class="ord-row-key">状态原因</span><span class="ord-row-val">超时占位计费结束</span></div>
+              <div class="ord-row"><span class="ord-row-key">占位开始时间</span><span class="ord-row-val">2026.03.09 21:29:32</span></div>
+              <div class="ord-row"><span class="ord-row-key">占位结束时间</span><span class="ord-row-val">2026.03.09 21:49:32</span></div>
+              <div class="ord-row"><span class="ord-row-key">免费占位时长</span><span class="ord-row-val">10分钟</span></div>
+              <div class="ord-row"><span class="ord-row-key">计费时长</span><span class="ord-row-val">20分钟</span></div>
+              <div class="ord-row"><span class="ord-row-key">创建时间</span><span class="ord-row-val">2026.03.09 21:29:32</span></div>
+              <div class="ord-row"><span class="ord-row-key">更新时间</span><span class="ord-row-val">2026.03.25 21:29:32</span></div>
+              <div class="ord-row">
+                <span class="ord-row-key">支付单号</span>
+                <span class="ord-row-val">
+                  <span>PAY0101</span>
+                  <span class="ord-vsep" aria-hidden="true"></span>
+                  <button type="button" class="ord-copy-btn" data-copy="PAY0101">复制</button>
+                </span>
+              </div>
+              <div class="ord-row"><span class="ord-row-key">收银台有效期</span><span class="ord-row-val">2026.03.25 21:29:32</span></div>
+            </div>
+          </section>
+        </div>
+
+        <footer class="ord-bottom-bar">
+          <div class="ord-bottom-inner">
+            <button type="button" class="ord-stop-btn" id="open-pay-modal">立即支付 ¥4.00</button>
+          </div>
+          <div class="ord-home-indicator" aria-hidden="true">
+            <span class="ord-home-pill"></span>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <!-- Simulated payment confirmation sheet -->
+  <div class="app-modal-backdrop" id="pay-modal" role="dialog" aria-modal="true" aria-labelledby="pay-modal-title" hidden>
+    <div class="app-sheet">
+      <div class="app-sheet-header">
+        <h2 class="app-sheet-title" id="pay-modal-title">和包收银台（预览示意）</h2>
+        <button type="button" class="app-sheet-close" id="close-pay-modal" aria-label="关闭弹窗">×</button>
+      </div>
+      <div class="app-sheet-body">
+        <p style="margin:0;">本次待支付超时占位费 <strong>¥4.00</strong>（原价 ¥6.00，已减免 ¥2.00）。结清后可恢复正常扫码充电权限。</p>
+        <div class="ord-sheet-actions">
+          <button type="button" class="ord-btn-secondary" id="cancel-pay">暂不支付</button>
+          <button type="button" class="ord-btn-primary" id="confirm-pay">模拟支付完成</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-toast" id="app-toast" role="status" aria-live="polite"></div>
+
+  <script src="./flow-nav.js"></script>
+  <script>
+    (function () {
+      const toast = document.getElementById('app-toast');
+      let t = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('is-visible');
+        clearTimeout(t);
+        t = setTimeout(() => toast.classList.remove('is-visible'), 2200);
+      }
+
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.copy;
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(val).catch(() => {});
+          showToast(`已复制单号：${val}`);
+        });
+      });
+
+      const modal = document.getElementById('pay-modal');
+      const openBtn = document.getElementById('open-pay-modal');
+      const closeBtn = document.getElementById('close-pay-modal');
+      const cancelBtn = document.getElementById('cancel-pay');
+      const confirmBtn = document.getElementById('confirm-pay');
+      function open() { modal.hidden = false; requestAnimationFrame(() => modal.classList.add('is-open')); cancelBtn.focus(); }
+      function close() { modal.classList.remove('is-open'); setTimeout(() => { modal.hidden = true; openBtn.focus(); }, 220); }
+      openBtn.addEventListener('click', open);
+      closeBtn.addEventListener('click', close);
+      cancelBtn.addEventListener('click', close);
+      confirmBtn.addEventListener('click', () => {
+        close();
+        openBtn.textContent = '已支付 ¥4.00';
+        openBtn.disabled = true;
+        openBtn.style.opacity = '0.6';
+        showToast('预览模式：超时占位费已结清');
+      });
+      modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) close(); });
+    })();
+  </script>
+</body>
+</html>

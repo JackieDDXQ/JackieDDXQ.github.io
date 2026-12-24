@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>退款详情 · 退款成功（Figma 复刻预览）</title>
+  <meta name="description" content="金科-特来电项目植入 App 端「退款详情-退款成功」Figma 设计稿前端复刻预览。">
+  <meta name="theme-color" content="#e6f2ff">
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./preview.css">
+  <link rel="stylesheet" href="./order.css">
+</head>
+<body>
+  <header class="preview-toolbar" aria-label="单页预览导航">
+    <div class="preview-toolbar-left">
+      <a class="preview-back" href="./index.html#refund-detail">← 返回演示台</a>
+      <span class="preview-badge">分支场景 · 退款详情</span>
+    </div>
+    <div class="preview-toolbar-right">
+      <div class="preview-step-links">
+        <a class="preview-step-link" href="./order-completed.html">关联已完成单</a>
+        <a class="preview-step-link" href="./order-failed.html">关联失败单</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="preview-stage">
+    <div class="phone-frame" role="region" aria-label="退款成功详情预览">
+      <article class="ord-screen ord-screen--fixed-h">
+        <div class="ord-top-bg" aria-hidden="true">
+          <img src="./assets/station/c0d72ea379194346.svg" width="375" height="586" alt="">
+        </div>
+
+        <header class="ord-header">
+          <div class="ord-statusbar" aria-hidden="true">
+            <p class="ord-status-time">9:41</p>
+            <img class="ord-status-cellular" src="./assets/station/3e53a42667b03793.svg" width="17" height="11" alt="">
+            <img class="ord-status-wifi" src="./assets/station/142384550c89e2f1.svg" width="16" height="11" alt="">
+            <div class="ord-status-battery">
+              <div class="ord-battery-border"></div>
+              <img class="ord-battery-cap" src="./assets/station/df91f70f7db22ffd.svg" width="2" height="4" alt="">
+              <div class="ord-battery-fill"></div>
+            </div>
+          </div>
+          <div class="ord-navbar">
+            <a class="ord-nav-back" href="./order-completed.html" data-flow-back aria-label="返回上一页">
+              <img src="./assets/list/0efe84779726375d.svg" width="24" height="24" alt="">
+            </a>
+          </div>
+        </header>
+
+        <div class="ord-stack ord-stack--has-bar">
+          <!-- Hero status -->
+          <div class="ord-hero-status">
+            <img class="ord-status-badge" src="./assets/order/adaf01465b1c2773.svg" width="48" height="48" alt="退款成功图标">
+            <h1 class="ord-status-title">退款成功</h1>
+            <p class="ord-status-sub">支付时若参与了第三方的满减<br>等优惠活动，相关优惠金额不予退还</p>
+          </div>
+
+          <!-- Refund amount summary -->
+          <section class="ord-card" aria-label="退款金额">
+            <div class="ord-refund-amount-row">
+              <span class="label">已退款</span>
+              <span class="amount" id="refund-amount">¥69.80</span>
+            </div>
+          </section>
+
+          <!-- Refund stepper -->
+          <section class="ord-card" aria-label="退款进度">
+            <div class="ord-stepper">
+              <div class="ord-step">
+                <div class="ord-step-rail" aria-hidden="true">
+                  <span class="ord-step-dot"></span>
+                  <span class="ord-step-line"></span>
+                </div>
+                <div class="ord-step-body">
+                  <div class="ord-step-top">
+                    <h2 class="ord-step-title">申请退款</h2>
+                    <span class="ord-step-time">2026.03.09 21:29:32</span>
+                  </div>
+                  <p class="ord-step-desc" id="refund-desc-1">退款单号 ORDER0101 · 差额自动退款</p>
+                </div>
+              </div>
+
+              <div class="ord-step">
+                <div class="ord-step-rail" aria-hidden="true">
+                  <span class="ord-step-dot"></span>
+                  <span class="ord-step-line"></span>
+                </div>
+                <div class="ord-step-body">
+                  <div class="ord-step-top">
+                    <h2 class="ord-step-title">退款处理中</h2>
+                    <span class="ord-step-time">2026.03.09 21:29:32</span>
+                  </div>
+                  <p class="ord-step-desc">审核通过，等待退款到账</p>
+                </div>
+              </div>
+
+              <div class="ord-step">
+                <div class="ord-step-rail" aria-hidden="true">
+                  <span class="ord-step-dot"></span>
+                </div>
+                <div class="ord-step-body">
+                  <div class="ord-step-top">
+                    <h2 class="ord-step-title">退款成功</h2>
+                    <span class="ord-step-time">2026.03.10 21:29:32</span>
+                  </div>
+                  <p class="ord-step-desc">退款已原路退还</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <footer class="ord-bottom-bar">
+          <div class="ord-bottom-inner">
+            <a class="ord-stop-btn" href="tel:400300001" data-toast="预览模式：拨打客服热线 400-300-001" style="text-decoration:none;">联系客服</a>
+          </div>
+          <div class="ord-home-indicator" aria-hidden="true">
+            <span class="ord-home-pill"></span>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <div class="app-toast" id="app-toast" role="status" aria-live="polite"></div>
+
+  <script src="./flow-nav.js"></script>
+  <script>
+    (function () {
+      const reason = new URLSearchParams(location.search).get('reason');
+      if (reason === 'cancel') {
+        document.getElementById('refund-amount').textContent = '¥100.00';
+        document.getElementById('refund-desc-1').textContent = '退款单号 ORDER0101 · 启动失败取消全额退';
+      }
+      const toast = document.getElementById('app-toast');
+      let t = null;
+      document.addEventListener('click', (e) => {
+        const el = e.target.closest('[data-toast]');
+        if (el) {
+          e.preventDefault();
+          toast.textContent = el.getAttribute('data-toast');
+          toast.classList.add('is-visible');
+          clearTimeout(t);
+          t = setTimeout(() => toast.classList.remove('is-visible'), 2000);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

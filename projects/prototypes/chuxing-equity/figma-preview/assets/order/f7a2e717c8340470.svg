@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame">
+<rect width="48" height="48" rx="24" fill="#F4A03E"/>
+<rect width="48" height="48" rx="24" fill="url(#paint0_linear_0_102)"/>
+<path id="Vector 20" d="M14.4901 24.1601L25.4199 12.3211C26.0957 11.5891 27.3068 12.2075 27.1101 13.1842L25.3201 22.071H32.7385C33.5945 22.071 34.0435 23.0872 33.4672 23.7201L22.5523 35.7066C21.9475 36.3708 20.8519 35.8183 21.0264 34.9371L22.8917 25.5173H15.0843C14.3793 25.5173 14.0119 24.6781 14.4901 24.1601Z" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_102" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF4B23"/>
+<stop offset="1" stop-color="#FF7817"/>
+</linearGradient>
+</defs>
+</svg>

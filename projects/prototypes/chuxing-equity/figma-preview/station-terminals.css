@@ -1,0 +1,415 @@
+/* Pixel-faithful styles for Figma node 1:18536 "全部充电终端" (375×1047) */
+.st-screen {
+  position: relative;
+  width: 100%;
+  min-height: 1047px;
+  background: #f7f7f7;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.st-top-bg {
+  position: absolute;
+  top: 0.12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 375px;
+  height: 586px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.st-top-bg img {
+  display: block;
+  width: 375px;
+  height: 586px;
+}
+
+.st-header {
+  position: relative;
+  z-index: 4;
+}
+
+.st-statusbar {
+  position: relative;
+  height: 44px;
+}
+
+.st-status-time {
+  position: absolute;
+  left: 48px;
+  top: calc(50% - 7.67px);
+  transform: translateX(-50%);
+  width: 54px;
+  margin: 0;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  color: #000000;
+  line-height: 1;
+}
+
+.st-status-cellular {
+  position: absolute;
+  right: 64px;
+  top: 17.67px;
+  width: 17px;
+  height: 10.667px;
+}
+
+.st-status-wifi {
+  position: absolute;
+  right: 43.67px;
+  top: 17.33px;
+  width: 15.333px;
+  height: 11px;
+}
+
+.st-status-battery {
+  position: absolute;
+  right: 14.34px;
+  top: 17.33px;
+  width: 24.328px;
+  height: 11.333px;
+}
+
+.st-battery-border {
+  position: absolute;
+  right: 2.33px;
+  top: 0;
+  width: 22px;
+  height: 11.333px;
+  border: 1px solid #000000;
+  border-radius: 2.667px;
+  opacity: 0.35;
+}
+
+.st-battery-cap {
+  position: absolute;
+  right: 0;
+  top: 3.67px;
+  width: 1.328px;
+  height: 4px;
+}
+
+.st-battery-fill {
+  position: absolute;
+  right: 4.33px;
+  top: 2px;
+  width: 18px;
+  height: 7.333px;
+  border-radius: 1.333px;
+  background: #000000;
+}
+
+.st-navbar {
+  position: relative;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.st-nav-back {
+  position: absolute;
+  left: 8px;
+  top: 10px;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+}
+
+.st-nav-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  color: #15171c;
+}
+
+.st-nav-filter {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  padding: 4px 0;
+  color: #1e75d8;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Status pill filter strip */
+.st-chip-strip {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.st-chip-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.st-chip {
+  flex-shrink: 0;
+  height: 24px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: #ffffff;
+  color: rgba(21, 23, 28, 0.8);
+  font-size: 12px;
+  line-height: 16px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.st-chip[aria-pressed="true"] {
+  background: linear-gradient(77.6deg, rgb(0, 79, 170) 8%, rgb(30, 117, 216) 98.8%);
+  color: #ffffff;
+}
+
+/* Terminal cards list */
+.st-list {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 2px 12px 24px;
+}
+
+.st-item {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 12px 12px 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.st-item[hidden] {
+  display: none;
+}
+
+.st-ring-wrap {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.st-ring-img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 57px;
+  height: 57px;
+  display: block;
+}
+
+.st-ring-arc-57 {
+  position: absolute;
+  left: calc(50% + 6.5px);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 57px;
+  display: block;
+}
+
+.st-ring-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.st-ring-text--idle { color: #00cb47; }
+.st-ring-text--charging { color: #1e75d8; }
+.st-ring-text--fault { color: #f5382c; }
+.st-ring-text--orange { color: #ff7000; }
+.st-ring-text--offline { color: rgba(21, 23, 28, 0.4); }
+
+.st-pct {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.1;
+  margin-bottom: -1px;
+}
+
+.st-pct small {
+  font-size: 12px;
+}
+
+.st-state-sub {
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.st-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.st-title-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.st-name {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: #15171c;
+}
+
+.st-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 16px;
+  padding: 0 3px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.st-badge--fast { background: #ff7000; }
+.st-badge--slow { background: #00cb47; }
+
+.st-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  line-height: 16px;
+  color: rgba(21, 23, 28, 0.6);
+}
+
+.st-spec-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.st-spec-row--tight {
+  gap: 4px;
+}
+
+.st-vsep {
+  width: 0.5px;
+  height: 10px;
+  background: rgba(21, 23, 28, 0.2);
+}
+
+.st-empty {
+  padding: 36px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: rgba(21, 23, 28, 0.55);
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+/* Sticky bottom CTA */
+.st-bottom-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  background: #ffffff;
+  width: 100%;
+}
+
+.st-bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+}
+
+.st-price {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.st-price-num {
+  font-family: var(--num-font);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: #ff5c38;
+}
+
+.st-price-unit {
+  font-size: 12px;
+  color: #ff5c38;
+}
+
+.st-scan-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 44px;
+  padding: 0 56px;
+  border-radius: 22px;
+  background: linear-gradient(71.3deg, rgb(0, 79, 170) 8%, rgb(30, 117, 216) 98.8%);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.st-home-indicator {
+  height: 34px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 8px;
+}
+
+.st-home-pill {
+  width: 134px;
+  height: 5px;
+  border-radius: 100px;
+  background: #000000;
+}
+
+@media (max-width: 480px) {
+  .st-bottom-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+  }
+  .st-list {
+    padding-bottom: 108px;
+  }
+}

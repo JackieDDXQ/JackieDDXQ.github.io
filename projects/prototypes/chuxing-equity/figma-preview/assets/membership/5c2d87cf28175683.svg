@@ -1,0 +1,59 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="2.4" height="2.4" viewBox="0 0 2.4 2.4" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 948" filter="url(#filter0_i_0_80)">
+<g clip-path="url(#clip0_0_80)">
+<rect width="2.4" height="2.4" rx="1.2" fill="url(#paint0_linear_0_80)"/>
+<g id="Ellipse 73" filter="url(#filter1_f_0_80)">
+<ellipse cx="0.875399" cy="0.873053" rx="0.84321" ry="0.63033" transform="rotate(-42.6356 0.875399 0.873053)" fill="url(#paint1_linear_0_80)"/>
+</g>
+<g id="Ellipse 74" filter="url(#filter2_f_0_80)">
+<ellipse cx="0.681407" cy="0.624924" rx="0.257401" ry="0.143964" transform="rotate(-42.6356 0.681407 0.624924)" fill="#FFF8EE"/>
+</g>
+<path id="Subtract" d="M0.83641 2.17388C1.34635 2.2398 1.83686 1.91603 1.96692 1.40517C2.073 0.988521 1.90898 0.566509 1.5848 0.324154C2.03456 0.511325 2.29083 1.00493 2.16709 1.49099C2.03115 2.02494 1.4881 2.34759 0.954154 2.21165C0.913654 2.20134 0.87437 2.18869 0.83641 2.17388Z" fill="url(#paint2_linear_0_80)"/>
+<path id="Subtract_2" d="M1.26357 1.90158C1.1854 1.91254 1.10452 1.91351 1.02245 1.90331C0.519662 1.8408 0.162747 1.38253 0.225258 0.879741C0.232115 0.824588 0.243734 0.77119 0.259652 0.719908C0.200632 0.816118 0.160738 0.926189 0.145905 1.0455C0.0903206 1.49257 0.407686 1.90006 0.854761 1.95564C0.998595 1.97352 1.13833 1.9528 1.26357 1.90158Z" fill="url(#paint3_linear_0_80)"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_i_0_80" x="0" y="0" width="2.4" height="2.4" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="0.0906705" operator="erode" in="SourceAlpha" result="effect1_innerShadow_0_80"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="0.181341"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 0.959566 0 0 0 0 0.853427 0 0 0 0.8 0"/>
+<feBlend mode="screen" in2="shape" result="effect1_innerShadow_0_80"/>
+</filter>
+<filter id="filter1_f_0_80" x="0.0316043" y="0.0466758" width="1.68759" height="1.65276" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="0.0453353" result="effect1_foregroundBlur_0_80"/>
+</filter>
+<filter id="filter2_f_0_80" x="0.432098" y="0.384632" width="0.498617" height="0.480585" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="0.0181341" result="effect1_foregroundBlur_0_80"/>
+</filter>
+<linearGradient id="paint0_linear_0_80" x1="0.347599" y1="0.373762" x2="1.95707" y2="2.23078" gradientUnits="userSpaceOnUse">
+<stop offset="0.129239" stop-color="#FF5C3F"/>
+<stop offset="1" stop-color="#FFCC9B"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_80" x1="0.875399" y1="0.242723" x2="0.875399" y2="1.50338" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF2DF"/>
+<stop offset="0.686979" stop-color="#FFF2DF" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_80" x1="1.86742" y1="0.396106" x2="1.37775" y2="2.3195" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF7F54"/>
+<stop offset="0.465536" stop-color="#FF7F54" stop-opacity="0"/>
+<stop offset="1" stop-color="#FF7F54"/>
+</linearGradient>
+<linearGradient id="paint3_linear_0_80" x1="0.162899" y1="0.908807" x2="1.1391" y2="1.991" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF7F54" stop-opacity="0"/>
+<stop offset="0.465536" stop-color="#FF7F54"/>
+<stop offset="1" stop-color="#FF7F54" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="clip0_0_80">
+<rect width="2.4" height="2.4" rx="1.2" fill="white"/>
+</clipPath>
+</defs>
+</svg>

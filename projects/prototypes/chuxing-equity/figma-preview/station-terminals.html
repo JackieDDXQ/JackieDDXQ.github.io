@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>全部充电终端 · 和包出行充电（Figma 复刻预览）</title>
+  <meta name="description" content="金科-特来电项目植入 App 端「全部充电终端」Figma 设计稿前端复刻预览。">
+  <meta name="theme-color" content="#e6f2ff">
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./preview.css">
+  <link rel="stylesheet" href="./station-terminals.css">
+</head>
+<body>
+  <header class="preview-toolbar" aria-label="单页预览导航">
+    <div class="preview-toolbar-left">
+      <a class="preview-back" href="./index.html#station-terminals">← 返回演示台</a>
+      <span class="preview-badge">配套页 · 全部终端</span>
+    </div>
+    <div class="preview-toolbar-right">
+      <div class="preview-step-links">
+        <a class="preview-step-link" href="./station-detail.html">← 电站详情</a>
+        <a class="preview-step-link" href="./scan-charge.html">扫码充电 →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="preview-stage">
+    <div class="phone-frame" role="region" aria-label="全部充电终端页面预览">
+      <article class="st-screen">
+        <div class="st-top-bg" aria-hidden="true">
+          <img src="./assets/station/c0d72ea379194346.svg" width="375" height="586" alt="">
+        </div>
+
+        <header class="st-header">
+          <div class="st-statusbar" aria-hidden="true">
+            <p class="st-status-time">9:41</p>
+            <img class="st-status-cellular" src="./assets/station/3e53a42667b03793.svg" width="17" height="11" alt="">
+            <img class="st-status-wifi" src="./assets/station/142384550c89e2f1.svg" width="16" height="11" alt="">
+            <div class="st-status-battery">
+              <div class="st-battery-border"></div>
+              <img class="st-battery-cap" src="./assets/station/df91f70f7db22ffd.svg" width="2" height="4" alt="">
+              <div class="st-battery-fill"></div>
+            </div>
+          </div>
+          <div class="st-navbar">
+            <a class="st-nav-back" href="./station-detail.html" data-flow-back aria-label="返回上一页">
+              <img src="./assets/station/20fcac5511a38f00.svg" width="24" height="24" alt="">
+            </a>
+            <h1 class="st-nav-title">全部充电终端</h1>
+            <button type="button" class="st-nav-filter" id="type-cycle-btn">筛选</button>
+          </div>
+        </header>
+
+        <!-- Status toggle pills -->
+        <div class="st-chip-strip" role="group" aria-label="按终端状态筛选">
+          <button type="button" class="st-chip" aria-pressed="true" data-status-filter="all">全部(24)</button>
+          <button type="button" class="st-chip" aria-pressed="false" data-status-filter="idle">空闲(3)</button>
+          <button type="button" class="st-chip" aria-pressed="false" data-status-filter="plugged">已插枪(1)</button>
+          <button type="button" class="st-chip" aria-pressed="false" data-status-filter="charging">充电中(1)</button>
+          <button type="button" class="st-chip" aria-pressed="false" data-status-filter="locked">预约锁定(1)</button>
+          <button type="button" class="st-chip" aria-pressed="false" data-status-filter="fault">故障(1)</button>
+          <button type="button" class="st-chip" aria-pressed="false" data-status-filter="offline">离网(1)</button>
+        </div>
+
+        <!-- Representative 7 terminals covering every status -->
+        <section class="st-list" aria-label="终端列表（示例状态集合）">
+          <article class="st-item" data-status="idle" data-type="fast">
+            <div class="st-ring-wrap" aria-label="状态：空闲">
+              <img class="st-ring-img" src="./assets/station/106ca7fc98f12108.svg" width="57" height="57" alt="">
+              <span class="st-ring-text st-ring-text--idle">空闲</span>
+            </div>
+            <div class="st-info">
+              <div class="st-title-row"><h2 class="st-name">101号直流</h2><span class="st-badge st-badge--fast">快充</span></div>
+              <div class="st-specs">
+                <div class="st-spec-row"><span>直流枪</span><span class="st-vsep"></span><span>车位号101</span></div>
+                <div class="st-spec-row st-spec-row--tight"><span>额定</span><span>150kW</span><span>200V-750V</span><span>250A</span></div>
+                <div class="st-spec-row">国标2015</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="st-item" data-status="charging" data-type="fast">
+            <div class="st-ring-wrap" aria-label="状态：充电中 83%">
+              <img class="st-ring-img" src="./assets/station/3c399565705bee1b.svg" width="57" height="57" alt="">
+              <img class="st-ring-img" src="./assets/station/239aef9b9807aa9c.svg" width="57" height="57" alt="">
+              <span class="st-ring-text st-ring-text--charging"><span class="st-pct">83<small>%</small></span><span class="st-state-sub">充电中</span></span>
+            </div>
+            <div class="st-info">
+              <div class="st-title-row"><h2 class="st-name">102号直流</h2><span class="st-badge st-badge--fast">快充</span></div>
+              <div class="st-specs">
+                <div class="st-spec-row"><span>直流枪</span><span class="st-vsep"></span><span>车位号101</span></div>
+                <div class="st-spec-row st-spec-row--tight"><span>额定</span><span>150kW</span><span>200V-750V</span><span>250A</span></div>
+                <div class="st-spec-row">国标2015</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="st-item" data-status="charging" data-type="slow">
+            <div class="st-ring-wrap" aria-label="状态：充电中 57%">
+              <img class="st-ring-img" src="./assets/station/3c399565705bee1b.svg" width="57" height="57" alt="">
+              <img class="st-ring-arc-57" src="./assets/station/aad17cc294263d89.svg" width="44" height="57" alt="">
+              <span class="st-ring-text st-ring-text--charging"><span class="st-pct">57<small>%</small></span><span class="st-state-sub">充电中</span></span>
+            </div>
+            <div class="st-info">
+              <div class="st-title-row"><h2 class="st-name">103号直流</h2><span class="st-badge st-badge--slow">慢充</span></div>
+              <div class="st-specs">
+                <div class="st-spec-row"><span>直流枪</span><span class="st-vsep"></span><span>车位号101</span></div>
+                <div class="st-spec-row st-spec-row--tight"><span>额定</span><span>150kW</span><span>200V-750V</span><span>250A</span></div>
+                <div class="st-spec-row">国标2015</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="st-item" data-status="fault" data-type="fast">
+            <div class="st-ring-wrap" aria-label="状态：故障">
+              <img class="st-ring-img" src="./assets/station/06a8b821f6956e23.svg" width="57" height="57" alt="">
+              <span class="st-ring-text st-ring-text--fault">故障</span>
+            </div>
+            <div class="st-info">
+              <div class="st-title-row"><h2 class="st-name">104号直流</h2><span class="st-badge st-badge--fast">快充</span></div>
+              <div class="st-specs">
+                <div class="st-spec-row"><span>直流枪</span><span class="st-vsep"></span><span>车位号101</span></div>
+                <div class="st-spec-row st-spec-row--tight"><span>额定</span><span>150kW</span><span>200V-750V</span><span>250A</span></div>
+                <div class="st-spec-row">国标2015</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="st-item" data-status="plugged" data-type="slow">
+            <div class="st-ring-wrap" aria-label="状态：已插枪">
+              <img class="st-ring-img" src="./assets/station/00215c95e84c33fc.svg" width="57" height="57" alt="">
+              <span class="st-ring-text st-ring-text--orange">已插枪</span>
+            </div>
+            <div class="st-info">
+              <div class="st-title-row"><h2 class="st-name">105号直流</h2><span class="st-badge st-badge--slow">慢充</span></div>
+              <div class="st-specs">
+                <div class="st-spec-row"><span>直流枪</span><span class="st-vsep"></span><span>车位号101</span></div>
+                <div class="st-spec-row st-spec-row--tight"><span>额定</span><span>150kW</span><span>200V-750V</span><span>250A</span></div>
+                <div class="st-spec-row">国标2015</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="st-item" data-status="offline" data-type="fast">
+            <div class="st-ring-wrap" aria-label="状态：离网">
+              <img class="st-ring-img" src="./assets/station/4b66a56aa69efb1d.svg" width="57" height="57" alt="">
+              <span class="st-ring-text st-ring-text--offline">离网</span>
+            </div>
+            <div class="st-info">
+              <div class="st-title-row"><h2 class="st-name">106号直流</h2><span class="st-badge st-badge--fast">快充</span></div>
+              <div class="st-specs">
+                <div class="st-spec-row"><span>直流枪</span><span class="st-vsep"></span><span>车位号101</span></div>
+                <div class="st-spec-row st-spec-row--tight"><span>额定</span><span>150kW</span><span>200V-750V</span><span>250A</span></div>
+                <div class="st-spec-row">国标2015</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="st-item" data-status="locked" data-type="slow">
+            <div class="st-ring-wrap" aria-label="状态：预约锁定">
+              <img class="st-ring-img" src="./assets/station/00215c95e84c33fc.svg" width="57" height="57" alt="">
+              <span class="st-ring-text st-ring-text--orange">预约<br>锁定</span>
+            </div>
+            <div class="st-info">
+              <div class="st-title-row"><h2 class="st-name">107号直流</h2><span class="st-badge st-badge--slow">慢充</span></div>
+              <div class="st-specs">
+                <div class="st-spec-row"><span>直流枪</span><span class="st-vsep"></span><span>车位号101</span></div>
+                <div class="st-spec-row st-spec-row--tight"><span>额定</span><span>150kW</span><span>200V-750V</span><span>250A</span></div>
+                <div class="st-spec-row">国标2015</div>
+              </div>
+            </div>
+          </article>
+
+          <p class="st-empty" id="st-empty" hidden>当前筛选条件下暂无示例终端。</p>
+        </section>
+
+        <footer class="st-bottom-bar">
+          <div class="st-bottom-inner">
+            <div class="st-price">
+              <span class="st-price-num">0.7400</span>
+              <span class="st-price-unit">元/度</span>
+            </div>
+            <a class="st-scan-btn" href="./scan-charge.html">
+              <img src="./assets/station/05922e02decf58a1.svg" width="16.5" height="16.5" alt="" aria-hidden="true">
+              <span>扫码充电</span>
+            </a>
+          </div>
+          <div class="st-home-indicator" aria-hidden="true">
+            <span class="st-home-pill"></span>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <div class="app-toast" id="app-toast" role="status" aria-live="polite"></div>
+
+  <script src="./flow-nav.js"></script>
+  <script>
+    (function () {
+      const chips = Array.from(document.querySelectorAll('.st-chip[data-status-filter]'));
+      const items = Array.from(document.querySelectorAll('.st-item'));
+      const empty = document.getElementById('st-empty');
+      const toast = document.getElementById('app-toast');
+      let statusFilter = 'all';
+      let typeFilter = 'all';
+      let t = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('is-visible');
+        clearTimeout(t);
+        t = setTimeout(() => toast.classList.remove('is-visible'), 2000);
+      }
+
+      function apply() {
+        let count = 0;
+        items.forEach((el) => {
+          const okS = statusFilter === 'all' || el.dataset.status === statusFilter;
+          const okT = typeFilter === 'all' || el.dataset.type === typeFilter;
+          const show = okS && okT;
+          el.hidden = !show;
+          if (show) count++;
+        });
+        empty.hidden = count > 0;
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          statusFilter = chip.dataset.statusFilter;
+          chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+          apply();
+        });
+      });
+
+      const cycle = ['all', 'fast', 'slow'];
+      const labels = { all: '筛选', fast: '快充', slow: '慢充' };
+      const cycleBtn = document.getElementById('type-cycle-btn');
+      cycleBtn.addEventListener('click', () => {
+        typeFilter = cycle[(cycle.indexOf(typeFilter) + 1) % cycle.length];
+        cycleBtn.textContent = labels[typeFilter];
+        apply();
+        showToast(typeFilter === 'all' ? '已恢复全部功率类型' : `已筛选：${labels[typeFilter]}终端`);
+      });
+    })();
+  </script>
+</body>
+</html>

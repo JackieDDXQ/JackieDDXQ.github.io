@@ -94,11 +94,14 @@
   document.querySelector('[data-home-views]').addEventListener('click', event => {
     const button = event.target.closest('[data-home-view]');
     if (!button) return;
-    const fragment = button.dataset.homeView === 'questions'
+    const view = button.dataset.homeView;
+    const fragment = view === 'questions'
       ? tabs.find(tab => tab.getAttribute('aria-selected') === 'true').hash
-      : '#collections';
+      : view === 'prototypes'
+        ? '#prototypes'
+        : '#collections';
     history.replaceState(history.state, '', location.pathname + location.search + fragment);
-    if (button.dataset.homeView === 'questions') {
+    if (view === 'questions') {
       select(tabs.find(tab => tab.getAttribute('aria-selected') === 'true').dataset.question, true);
     } else {
       stopMotion();

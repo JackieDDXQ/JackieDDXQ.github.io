@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>电站详情 · 和包出行充电（Figma 复刻预览）</title>
+  <meta name="description" content="金科-特来电项目植入 App 端「电站详情-未开通会员」Figma 设计稿前端复刻预览。">
+  <meta name="theme-color" content="#e6f2ff">
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./preview.css">
+  <link rel="stylesheet" href="./station-detail.css">
+</head>
+<body>
+  <header class="preview-toolbar" aria-label="单页预览导航">
+    <div class="preview-toolbar-left">
+      <a class="preview-back" href="./index.html#station-detail">← 返回演示台</a>
+      <span class="preview-badge">主流程 2/7 · 电站详情</span>
+    </div>
+    <div class="preview-toolbar-right">
+      <div class="preview-step-links">
+        <a class="preview-step-link" href="./station-list.html">← 找站首页</a>
+        <a class="preview-step-link" href="./scan-charge.html">扫码充电 →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="preview-stage">
+    <div class="phone-frame" role="region" aria-label="电站详情页面预览">
+      <article class="sd-screen">
+        <!-- Ambient top blue wash -->
+        <div class="sd-top-bg" aria-hidden="true">
+          <img src="./assets/station/c0d72ea379194346.svg" width="375" height="586" alt="">
+        </div>
+
+        <!-- Status bar + Nav -->
+        <header class="sd-header">
+          <div class="sd-statusbar" aria-hidden="true">
+            <p class="sd-status-time">9:41</p>
+            <img class="sd-status-cellular" src="./assets/station/3e53a42667b03793.svg" width="17" height="11" alt="">
+            <img class="sd-status-wifi" src="./assets/station/142384550c89e2f1.svg" width="16" height="11" alt="">
+            <div class="sd-status-battery">
+              <div class="sd-battery-border"></div>
+              <img class="sd-battery-cap" src="./assets/station/df91f70f7db22ffd.svg" width="2" height="4" alt="">
+              <div class="sd-battery-fill"></div>
+            </div>
+          </div>
+          <div class="sd-navbar">
+            <a class="sd-nav-back" href="./station-list.html" data-flow-back aria-label="返回上一页">
+              <img src="./assets/station/20fcac5511a38f00.svg" width="24" height="24" alt="">
+            </a>
+            <h1 class="sd-nav-title">电站详情</h1>
+          </div>
+        </header>
+
+        <!-- Gallery + Station Card + Fast/Slow Summary -->
+        <section class="sd-hero-stack" aria-label="电站概况">
+          <div class="sd-gallery" role="list" aria-label="电站实景图">
+            <button type="button" class="sd-photo-card" role="listitem" aria-label="查看实景图 1：场站入口" data-toast="预览模式：场站实景图 1（场站入口）">
+              <span class="sd-photo-crop sd-photo-crop--1">
+                <img src="./assets/station/bc7fd4653b268c2e.png" alt="沿湖大道充电站入口实景">
+              </span>
+            </button>
+            <button type="button" class="sd-photo-card" role="listitem" aria-label="查看实景图 2：停车指引" data-toast="预览模式：场站实景图 2（行车路线指引）">
+              <span class="sd-photo-crop sd-photo-crop--2">
+                <img src="./assets/station/bc7fd4653b268c2e.png" alt="沿湖大道充电站行车指引实景">
+              </span>
+            </button>
+            <button type="button" class="sd-photo-card" role="listitem" aria-label="查看实景图 3：找桩区域" data-toast="预览模式：场站实景图 3（找桩区）">
+              <span class="sd-photo-crop sd-photo-crop--3">
+                <img src="./assets/station/bc7fd4653b268c2e.png" alt="沿湖大道充电站桩位区域">
+              </span>
+            </button>
+          </div>
+
+          <div class="sd-card sd-station-card">
+            <div class="sd-station-head">
+              <h2 class="sd-station-name">沿湖大道充电站</h2>
+              <div class="sd-station-meta">
+                <span>正常营业</span>
+                <span class="sd-divider-v" aria-hidden="true"></span>
+                <span>公共</span>
+                <span class="sd-divider-v" aria-hidden="true"></span>
+                <span>营业时间0:00-24:00</span>
+              </div>
+            </div>
+            <div class="sd-station-address-row">
+              <p class="sd-address-text">武汉市洪山区洪山街道武汉理工大学南湖新校区...</p>
+              <button type="button" class="sd-distance-btn" data-toast="示例导航：距离当前位置 3.2km">
+                <span>3.2km</span>
+                <img src="./assets/station/e69d40655aa1c4f8.svg" width="18" height="18" alt="" aria-hidden="true">
+              </button>
+            </div>
+          </div>
+
+          <div class="sd-card sd-gun-summary">
+            <button type="button" class="sd-gun-pill sd-gun-pill--fast" data-filter="fast" aria-pressed="false">
+              <span class="sd-gun-pill-top">
+                <span class="sd-gun-pill-left">
+                  <span class="sd-type-badge sd-type-badge--fast">快充</span>
+                  <span class="sd-gun-count">
+                    <span class="sd-gun-count-label">空闲</span><strong>6</strong><span>/12</span>
+                  </span>
+                </span>
+                <img class="sd-chevron" src="./assets/station/a9474c62a914b7dc.svg" width="6" height="12" alt="" aria-hidden="true">
+              </span>
+              <span class="sd-gun-power">最高150kW</span>
+            </button>
+
+            <button type="button" class="sd-gun-pill sd-gun-pill--slow" data-filter="slow" aria-pressed="false">
+              <span class="sd-gun-pill-top">
+                <span class="sd-gun-pill-left">
+                  <span class="sd-type-badge sd-type-badge--slow">慢充</span>
+                  <span class="sd-gun-count">
+                    <span class="sd-gun-count-label">空闲</span><strong>8</strong><span>/12</span>
+                  </span>
+                </span>
+                <img class="sd-chevron" src="./assets/station/eb446652bfa0bf14.svg" width="6" height="12" alt="" aria-hidden="true">
+              </span>
+              <span class="sd-gun-power">最高7kW</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Anchor Tabs -->
+        <nav class="sd-tabs" role="tablist" aria-label="电站详情分类">
+          <button type="button" class="sd-tab" role="tab" aria-selected="true" data-anchor="section-price">价格</button>
+          <button type="button" class="sd-tab" role="tab" aria-selected="false" data-anchor="section-terminals">终端</button>
+          <button type="button" class="sd-tab" role="tab" aria-selected="false" data-anchor="section-info">电站</button>
+        </nav>
+
+        <!-- Sections -->
+        <div class="sd-sections">
+          <!-- Price section -->
+          <section class="sd-card sd-price-card" id="section-price" aria-label="充电价格与费用规则">
+            <div class="sd-price-split">
+              <div class="sd-price-col sd-price-col--orig">
+                <div class="sd-price-col-head">原价</div>
+                <div class="sd-price-col-body">
+                  <div class="sd-price-num-row">
+                    <span class="sd-price-orig-val">0.7400</span>
+                    <span class="sd-price-unit">元/度</span>
+                  </div>
+                  <div class="sd-price-sub">
+                    <span class="sd-price-sub--strike">16:00 开始 0.8399元/度</span>
+                    <button type="button" class="sd-price-period-btn" id="open-period-modal">
+                      <span>全部时段</span>
+                      <img class="sd-chevron" src="./assets/station/182b4b68de7d8201.svg" width="6" height="12" alt="" aria-hidden="true">
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sd-price-col sd-price-col--vip">
+                <div class="sd-price-col-head">
+                  <span class="sd-vip-gem-wrap" aria-hidden="true">
+                    <span class="sd-vip-gem">
+                      <img src="./assets/station/6a7d864394b19cf8.png" alt="">
+                    </span>
+                  </span>
+                  <span>尊享会员价</span>
+                </div>
+                <div class="sd-price-col-body">
+                  <div>
+                    <div class="sd-price-num-row">
+                      <span class="sd-price-vip-prefix">最低</span>
+                      <span class="sd-price-vip-val">0.6700</span>
+                      <span class="sd-price-unit">元/度</span>
+                    </div>
+                    <p class="sd-vip-note">充电最高享91折</p>
+                  </div>
+                  <a class="sd-vip-cta" href="./membership-center.html">
+                    <span>开通会员</span>
+                    <img class="sd-chevron" src="./assets/station/5ef7e33c29dc2bc0.svg" width="6" height="12" alt="" aria-hidden="true">
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="sd-fee-box">
+              <div class="sd-fee-head">
+                <img src="./assets/station/aa93a939be7fcfb0.svg" width="18" height="18" alt="" aria-hidden="true">
+                <span>停车费</span>
+              </div>
+              <p class="sd-fee-desc">停车费以现场公示为准</p>
+            </div>
+
+            <div class="sd-fee-box">
+              <div class="sd-fee-head">
+                <img src="./assets/station/5243148b89e33ce8.svg" width="18" height="18" alt="" aria-hidden="true">
+                <span>超时占用</span>
+              </div>
+              <p class="sd-fee-desc sd-fee-desc--compact">充电结束后免费60分钟，超时1.0000元/分钟，封顶50元</p>
+            </div>
+          </section>
+
+          <!-- Charging terminals section -->
+          <section class="sd-card sd-terminals-card" id="section-terminals" aria-labelledby="terminals-heading">
+            <div class="sd-card-header">
+              <h2 class="sd-card-title" id="terminals-heading">充电终端(24)</h2>
+              <a class="sd-more-btn" href="./station-terminals.html" style="text-decoration:none;">
+                <span id="more-label">查看更多</span>
+                <img class="sd-chevron" src="./assets/station/182b4b68de7d8201.svg" width="6" height="12" alt="" aria-hidden="true">
+              </a>
+            </div>
+
+            <div class="sd-terminal-list" id="terminal-list">
+              <article class="sd-terminal-item" data-gun-type="fast">
+                <div class="sd-ring-wrap" aria-label="状态：空闲">
+                  <img class="sd-ring-img" src="./assets/station/106ca7fc98f12108.svg" width="57" height="57" alt="">
+                  <div class="sd-ring-label sd-ring-label--idle">空闲</div>
+                </div>
+                <div class="sd-terminal-info">
+                  <div class="sd-terminal-title-row">
+                    <h3 class="sd-terminal-name">101号直流</h3>
+                    <span class="sd-terminal-tag sd-terminal-tag--fast">快充</span>
+                  </div>
+                  <div class="sd-terminal-specs">
+                    <div class="sd-spec-line">
+                      <span>直流枪</span>
+                      <span class="sd-divider-v" aria-hidden="true"></span>
+                      <span>车位号101</span>
+                    </div>
+                    <div class="sd-spec-line sd-spec-line--tight">
+                      <span>额定</span><span>150kW</span><span>200V-750V</span><span>250A</span>
+                    </div>
+                    <div class="sd-spec-line">国标2015</div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="sd-terminal-item" data-gun-type="fast">
+                <div class="sd-ring-wrap" aria-label="状态：充电中 83%">
+                  <img class="sd-ring-img" src="./assets/station/3c399565705bee1b.svg" width="57" height="57" alt="">
+                  <img class="sd-ring-img" src="./assets/station/239aef9b9807aa9c.svg" width="57" height="57" alt="">
+                  <div class="sd-ring-label sd-ring-label--charging">
+                    <span class="sd-ring-pct">83<small>%</small></span>
+                    <span class="sd-ring-state">充电中</span>
+                  </div>
+                </div>
+                <div class="sd-terminal-info">
+                  <div class="sd-terminal-title-row">
+                    <h3 class="sd-terminal-name">101号直流</h3>
+                    <span class="sd-terminal-tag sd-terminal-tag--fast">快充</span>
+                  </div>
+                  <div class="sd-terminal-specs">
+                    <div class="sd-spec-line">
+                      <span>直流枪</span>
+                      <span class="sd-divider-v" aria-hidden="true"></span>
+                      <span>车位号102</span>
+                    </div>
+                    <div class="sd-spec-line sd-spec-line--tight">
+                      <span>额定</span><span>150kW</span><span>200V-750V</span><span>250A</span>
+                    </div>
+                    <div class="sd-spec-line">国标2015</div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="sd-terminal-item" data-gun-type="slow">
+                <div class="sd-ring-wrap" aria-label="状态：充电中 57%">
+                  <img class="sd-ring-img" src="./assets/station/3c399565705bee1b.svg" width="57" height="57" alt="">
+                  <img class="sd-ring-arc-57" src="./assets/station/aad17cc294263d89.svg" width="44" height="57" alt="">
+                  <div class="sd-ring-label sd-ring-label--charging">
+                    <span class="sd-ring-pct">57<small>%</small></span>
+                    <span class="sd-ring-state">充电中</span>
+                  </div>
+                </div>
+                <div class="sd-terminal-info">
+                  <div class="sd-terminal-title-row">
+                    <h3 class="sd-terminal-name">101号直流</h3>
+                    <span class="sd-terminal-tag sd-terminal-tag--slow">慢充</span>
+                  </div>
+                  <div class="sd-terminal-specs">
+                    <div class="sd-spec-line">
+                      <span>直流枪</span>
+                      <span class="sd-divider-v" aria-hidden="true"></span>
+                      <span>车位号103</span>
+                    </div>
+                    <div class="sd-spec-line sd-spec-line--tight">
+                      <span>额定</span><span>150kW</span><span>200V-750V</span><span>250A</span>
+                    </div>
+                    <div class="sd-spec-line">国标2015</div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Station info section -->
+          <section class="sd-card sd-info-card" id="section-info" aria-labelledby="info-heading">
+            <div class="sd-card-header">
+              <h2 class="sd-card-title" id="info-heading">电站信息</h2>
+            </div>
+            <div class="sd-info-list">
+              <div class="sd-info-row">
+                <span class="sd-info-key">营业时间</span>
+                <p class="sd-info-val">00:00-24:00</p>
+              </div>
+              <div class="sd-info-row">
+                <span class="sd-info-key">停车说明</span>
+                <p class="sd-info-val">地下一层乙区，进场后按照现场指引停入充电车位</p>
+              </div>
+              <div class="sd-info-row">
+                <span class="sd-info-key">场地指引</span>
+                <p class="sd-info-val">从东门进入后直行，充电区在地下一层</p>
+              </div>
+              <div class="sd-info-row">
+                <span class="sd-info-key">服务提供</span>
+                <p class="sd-info-val">北京觉观科技有限公司</p>
+              </div>
+              <div class="sd-info-row">
+                <span class="sd-info-key">发票提供</span>
+                <p class="sd-info-val">北京觉观科技有限公司</p>
+              </div>
+              <div class="sd-info-row">
+                <span class="sd-info-key">客服热线</span>
+                <p class="sd-info-val">有任何问题请拨打 <a class="sd-hotline" href="tel:4001300001">4001-300-001</a></p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Sticky Bottom Bar -->
+        <footer class="sd-bottom-bar">
+          <div class="sd-bottom-inner">
+            <div class="sd-bottom-price">
+              <span class="sd-bottom-price-num">0.7400</span>
+              <span class="sd-bottom-price-unit">元/度</span>
+            </div>
+            <a class="sd-scan-btn" href="./scan-charge.html" style="text-decoration:none;">
+              <img class="sd-scan-icon" src="./assets/station/05922e02decf58a1.svg" width="16.5" height="16.5" alt="" aria-hidden="true">
+              <span>扫码充电</span>
+            </a>
+          </div>
+          <div class="sd-home-indicator" aria-hidden="true">
+            <span class="sd-home-pill"></span>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <!-- Price period bottom sheet -->
+  <div class="app-modal-backdrop" id="period-modal" role="dialog" aria-modal="true" aria-labelledby="period-modal-title" hidden>
+    <div class="app-sheet">
+      <div class="app-sheet-header">
+        <h2 class="app-sheet-title" id="period-modal-title">全部时段电价（示意）</h2>
+        <button type="button" class="app-sheet-close" id="close-period-modal" aria-label="关闭弹窗">×</button>
+      </div>
+      <div class="app-sheet-body">
+        <p style="margin:0 0 8px;">以下为原型演示用的分时价格示意，实际结算以订单页及供应方实时价格为准。</p>
+        <table class="sd-period-table">
+          <thead>
+            <tr>
+              <th>时段</th>
+              <th>原价</th>
+              <th>尊享 91 折</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>00:00 - 08:00</td>
+              <td>0.6400 元/度</td>
+              <td>0.5824 元/度</td>
+            </tr>
+            <tr class="is-current">
+              <td>08:00 - 16:00（当前）</td>
+              <td>0.7400 元/度</td>
+              <td>0.6700 元/度</td>
+            </tr>
+            <tr>
+              <td>16:00 - 24:00</td>
+              <td>0.8399 元/度</td>
+              <td>0.7643 元/度</td>
+            </tr>
+          </tbody>
+        </table>
+        <a class="app-sheet-cta" href="./membership-center.html">去会员中心对比折扣 →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-toast" id="app-toast" role="status" aria-live="polite"></div>
+
+  <script src="./flow-nav.js"></script>
+  <script>
+    (function () {
+      const toast = document.getElementById('app-toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2200);
+      }
+
+      document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('[data-toast]');
+        if (trigger) showToast(trigger.getAttribute('data-toast'));
+      });
+
+      // Anchor tabs scroll & active state
+      const tabs = Array.from(document.querySelectorAll('.sd-tab'));
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+          const target = document.getElementById(tab.dataset.anchor);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      // Fast / slow filter toggle
+      const filterBtns = Array.from(document.querySelectorAll('.sd-gun-pill[data-filter]'));
+      const terminalItems = Array.from(document.querySelectorAll('.sd-terminal-item'));
+      let activeFilter = null;
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const type = btn.dataset.filter;
+          activeFilter = activeFilter === type ? null : type;
+          filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === activeFilter)));
+          terminalItems.forEach((item) => {
+            item.hidden = activeFilter !== null && item.dataset.gunType !== activeFilter;
+          });
+          document.getElementById('section-terminals').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          showToast(activeFilter ? `已筛选：${activeFilter === 'fast' ? '快充' : '慢充'}终端（再次点击恢复全部）` : '已恢复显示全部终端');
+        });
+      });
+
+      // Period sheet modal
+      const modal = document.getElementById('period-modal');
+      const openBtn = document.getElementById('open-period-modal');
+      const closeBtn = document.getElementById('close-period-modal');
+
+      function openModal() {
+        modal.hidden = false;
+        requestAnimationFrame(() => modal.classList.add('is-open'));
+        closeBtn.focus();
+      }
+      function closeModal() {
+        modal.classList.remove('is-open');
+        setTimeout(() => { modal.hidden = true; openBtn.focus(); }, 220);
+      }
+
+      openBtn.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.hidden) closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>
