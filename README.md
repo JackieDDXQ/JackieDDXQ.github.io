@@ -37,6 +37,16 @@ npm run build
 
 Run a prototype's own install/build commands only from its directory when that prototype is being changed.
 
+## UI regression checks
+
+With the root preview running on port 8080, run `npm run check:ui` in a second terminal. The runner uses the existing Playwright browser checks and the network-model test; it does not build, commit or publish anything. Microsoft Edge and Playwright must be available. If Playwright is outside the project, set `PLAYWRIGHT_PATH` to that package's absolute directory first. List the checks without running them with `node scripts/check-ui.cjs --list`. Browser reports/screenshots use the system temporary directory by default.
+
+For a read-only entry-page inventory, run `node scripts/ui-audit.cjs`. Optional environment variables: `UI_AUDIT_WIDTHS=768,1024`, `UI_AUDIT_SCREENSHOTS=all`, and `UI_AUDIT_DIR` for an output folder. `scripts/prototype-ui-audit.cjs` inventories canonical prototype entries and linked app routes. Passing these checks does not replace visual/content review of untested dialogs or flows; scope and remaining gaps are tracked in `docs/REFACTOR_PLAN.md`.
+
+The three rights-management app entries include a readable fallback with links to the complete case and prototype directory. It remains available when JavaScript is disabled or an app bundle cannot load; normal app startup replaces it. The homepage motion control also governs the AI practice module, and the system's reduced-motion preference takes priority.
+
+Additional browser checks live under `scripts/`: `fallback-ui-check.cjs` checks script-disabled reading and failed app startup; `home-motion-check.cjs` checks pause/resume and reduced motion; `dictionary-ui-check.cjs` exercises the local dictionary demonstration. Run them with the preview server on port 8080, Playwright and Microsoft Edge available; set `PLAYWRIGHT_PATH` if Playwright is supplied outside this repository.
+
 On Windows, `scripts/start-prototype-servers.bat` starts the portfolio and all three Vite development servers.
 
 ## URL compatibility

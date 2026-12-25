@@ -620,90 +620,45 @@
             background-color: #f5f5f5;
         }
     </style>
+    <link rel="stylesheet" href="navigation.css">
+    <link rel="stylesheet" href="product-editor.css">
 </head>
 <body>
     <div class="container">
-        <aside class="sidebar">
-            <div class="sidebar-header">
-                <h1>万象系统</h1>
-            </div>
-            <ul class="menu">
-                <li class="menu-item">
-                    <a href="index.html">
-                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                            <polyline points="9 22 9 12 15 12 15 22"/>
-                        </svg>首页
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="#权益管理">
-                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                            <polyline points="14 2 14 8 20 8"/>
-                            <line x1="16" y1="13" x2="8" y2="13"/>
-                            <line x1="16" y1="17" x2="8" y2="17"/>
-                            <polyline points="10 9 9 9 8 9"/>
-                        </svg>权益管理
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="#全部订单">
-                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                            <polyline points="14 2 14 8 20 8"/>
-                            <line x1="16" y1="13" x2="8" y2="13"/>
-                            <line x1="16" y1="17" x2="8" y2="17"/>
-                            <polyline points="10 9 9 9 8 9"/>
-                        </svg>全部订单
-                    </a>
-                </li>
-                <li class="menu-item has-submenu active open">
-                    <a href="#实物商城">
-                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="9" cy="21" r="1"/>
-                            <circle cx="20" cy="21" r="1"/>
-                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-                        </svg>实物商城
-                    </a>
-                    <ul class="submenu open">
-                        <li class="submenu-item">
-                            <a href="index.html">上架管理</a>
-                        </li>
-                        <li class="submenu-item">
-                            <a href="order-manage.html">订单管理</a>
-                        </li>
-                        <li class="submenu-item">
-                            <a href="address-manage.html">地址管理</a>
-                        </li>
-                    </ul>
-                </li>
-                <li class="menu-item">
-                    <a href="brand-manage.html">
-                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                            <polyline points="14 2 14 8 20 8"/>
-                            <line x1="16" y1="13" x2="8" y2="13"/>
-                            <line x1="16" y1="17" x2="8" y2="17"/>
-                            <polyline points="10 9 9 9 8 9"/>
-                        </svg>品牌管理
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="store-manage.html">
-                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                            <polyline points="14 2 14 8 20 8"/>
-                            <line x1="16" y1="13" x2="8" y2="13"/>
-                            <line x1="16" y1="17" x2="8" y2="17"/>
-                            <polyline points="10 9 9 9 8 9"/>
-                        </svg>门店管理
-                    </a>
-                </li>
-            </ul>
+        <aside class="sidebar emall-navigation">
+            <div class="sidebar-header"><strong>万象 · 实物商城</strong></div>
+            <nav aria-label="实物商城后台">
+                <ul class="menu">
+                    <li class="menu-item active"><a href="index.html" aria-current="location">上架管理</a></li>
+                    <li class="menu-item"><a href="order-manage.html">订单管理</a></li>
+                    <li class="menu-item"><a href="brand-manage.html">品牌管理</a></li>
+                    <li class="menu-item"><a href="store-manage.html">门店管理</a></li>
+                    <li class="menu-item"><a href="staff-manage.html">店员管理</a></li>
+                    <li class="menu-item"><a href="address-manage.html">地址管理</a></li>
+                    <li class="menu-item"><a href="h5-new.html">会员商城预览</a></li>
+                    <li class="menu-item"><a href="../../../physical-mall.html">返回项目案例</a></li>
+                </ul>
+            </nav>
+            <p class="emall-nav-note">交互原型 · 示例数据<br>不连接真实业务服务</p>
         </aside>
 
         <main class="main-content">
+            <details class="emall-mobile-navigation">
+                <summary>实物商城导航 · 新建商品</summary>
+                <nav aria-label="实物商城手机导航">
+                    <ul class="menu">
+                    <li class="menu-item active"><a href="index.html" aria-current="location">上架管理</a></li>
+                    <li class="menu-item"><a href="order-manage.html">订单管理</a></li>
+                    <li class="menu-item"><a href="brand-manage.html">品牌管理</a></li>
+                    <li class="menu-item"><a href="store-manage.html">门店管理</a></li>
+                    <li class="menu-item"><a href="staff-manage.html">店员管理</a></li>
+                    <li class="menu-item"><a href="address-manage.html">地址管理</a></li>
+                    <li class="menu-item"><a href="h5-new.html">会员商城预览</a></li>
+                    <li class="menu-item"><a href="../../../physical-mall.html">返回项目案例</a></li>
+                    </ul>
+                </nav>
+                <p class="emall-nav-note">交互原型 · 示例数据，不连接真实业务服务</p>
+            </details>
             <header class="top-bar">
                 <div class="top-bar-left">
                     <button class="toggle-btn">
@@ -745,7 +700,7 @@
                         </svg>
                     </button>
                     <button class="user-btn">
-                        <img src="" alt="用户头像"/>
+                        <span aria-hidden="true">示例</span>
                     </button>
                 </div>
             </header>
@@ -754,15 +709,17 @@
                 <div class="page-header">
                     <h1 class="page-title">新建商品</h1>
                     <div class="btn-group">
-                        <button class="btn btn-secondary" onclick="goBack()">
+                        <a class="btn btn-secondary" href="index.html">
                             <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <polyline points="15 18 9 12 15 6"/>
                             </svg>
                             返回
-                        </button>
+                        </a>
                     </div>
                 </div>
 
+                <p class="product-note">商品编辑演示：图片仅在本页预览，检查配置不会保存或发布商品。刷新或离开页面会丢失修改。</p>
+                <noscript><p class="product-note">图片编辑和配置检查需要 JavaScript；字段说明及返回链接仍可浏览。</p></noscript>
                 <div class="detail-panel">
                     <div class="panel-header">
                         <span class="panel-title">基本信息</span>
@@ -802,7 +759,7 @@
                                     <option value="brand3">品牌C</option>
                                     <option value="brand4">品牌D</option>
                                 </select>
-                                <span style="font-size: 12px; color: #999; margin-top: 4px; display: block;">(门店随关联品牌同步)</span>
+                                <span style="font-size: 12px; color: #999; margin-top: 4px; display: block;">(品牌选项为样例，本原型不连接门店数据)</span>
                             </div>
                         </div>
                         <div class="form-row">
@@ -845,8 +802,8 @@
                         <div class="carousel-manager">
                             <div class="carousel-container" id="carouselContainer">
                                 <div class="carousel-item image">
-                                    <img src="https://via.placeholder.com/150" alt="商品图片">
-                                    <button class="sort-btn" title="拖动排序">
+                                    <img src="product-placeholder.svg" alt="商品图片">
+                                    <button class="sort-btn" title="向前移动图片">
                                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                             <polyline points="12 19 19 12 12 5"/>
                                             <polyline points="5 12 12 19 19 12"/>
@@ -856,8 +813,8 @@
                                     <span class="primary-badge">封面</span>
                                 </div>
                                 <div class="carousel-item image">
-                                    <img src="https://via.placeholder.com/150" alt="商品图片">
-                                    <button class="sort-btn" title="拖动排序">
+                                    <img src="product-placeholder.svg" alt="商品图片">
+                                    <button class="sort-btn" title="向前移动图片">
                                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                             <polyline points="12 19 19 12 12 5"/>
                                             <polyline points="5 12 12 19 19 12"/>
@@ -949,7 +906,7 @@
                                         </svg>
                                     </button>
                                 </div>
-                                <div class="editor-content" contenteditable="true" placeholder="请输入商品描述"></div>
+                                <div class="editor-content" role="textbox" aria-label="商品描述" aria-multiline="true" contenteditable="true" placeholder="请输入商品描述"></div>
                             </div>
                         </div>
                         <div style="border-top: 1px solid #eee; padding-top: 15px;">
@@ -959,8 +916,8 @@
                             <div class="carousel-manager">
                                 <div class="carousel-container" id="detailContainer">
                                     <div class="carousel-item image">
-                                        <img src="https://via.placeholder.com/150" alt="详情图片">
-                                        <button class="sort-btn" title="拖动排序">
+                                        <img src="product-placeholder.svg" alt="详情图片">
+                                        <button class="sort-btn" title="向前移动图片">
                                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                                 <polyline points="12 19 19 12 12 5"/>
                                                 <polyline points="5 12 12 19 19 12"/>
@@ -969,8 +926,8 @@
                                         <button class="remove-btn" onclick="removeImage(this, 'detail')">×</button>
                                     </div>
                                     <div class="carousel-item image">
-                                        <img src="https://via.placeholder.com/150" alt="详情图片">
-                                        <button class="sort-btn" title="拖动排序">
+                                        <img src="product-placeholder.svg" alt="详情图片">
+                                        <button class="sort-btn" title="向前移动图片">
                                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                                 <polyline points="12 19 19 12 12 5"/>
                                                 <polyline points="5 12 12 19 19 12"/>
@@ -991,9 +948,10 @@
                             </div>
                         </div>
                     </div>
+                    <p id="product-feedback" class="product-note" role="status"></p>
                     <div class="form-footer">
-                        <button class="btn btn-cancel" onclick="goBack()">取消</button>
-                        <button class="btn btn-success">保存</button>
+                        <a class="btn btn-cancel" href="index.html">返回商品列表</a>
+                        <button class="btn btn-success" id="check-product" hidden>检查商品配置</button>
                     </div>
                 </div>
             </div>
@@ -1013,35 +971,6 @@
             });
         });
 
-        function goBack() {
-            window.history.back();
-        }
-
-        function formatText(command) {
-            document.execCommand(command, false, null);
-            document.querySelector('.editor-content').focus();
-        }
-
-        function uploadImage(type) {
-            alert(type === 'carousel' ? '轮播图上传功能开发中' : '详情图上传功能开发中');
-        }
-
-        function removeImage(btn, type) {
-            const item = btn.parentElement;
-            const container = document.getElementById(type === 'carousel' ? 'carouselContainer' : 'detailContainer');
-            const images = container.querySelectorAll('.carousel-item.image');
-            
-            if (type === 'carousel') {
-                if (images.length > 1) {
-                    item.remove();
-                    updateCoverBadge();
-                } else {
-                    alert('轮播图至少保留一张图片');
-                }
-            } else {
-                item.remove();
-            }
-        }
 
         function updateCoverBadge() {
             const container = document.getElementById('carouselContainer');
@@ -1063,9 +992,7 @@
             });
         }
 
-        function openStoreModal() {
-            alert('门店关联功能开发中');
-        }
     </script>
+    <script src="product-editor.js"></script>
 </body>
 </html>

@@ -1,0 +1,21 @@
+/* Order dialogs use the same contained workbench shell as brand/store/staff. */
+#detail-modal .modal { max-width: 800px; }
+#batch-ship-modal .modal { max-width: 560px; }
+.modal-body { overflow-wrap: anywhere; }
+.modal-body .detail-row > span { min-width: 0; }
+.modal-body .detail-row > label { flex-shrink: 0; }
+.modal-body .history-header { flex-wrap: wrap; gap: 6px; }
+.modal-footer { flex-wrap: wrap; }
+.table-header-left { flex-wrap: wrap; }
+.table-header-left .btn, .table-header-left label { white-space: nowrap; }
+.modal-body .order-info > div { gap: 12px; flex-wrap: wrap; }
+.modal-body .order-info > div > span { min-width: 0; }
+.modal-body table { min-width: 460px; }
+.modal-body [tabindex]:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid var(--ops-primary, #1890ff); outline-offset: 3px;
+}
+@media (max-width: 480px) {
+    .modal-body .detail-row { flex-direction: column; gap: 4px; }
+    .modal-body .detail-row > label { width: auto; }
+    .modal-body .detail-row > span { text-align: left; }
+}

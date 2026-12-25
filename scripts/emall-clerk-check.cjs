@@ -1,0 +1,44 @@
+const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright');
+const assert=require('node:assert/strict'),path=require('node:path'),os=require('node:os');
+const url='http://127.0.0.1:8080/projects/prototypes/physical-mall/emall/h5-new.html',orderId='ORD20250523003';
+async function enter(p,account='demo-clerk'){await p.goto(url,{waitUntil:'domcontentloaded'});await p.getByRole('button',{name:'店员演示入口',exact:true}).click();await p.getByLabel('演示账号',{exact:true}).fill(account);await p.getByRole('button',{name:'进入店员演示',exact:true}).click();await p.locator('#clerkApp.active').waitFor({state:'visible'});}
+(async()=>{const b=await chromium.launch({headless:true,channel:'msedge'});try{
+ for(const width of [1440,390,320]){
+  const p=await b.newPage({viewport:{width,height:740}}),errors=[],alerts=[];p.on('pageerror',e=>{errors.push(e.message);console.error(e.stack)});p.on('dialog',async d=>{alerts.push(d.message());await d.dismiss()});await enter(p);
+  const input=p.getByLabel('样例订单号',{exact:true}),lookup=p.getByRole('button',{name:'核对样例订单',exact:true}),feedback=p.locator('#clerkVerifyFeedback'),tabs=p.locator('.clerk-tab-bar');
+  assert.equal(await p.locator('[id="clerkName"]').count(),1);assert.equal(await p.locator('#clerkName').innerText(),'demo-clerk');
+  for(const [value,message] of [['',/请填写/],['unknown',/没有找到/],['ORD20250525001',/快递配送/],['ORD20250521005',/不属于/]]){await input.fill(value);await input.press('Enter');assert.match(await feedback.innerText(),message);assert(await input.evaluate(el=>el===document.activeElement));}
+  await p.getByRole('button',{name:'填入样例订单号',exact:true}).focus();await p.keyboard.press('Space');assert.equal(await input.inputValue(),orderId);assert.match(await feedback.innerText(),/未调用摄像头/);await input.press('Enter');
+  const dialog=p.getByRole('dialog',{name:'模拟门店核销',exact:true}),cancel=dialog.getByRole('button',{name:'取消',exact:true}),apply=dialog.getByRole('button',{name:'确认模拟核销',exact:true});await dialog.waitFor();assert.match(await dialog.innerText(),/运动T恤 男款 × 2/);assert.match(await dialog.innerText(),/demo-clerk/);assert(await p.locator('#clerkApp').evaluate(el=>el.inert));
+  assert(await cancel.evaluate(el=>el===document.activeElement));await p.keyboard.press('Shift+Tab');assert(await apply.evaluate(el=>el===document.activeElement));await p.keyboard.press('Tab');assert(await cancel.evaluate(el=>el===document.activeElement));await p.keyboard.press('Escape');assert(await input.evaluate(el=>el===document.activeElement));assert.equal(await p.evaluate(id=>orders.find(o=>o.id===id).status,orderId),'pending');
+  await tabs.getByRole('button',{name:'订单',exact:true}).focus();await p.keyboard.press('Enter');assert.equal(await tabs.getByRole('button',{name:'订单',exact:true}).getAttribute('aria-current'),'page');assert(await p.locator('#clerkOrdersPage h1').evaluate(el=>el===document.activeElement));
+  assert.equal(await p.locator('.clerk-order-card').count(),1);assert.match(await p.locator('#clerkResults').innerText(),/1 \/ 1/);assert.match(await p.locator('.clerk-order-card').innerText(),/尚无本地模拟核销记录/);
+  const filters=p.getByRole('group',{name:'本店订单状态筛选'});await filters.getByRole('button',{name:'已完成',exact:true}).click();assert.equal(await p.locator('.clerk-order-card').count(),0);await filters.getByRole('button',{name:'待模拟核销',exact:true}).click();assert.equal(await p.locator('.clerk-order-card').count(),1);
+  await p.getByRole('button',{name:'核对并模拟',exact:true}).click();await cancel.click();assert(await p.getByRole('button',{name:'核对并模拟',exact:true}).evaluate(el=>el===document.activeElement));await p.getByRole('button',{name:'核对并模拟',exact:true}).click();
+  await p.emulateMedia({reducedMotion:'reduce'});assert.equal(await dialog.locator('.modal-content').evaluate(el=>getComputedStyle(el).animationName),'none');await p.screenshot({path:path.join(os.tmpdir(),'emall-clerk-confirm-'+width+'.png')});const box=await dialog.locator('.modal-content').boundingBox();assert(box.x>=0&&box.y>=0&&box.x+box.width<=width+1&&box.y+box.height<=741);
+  await apply.evaluate(el=>{el.click();el.click()});assert.equal(await p.locator('.clerk-order-card').count(),0);assert(await filters.getByRole('button',{name:'待模拟核销',exact:true}).evaluate(el=>el===document.activeElement));assert.match(await p.locator('#clerkLogFeedback').innerText(),/未执行真实核销/);
+  await filters.getByRole('button',{name:'已完成',exact:true}).click();assert.equal(await p.locator('.clerk-order-card').count(),1);assert.match(await p.locator('.clerk-order-card').innerText(),/演示操作账号：demo-clerk/);await p.screenshot({path:path.join(os.tmpdir(),'emall-clerk-orders-'+width+'.png')});
+  await tabs.getByRole('button',{name:'核销',exact:true}).click();await input.fill(orderId);await lookup.click();assert.match(await feedback.innerText(),/不能重复/);await p.getByRole('button',{name:'填入样例订单号',exact:true}).click();assert.match(await feedback.innerText(),/暂无待模拟/);
+  await tabs.getByRole('button',{name:'我的',exact:true}).click();assert.equal(await p.locator('#clerkProfileName').innerText(),'demo-clerk');await p.getByRole('button',{name:'退出登录',exact:true}).click();assert(await p.getByRole('button',{name:'店员演示入口',exact:true}).evaluate(el=>el===document.activeElement));
+  await p.getByRole('button',{name:'店员演示入口',exact:true}).click();await p.getByRole('button',{name:'进入店员演示',exact:true}).click();await p.reload();await p.locator('#clerkHomePage.active').waitFor();await tabs.getByRole('button',{name:'订单',exact:true}).click();assert.match(await p.locator('.clerk-order-card').innerText(),/demo-clerk/);assert.match(await p.locator('.clerk-order-card').innerText(),/已完成/);
+  await p.getByRole('button',{name:'退出',exact:true}).click();await p.getByRole('button',{name:'填入演示码',exact:true}).click();await p.getByRole('button',{name:'进入用户演示',exact:true}).click();await p.locator('.tab-item[data-page="orders"]').click();assert.match(await p.locator('.order-card-new').filter({hasText:orderId}).innerText(),/已完成/);
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.deepEqual(errors,[]);assert.deepEqual(alerts,[]);await p.close();console.log('PASS clerk scope, lookup, cancel/commit, filters, roles and persistence '+width);
+ }
+ for(const mode of ['demo','literal','empty','denied','account']){
+  const p=await b.newPage({viewport:{width:320,height:568}}),errors=[];p.on('pageerror',e=>errors.push(e.message));
+  await p.addInitScript(mode=>{
+   if(mode==='account')return;
+   if(mode==='denied'){Storage.prototype.setItem=()=>{throw Error('denied')};return;}
+   const orders=mode==='empty'?[]:[{id:'DEMO-test',total:1,product:{name:'<img src=x onerror=alert(1)>'+'长'.repeat(50),price:1},status:mode==='demo'?'demo':'completed',deliveryType:'pickup',pickupStore:{name:'北京中关村店',address:'样例地址',time:'样例时间'},purchaseMethod:'pay',createTime:'固定样例时间'}];localStorage.setItem('jackie-emall-h5:v1:orders',JSON.stringify(orders));
+  },mode);
+  const account=mode==='account'?'<img src=x onerror=alert(1)>'+'长'.repeat(80):'demo-clerk';await enter(p,account);
+  if(mode==='demo'){await p.getByLabel('样例订单号',{exact:true}).fill('DEMO-test');await p.getByRole('button',{name:'核对样例订单',exact:true}).click();assert.match(await p.locator('#clerkVerifyFeedback').innerText(),/不是待核销/);}
+  if(mode==='denied'){await p.getByRole('button',{name:'填入样例订单号',exact:true}).click();await p.getByRole('button',{name:'核对样例订单',exact:true}).click();await p.getByRole('button',{name:'确认模拟核销',exact:true}).click();assert.match(await p.locator('#clerkVerifyFeedback').innerText(),/刷新后不保留/);}
+  if(mode==='account'){await p.getByRole('button',{name:'填入样例订单号',exact:true}).click();await p.getByRole('button',{name:'核对样例订单',exact:true}).click();const dialog=p.getByRole('dialog',{name:'模拟门店核销',exact:true});const box=await dialog.locator('.modal-content').boundingBox();assert(box.y>=0&&box.y+box.height<=569);assert.equal(await dialog.locator('img').count(),0);await p.getByRole('button',{name:'确认模拟核销',exact:true}).click();}
+  await p.locator('.clerk-tab-bar').getByRole('button',{name:'订单',exact:true}).click();
+  if(mode==='literal'){assert.match(await p.locator('.clerk-order-product').innerText(),/<img src=x/);assert.equal(await p.locator('#clerkOrdersContent img').count(),0);assert.match(await p.locator('.clerk-order-card').innerText(),/原始样例未提供/);}
+  if(mode==='empty')assert.equal(await p.locator('.clerk-order-card').count(),0);
+  if(mode==='account'){assert.match(await p.locator('.clerk-order-card').innerText(),/<img src=x/);assert.equal(await p.locator('#clerkApp img').count(),0);assert.equal(await p.locator('#clerkName').innerText(),account);}
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.deepEqual(errors,[]);await p.close();console.log('PASS clerk '+mode);
+ }
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,18 +1,18 @@
 // Motion enhances visible content; nothing is hidden while waiting for JavaScript.
 (() => {
   const page = document.querySelector('.about-page');
-  if (!page) return;
+  if (!page || !Element.prototype.animate) return;
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  const running = new Set();
+  const running = new Map();
   const seen = new WeakSet();
   let observer;
   function animate(element, delay = 0, distance = 16) {
-    if (preference.matches) return;
+    if (preference.matches || document.hidden || element.contains(document.activeElement)) return;
     const animation = element.animate([
       {opacity: .2, translate: '0 ' + distance + 'px'},
       {opacity: 1, translate: '0 0'}
     ], {duration: 480, delay, fill: 'backwards', easing: 'cubic-bezier(.22,.7,.2,1)'});
-    running.add(animation);
+    running.set(animation, element);
     const clear = () => running.delete(animation);
     animation.onfinish = clear;
     animation.oncancel = clear;
@@ -20,7 +20,7 @@
   }
   function setup() {
     observer?.disconnect();
-    running.forEach(animation => animation.cancel());
+    running.forEach((element, animation) => animation.cancel());
     running.clear();
     if (preference.matches || !('IntersectionObserver' in window)) return;
     observer = new IntersectionObserver(entries => {
@@ -48,5 +48,16 @@
     });
   });
   preference.addEventListener('change', setup);
+  const cancelAll = () => {
+    running.forEach((element, animation) => animation.cancel());
+    running.clear();
+  };
+  document.addEventListener('focusin', event => {
+    running.forEach((element, animation) => {
+      if (element.contains(event.target)) animation.cancel();
+    });
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAll(); });
+  window.addEventListener('pagehide', cancelAll);
   setup();
 })();

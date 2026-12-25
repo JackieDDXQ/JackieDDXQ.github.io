@@ -181,6 +181,7 @@
         .tab-item:not(.active) svg { color:#BBB; }
         .tab-item:not(.active) .tab-label { color:#BBB; }
     </style>
+    <link rel="stylesheet" href="member-flow.css">
 </head>
 <body>
     <div class="container">
@@ -190,12 +191,13 @@
                 <div class="hdr-name">会员商城</div>
             </div>
             <div class="hdr-actions">
-                <div class="hdr-btn"><svg viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></div>
-                <div class="hdr-btn"><svg viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+                <div class="hdr-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></div>
+                <div class="hdr-btn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
             </div>
         </div>
 
         <div class="page-title-area">
+            <p class="demo-note">交互原型 · 套餐、金额及日期均为静态示例，不代表实际账户，不提供支付或权益发放。</p>
             <div class="page-title">尊贵用户，你好</div>
             <div class="page-subtitle">解锁专属权益，购物更省心</div>
         </div>
@@ -210,10 +212,10 @@
                     <div class="ms-tier">黄金会员</div>
                     <div class="ms-expire">有效期至 2026-02-08</div>
                 </div>
-                <div class="ms-action" onclick="event.stopPropagation(); window.location.href='benefit-detail.html'">
+                <a class="ms-action" href="benefit-detail.html">
                     <span>查看权益</span>
                     <svg viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="1.8"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </div>
+                </a>
             </div>
             <div class="ms-stats">
                 <div class="ms-stat"><div class="ms-stat-num">10+</div><div class="ms-stat-label">专属权益</div></div>
@@ -224,49 +226,49 @@
 
         <div class="sec-hd">
             <div class="sec-title"><div class="sec-title-bar"></div>会员套餐</div>
-            <a class="sec-sub" href="package-detail.html">查看全部</a>
+            <a class="sec-sub" href="package-detail.html">黄金套餐详情</a>
         </div>
 
         <div class="pkg-grid">
-            <div class="pkg-tile current gold" onclick="window.location.href='package-detail.html'">
+            <div class="pkg-tile current gold">
                 <div class="pkg-tile-decoration gold"></div>
                 <div class="pkg-tile-badge current">当前</div>
                 <div class="pkg-tile-name">黄金会员</div>
                 <div class="pkg-tile-perks">10+权益 · 折扣 · 包邮</div>
                 <div><span class="pkg-tile-price">¥19.9</span><span class="pkg-tile-unit">/月</span></div>
-                <button class="pkg-tile-cta cta-ghost" onclick="window.location.href='benefit-detail.html'">管理订阅</button>
+                <a class="pkg-tile-cta cta-ghost" href="benefit-detail.html">管理订阅</a>
             </div>
 
-            <div class="pkg-tile platinum" onclick="window.location.href='package-detail.html'">
+            <div class="pkg-tile platinum">
                 <div class="pkg-tile-decoration platinum"></div>
                 <div class="pkg-tile-badge hot">推荐</div>
                 <div class="pkg-tile-name">铂金会员</div>
                 <div class="pkg-tile-perks">20+权益 · 试用 · 积分加倍</div>
                 <div><span class="pkg-tile-price">¥29.9</span><span class="pkg-tile-unit">/月</span></div>
-                <button class="pkg-tile-cta cta-solid">了解详情</button>
+                <details class="tier-preview"><summary class="pkg-tile-cta cta-solid">套餐说明</summary><p>此卡片展示套餐分级与定价样式，尚未提供该套餐的详细权益或订购流程。</p></details>
             </div>
 
-            <div class="pkg-tile diamond" onclick="window.location.href='package-detail.html'">
+            <div class="pkg-tile diamond">
                 <div class="pkg-tile-decoration diamond"></div>
                 <div class="pkg-tile-name">钻石会员</div>
                 <div class="pkg-tile-perks">30+权益 · 专属顾问 · 生日礼</div>
                 <div><span class="pkg-tile-price">¥39.9</span><span class="pkg-tile-unit">/月</span></div>
-                <button class="pkg-tile-cta cta-solid">了解详情</button>
+                <details class="tier-preview"><summary class="pkg-tile-cta cta-solid">套餐说明</summary><p>此卡片展示套餐分级与定价样式，尚未提供该套餐的详细权益或订购流程。</p></details>
             </div>
 
-            <div class="pkg-tile yearly" onclick="window.location.href='package-detail.html'">
+            <div class="pkg-tile yearly">
                 <div class="pkg-tile-decoration yearly"></div>
                 <div class="pkg-tile-name">年度套餐</div>
                 <div class="pkg-tile-perks">全年权益 · 省¥100+</div>
                 <div><span class="pkg-tile-price">¥199</span><span class="pkg-tile-unit">/年</span></div>
-                <button class="pkg-tile-cta cta-solid">了解详情</button>
+                <details class="tier-preview"><summary class="pkg-tile-cta cta-solid">套餐说明</summary><p>此卡片展示套餐分级与定价样式，尚未提供该套餐的详细权益或订购流程。</p></details>
             </div>
         </div>
 
         <div class="tabbar">
-            <div class="tab-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10z"/><path d="M9 21v-7h6v7"/></svg><span class="tab-label">首页</span></div>
-            <div class="tab-item" onclick="window.location.href='orders.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18"/></svg><span class="tab-label">订单</span></div>
-            <div class="tab-item" onclick="window.location.href='profile.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4.5"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span class="tab-label">我的</span></div>
+            <a class="tab-item active" href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10z"/><path d="M9 21v-7h6v7"/></svg><span class="tab-label">首页</span></a>
+            <a class="tab-item" href="orders.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18"/></svg><span class="tab-label">订单</span></a>
+            <a class="tab-item" href="profile.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4.5"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span class="tab-label">我的</span></a>
         </div>
     </div>
 </body>

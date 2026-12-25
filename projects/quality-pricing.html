@@ -1227,8 +1227,8 @@ button.quick-tile:hover { border-color: var(--ink); }
       <div class="upload-banner-text">
         <p>请按照"题目""答案""解析""题目完整PDF"四部分分别上传内容。您可以直接上传图片由系统自动识别，或直接在输入框输入LaTeX格式内容。</p>
         <div class="upload-banner-links">
-          <a href="#" class="upload-link">下载题目要求</a>
-          <a href="#" class="upload-link">下载模板格式</a>
+          <span class="upload-link" aria-disabled="true">题目要求文件 · 待提供</span>
+          <span class="upload-link" aria-disabled="true">模板文件 · 待提供</span>
         </div>
       </div>
     </div>
@@ -3322,12 +3322,13 @@ document.addEventListener('DOMContentLoaded', function() {
   font-weight: 500;
 }
 
-.upload-link:hover {
+a.upload-link:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 /* 内容区 */
+.upload-link[aria-disabled="true"]{color:var(--text-secondary);font-weight:400;cursor:default}
 .upload-content-area {
   padding: 24px;
 }

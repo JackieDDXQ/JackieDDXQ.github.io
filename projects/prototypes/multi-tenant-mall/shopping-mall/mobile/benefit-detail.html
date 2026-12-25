@@ -248,19 +248,21 @@
         .tab-item:not(.active) svg { color:#BBB; }
         .tab-item:not(.active) .tab-label { color:#BBB; }
     </style>
+    <link rel="stylesheet" href="member-flow.css">
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <div class="back-btn" onclick="window.location.href='index.html'">
+            <a class="back-btn" href="index.html" aria-label="返回上一层">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M15 19l-7-7 7-7"></path>
                 </svg>
-            </div>
-            <div class="header-title">领取详情</div>
+            </a>
+            <div class="header-title">订阅与权益</div>
         </div>
         
         <div class="content">
+            <p class="demo-note">交互原型 · 套餐、金额及日期均为静态示例，不代表实际账户，不提供支付或权益发放。</p>
             <div class="package-info">
                 <div class="package-info-hd">
                     <div class="pi-avatar">
@@ -277,7 +279,7 @@
                     <div class="pi-stat"><div class="pi-stat-num">3</div><div class="pi-stat-label">待领取</div></div>
                     <div class="pi-stat"><div class="pi-stat-num hl">¥60</div><div class="pi-stat-label">累计节省</div></div>
                 </div>
-                <button class="btn-cancel-subscription" onclick="confirmCancel()">退订会员</button>
+                <details class="subscription-help"><summary>退订说明</summary><p>示例规则：取消续费后，权益在当前周期结束时停止。本原型不连接账户，不能执行退订。</p><a href="orders.html">查看订单示例</a></details>
             </div>
             
             <div class="benefit-list">
@@ -289,7 +291,7 @@
                     <div class="benefit-meta">
                         <div class="expire-time">下发日期：2026-01-01</div>
                         <div class="benefit-action">
-                            <button class="btn btn-primary btn-sm" onclick="window.location.href='benefit-item-detail.html?benefitId=1'">领取</button>
+                            <a class="btn btn-primary btn-sm" href="benefit-item-detail.html?benefitId=1">领取</a>
                         </div>
                     </div>
                 </div>
@@ -302,12 +304,12 @@
                     <div class="benefit-meta">
                         <div class="expire-time">下发日期：2026-01-01</div>
                         <div class="benefit-action">
-                            <button class="btn btn-primary btn-sm" onclick="window.location.href='benefit-item-detail.html?benefitId=2'">领取</button>
+                            <details class="tier-preview"><summary>领取说明</summary><p>咖啡券详情尚未制作。可查看<a href="benefit-item-detail.html">麦当劳券的领取流程示例</a>。</p></details>
                         </div>
                     </div>
                 </div>
                 
-                <div class="benefit-item" onclick="window.location.href='benefit-item-detail-3.html'">
+                <div class="benefit-item">
                     <div class="benefit-header">
                         <div class="benefit-title">肯德基优惠券</div>
                         <div class="benefit-status status-used">已领取</div>
@@ -315,7 +317,7 @@
                     <div class="benefit-meta">
                         <div class="expire-time">下发日期：2025-12-01</div>
                         <div class="benefit-action">
-                            <button class="btn btn-text btn-sm" onclick="window.location.href='benefit-item-detail-3.html'">详情</button>
+                            <a class="btn btn-text btn-sm" href="benefit-item-detail-3.html">详情</a>
                         </div>
                     </div>
                 </div>
@@ -323,19 +325,10 @@
         </div>
         
         <div class="tabbar">
-            <div class="tab-item" onclick="window.location.href='index.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10z"/><path d="M9 21v-7h6v7"/></svg><span class="tab-label">首页</span></div>
-            <div class="tab-item" onclick="window.location.href='orders.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18"/></svg><span class="tab-label">订单</span></div>
-            <div class="tab-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4.5"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span class="tab-label">我的</span></div>
+            <a class="tab-item" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10z"/><path d="M9 21v-7h6v7"/></svg><span class="tab-label">首页</span></a>
+            <a class="tab-item" href="orders.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18"/></svg><span class="tab-label">订单</span></a>
+            <a class="tab-item active" href="profile.html" aria-current="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4.5"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span class="tab-label">我的</span></a>
         </div>
     </div>
-    
-    <script>
-        function confirmCancel() {
-            if (confirm('确定要取消会员订阅吗？取消后，会员权益将在当前周期结束后停止。')) {
-                alert('退订成功！您的会员权益将在当前周期结束后停止。');
-                window.location.href = 'orders.html';
-            }
-        }
-    </script>
 </body>
 </html>

@@ -38,7 +38,7 @@
       const detail = target.closest('details');
       if (detail) detail.open = true;
       target.scrollIntoView({block: 'start'});
-    } else if (!key || key === 'project') {
+    } else if (!key || key === 'project' || key.startsWith('project/')) {
       setMode('cards');
     }
   };

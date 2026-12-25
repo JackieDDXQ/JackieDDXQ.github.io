@@ -17,6 +17,42 @@
       }
     });
     nav.addEventListener('click', (event) => { if (event.target.closest('a')) setMenu(false); });
+    const mobile = matchMedia('(max-width: 700px)');
+    let lastFocus = document.activeElement;
+    document.addEventListener('focusin', () => { lastFocus = document.activeElement; });
+    mobile.addEventListener('change', () => {
+      const focus = document.activeElement === document.body ? lastFocus : document.activeElement;
+      const focusWasInNav = nav.contains(focus);
+      setMenu(false);
+      if (mobile.matches && focusWasInNav) toggle.focus();
+      else if (!mobile.matches && focus === toggle) nav.querySelector('a')?.focus();
+    });
+  }
+  // Shared entrances for pages without their own scene choreography.
+  const targets = [...document.querySelectorAll('.contact-content > *, .lab-page .intro > *, .lab-page .folder')];
+  if (targets.length && 'IntersectionObserver' in window && Element.prototype.animate) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const active = new Map();
+    const cancel = () => { active.forEach(animation => animation.cancel()); active.clear(); };
+    const observer = new IntersectionObserver(entries => {
+      let order = 0;
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        if (reduced.matches || document.hidden || entry.target.contains(document.activeElement)) continue;
+        const animation = entry.target.animate([{opacity:.35,translate:'0 14px'},{opacity:1,translate:'0 0'}],
+          {duration:480,delay:Math.min(order++,3)*55,easing:'cubic-bezier(.22,1,.36,1)'});
+        active.set(entry.target, animation);
+        animation.onfinish = animation.oncancel = () => active.delete(entry.target);
+      }
+    }, {threshold:.06});
+    targets.forEach(target => observer.observe(target));
+    reduced.addEventListener('change', () => { if (reduced.matches) cancel(); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) cancel(); });
+    document.addEventListener('focusin', event => {
+      active.forEach((animation, element) => { if (element.contains(event.target)) animation.cancel(); });
+    });
+    window.addEventListener('pagehide', cancel);
   }
   const views = document.querySelector('[data-home-views]');
   if (!views) return;

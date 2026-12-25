@@ -6,7 +6,7 @@
   const canMove = () => !reduced.matches && !document.documentElement.classList.contains('home-motion-off');
   const active = new Map();
   const selector = '.featured-folder, .project-folder, .question-card, .home-chapter .chapter-intro, .home-ai .chapter-intro, .path-stops > li, .method-readings > a, .ai-notes > article, .quiet-note';
-  const targets = [...shell.querySelectorAll(selector)];
+  const targets = [...shell.querySelectorAll(selector)].filter(target => !target.closest('.home-ai'));
   const cancelAll = () => {
     [...active.values()].forEach(animation => animation.cancel());
     active.clear();

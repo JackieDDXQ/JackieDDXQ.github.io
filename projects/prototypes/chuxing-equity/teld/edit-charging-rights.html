@@ -519,28 +519,39 @@
             border-top: 1px solid #f0f0f0;
         }
     </style>
+    <link rel="stylesheet" href="navigation.css">
+    <link rel="stylesheet" href="rights-form.css">
+    <script src="rights-form.js" defer></script>
 </head>
 <body>
     <div class="container">
-        <div class="sidebar">
-            <div class="logo">
-                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20system%20logo%20with%20blue%20and%20green%20colors&image_size=square" alt="管理后台">
-                <span>管理后台</span>
-            </div>
-            <ul class="menu">
-                <li class="menu-item active">
-                    示例-充电品牌
-                    <ul class="submenu show">
-                        <li class="submenu-item active">权益管理</li>
-                        <li class="submenu-item">订购管理</li>
-                        <li class="submenu-item">订单管理</li>
-                        <li class="submenu-item">站点管理</li>
-                        <li class="submenu-item">用户管理</li>
-                    </ul>
-                </li>
-            </ul>
-        </div>
+        <aside class="sidebar teld-sidebar">
+            <div class="logo"><span>充电运营后台</span></div>
+            <nav class="teld-navigation" aria-label="充电运营后台">
+                <a href="jincke-teld-rights.html" aria-current="location">权益管理</a>
+                <a href="order-management.html">订购管理</a>
+                <a href="order-management-charging.html">订单管理</a>
+                <a href="station-management.html">站点管理</a>
+                <a href="user-management.html">用户管理</a>
+                <a href="../carlife/index.html">用户端流程</a>
+                <a href="../../../chuxing-equity.html">返回项目案例</a>
+            </nav>
+            <p class="teld-demo-note">交互原型 · 示例数据<br>不连接真实业务服务</p>
+        </aside>
         <div class="main-content">
+            <details class="teld-mobile-navigation">
+                <summary>充电后台导航 · 编辑充电权益</summary>
+                <nav class="teld-navigation" aria-label="充电后台手机导航">
+                <a href="jincke-teld-rights.html" aria-current="location">权益管理</a>
+                <a href="order-management.html">订购管理</a>
+                <a href="order-management-charging.html">订单管理</a>
+                <a href="station-management.html">站点管理</a>
+                <a href="user-management.html">用户管理</a>
+                <a href="../carlife/index.html">用户端流程</a>
+                <a href="../../../chuxing-equity.html">返回项目案例</a>
+                </nav>
+                <p class="teld-demo-note">交互原型 · 示例数据，不连接真实业务服务</p>
+            </details>
             <div class="header">
                 <div class="breadcrumb">
                     首页 / 示例-充电品牌 / 权益管理 / 编辑充电权益
@@ -554,9 +565,10 @@
             </div>
             <div class="content">
                 <div class="page-header">
-                    <div class="page-title">编辑充电权益</div>
+                    <h1 class="page-title">编辑充电权益</h1>
                 </div>
                 <div class="form-container">
+                    <p class="config-demo-note">配置交互演示：可添加或调整折扣卡、抵扣券和有效期。底部仅检查基础字段，不保存或提交配置；刷新后重置。</p>
                     <!-- 基本信息 -->
                     <div class="form-section">
                         <div class="form-section-title">基本信息</div>
@@ -734,9 +746,11 @@
                     
                     <!-- 表单操作 -->
                     <div class="form-actions">
-                        <button class="btn btn-primary">保存</button>
-                        <button class="btn btn-secondary" onclick="window.location.href='jincke-teld-rights.html'">取消</button>
+                        <button type="button" class="btn btn-primary" id="check-config" hidden>检查配置</button>
+                        <a class="btn btn-secondary" href="jincke-teld-rights.html">返回权益列表</a>
                     </div>
+                    <p id="config-check-status" role="status" aria-live="polite"></p>
+                    <noscript><p class="config-demo-note">动态配置与基础检查需要 JavaScript；当前可阅读基本字段或返回权益列表。</p></noscript>
                 </div>
             </div>
             <div class="footer">

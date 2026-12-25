@@ -860,88 +860,46 @@
             color: #ccc;
         }
     </style>
+    <link rel="stylesheet" href="navigation.css">
+    <link rel="stylesheet" href="workbench.css">
+    <link rel="stylesheet" href="order-dialogs.css">
 </head>
 <body>
     <div class="container">
-        <aside class="sidebar">
-            <div class="sidebar-header">
-                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233498db' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2L2 7l10 5 10-5-10-5z'/%3E%3Cpath d='M2 17l10 5 10-5'/%3E%3Cpath d='M2 12l10 5 10-5'/%3E%3C/svg%3E" alt="Logo">
-                <h1>万象</h1>
-            </div>
-            <ul class="menu">
-                <li class="menu-item">
-                    <a href="index.html">
-                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                            <polyline points="9 22 9 12 15 12 15 22"/>
-                        </svg>首页
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="#权益管理">
-                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                        </svg>权益管理
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="#全部订单">
-                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                            <polyline points="14 2 14 8 20 8"/>
-                            <line x1="16" y1="13" x2="8" y2="13"/>
-                            <line x1="16" y1="17" x2="8" y2="17"/>
-                            <polyline points="10 9 9 9 8 9"/>
-                        </svg>全部订单
-                    </a>
-                </li>
-                <li class="menu-item has-submenu active open">
-                    <a href="index.html">
-                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="9" cy="21" r="1"/>
-                            <circle cx="20" cy="21" r="1"/>
-                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-                        </svg>实物商城
-                    </a>
-                    <ul class="submenu open">
-                        <li class="submenu-item">
-                            <a href="index.html">上架管理</a>
-                        </li>
-                        <li class="submenu-item active">
-                            <a href="order-manage.html">订单管理</a>
-                        </li>
-                        <li class="submenu-item">
-                            <a href="address-manage.html">地址管理</a>
-                        </li>
-                    </ul>
-                </li>
-                <li class="menu-item">
-                    <a href="#短信模板">
-                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-                        </svg>短信模板
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="#应用管理">
-                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
-                            <line x1="12" y1="18" x2="12.01" y2="18"/>
-                        </svg>应用管理
-                    </a>
-                </li>
-                <li class="menu-item">
-                    <a href="#系统设置">
-                        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="3"/>
-                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-                        </svg>系统设置
-                    </a>
-                </li>
-            </ul>
+        <aside class="sidebar emall-navigation">
+            <div class="sidebar-header"><strong>万象 · 实物商城</strong></div>
+            <nav aria-label="实物商城后台">
+                <ul class="menu">
+                    <li class="menu-item"><a href="index.html">上架管理</a></li>
+                    <li class="menu-item active"><a href="order-manage.html" aria-current="page">订单管理</a></li>
+                    <li class="menu-item"><a href="brand-manage.html">品牌管理</a></li>
+                    <li class="menu-item"><a href="store-manage.html">门店管理</a></li>
+                    <li class="menu-item"><a href="staff-manage.html">店员管理</a></li>
+                    <li class="menu-item"><a href="address-manage.html">地址管理</a></li>
+                    <li class="menu-item"><a href="h5-new.html">会员商城预览</a></li>
+                    <li class="menu-item"><a href="../../../physical-mall.html">返回项目案例</a></li>
+                </ul>
+            </nav>
+            <p class="emall-nav-note">交互原型 · 示例数据<br>不连接真实业务服务</p>
         </aside>
 
         <main class="main-content">
+            <details class="emall-mobile-navigation">
+                <summary>实物商城导航 · 订单管理</summary>
+                <nav aria-label="实物商城手机导航">
+                    <ul class="menu">
+                    <li class="menu-item"><a href="index.html">上架管理</a></li>
+                    <li class="menu-item active"><a href="order-manage.html" aria-current="page">订单管理</a></li>
+                    <li class="menu-item"><a href="brand-manage.html">品牌管理</a></li>
+                    <li class="menu-item"><a href="store-manage.html">门店管理</a></li>
+                    <li class="menu-item"><a href="staff-manage.html">店员管理</a></li>
+                    <li class="menu-item"><a href="address-manage.html">地址管理</a></li>
+                    <li class="menu-item"><a href="h5-new.html">会员商城预览</a></li>
+                    <li class="menu-item"><a href="../../../physical-mall.html">返回项目案例</a></li>
+                    </ul>
+                </nav>
+                <p class="emall-nav-note">交互原型 · 示例数据，不连接真实业务服务</p>
+            </details>
             <header class="top-bar">
                 <div class="top-bar-left">
                     <button class="toggle-btn">
@@ -1078,7 +1036,7 @@
                     <div class="table-header">
                         <div class="table-header-left">
                             <div class="checkbox-group">
-                                <input type="checkbox" id="select-all" onchange="toggleSelectAll()">
+                                <input type="checkbox" id="select-all" onchange="toggleSelectAll(this)" aria-label="选择全部示例订单">
                                 <label for="select-all">全选</label>
                             </div>
                             <button class="btn btn-primary" onclick="batchShip()" id="batch-ship-btn">
@@ -1104,7 +1062,7 @@
                             <thead>
                                 <tr>
                                     <th style="width: 40px;">
-                                        <input type="checkbox" id="header-checkbox" onchange="toggleSelectAll()">
+                                        <input type="checkbox" id="header-checkbox" onchange="toggleSelectAll(this)" aria-label="选择全部示例订单">
                                     </th>
                                     <th>订单号</th>
                                     <th>用户号码</th>
@@ -1272,7 +1230,7 @@
                     <div><label>核销方式：</label><span>系统核销</span></div>
                 </div>
                 <div style="margin-top: 15px;">
-                    <label style="display: block; margin-bottom: 8px;">核销门店：</label>
+                    <label for="verify-store" style="display: block; margin-bottom: 8px;">核销门店：</label>
                     <select id="verify-store" style="width: 100%; padding: 8px; border: 1px solid #e0e0e0; border-radius: 4px;">
                         <option value="">请选择核销门店</option>
                         <option value="杭州西湖银泰店">杭州西湖银泰店 - 杭州市西湖区延安路 500 号</option>
@@ -1302,7 +1260,7 @@
                     <div><label>发货方式：</label><span>快递配送</span></div>
                 </div>
                 <div style="margin-top: 15px;">
-                    <label style="display: block; margin-bottom: 8px;">快递单号：</label>
+                    <label for="tracking-number" style="display: block; margin-bottom: 8px;">快递单号：</label>
                     <input type="text" placeholder="请输入快递单号" id="tracking-number" style="width: 100%; padding: 8px; border: 1px solid #e0e0e0; border-radius: 4px;">
                 </div>
             </div>
@@ -1333,7 +1291,7 @@
     </div>
 
     <div id="detail-modal" class="modal-overlay">
-        <div class="modal" style="width: 60%; max-width: 800px; max-height: 80vh; overflow-y: auto;">
+        <div class="modal">
             <div class="modal-header">
                 <span>订单详情</span>
                 <button class="modal-close" onclick="closeModal('detail-modal')">×</button>
@@ -1347,7 +1305,7 @@
     </div>
 
     <div id="batch-ship-modal" class="modal-overlay">
-        <div class="modal" style="width: 560px;">
+        <div class="modal">
             <div class="modal-header">
                 <span>批量发货</span>
                 <button class="modal-close" onclick="closeModal('batch-ship-modal')">×</button>
@@ -1794,11 +1752,10 @@
             document.getElementById('detail-modal').classList.add('active');
         }
 
-        function toggleSelectAll() {
+        function toggleSelectAll(source) {
             const checkboxes = document.querySelectorAll('.order-checkbox');
-            const selectAll = document.getElementById('select-all');
             checkboxes.forEach(checkbox => {
-                checkbox.checked = selectAll.checked;
+                checkbox.checked = source.checked;
             });
             updateBatchShipBtn();
         }
@@ -1807,9 +1764,15 @@
             const checkboxes = document.querySelectorAll('.order-checkbox:checked');
             const batchBtn = document.getElementById('batch-ship-btn');
             batchBtn.disabled = checkboxes.length === 0;
+            const total = document.querySelectorAll('.order-checkbox').length;
+            document.querySelectorAll('#select-all, #header-checkbox').forEach(control => {
+                control.checked = total > 0 && checkboxes.length === total;
+                control.indeterminate = checkboxes.length > 0 && checkboxes.length < total;
+            });
         }
 
         document.querySelectorAll('.order-checkbox').forEach(checkbox => {
+            checkbox.setAttribute('aria-label', '选择订单 ' + checkbox.value);
             checkbox.addEventListener('change', () => {
                 const allChecked = document.querySelectorAll('.order-checkbox:checked').length;
                 const total = document.querySelectorAll('.order-checkbox').length;
@@ -1817,6 +1780,8 @@
                 updateBatchShipBtn();
             });
         });
+
+        updateBatchShipBtn();
 
         function batchShip() {
             const checkedBoxes = document.querySelectorAll('.order-checkbox:checked');
@@ -2023,12 +1988,12 @@
         function closeModal(modalId) {
             document.getElementById(modalId).classList.remove('active');
             if (modalId === 'batch-ship-modal') {
-                document.querySelectorAll('.order-checkbox:checked').forEach(cb => cb.checked = false);
-                document.getElementById('select-all').checked = false;
                 selectedFile = null;
                 failResultData = [];
+                updateBatchShipBtn();
             }
         }
     </script>
+    <script src="workbench.js"></script>
 </body>
 </html>

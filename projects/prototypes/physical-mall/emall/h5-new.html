@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>万象商城</title>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -452,8 +452,10 @@
         .order-confirm-modal .btn-modal { flex: 1; width: auto; }
     </style>
 </style>
+    <link rel="stylesheet" href="member-entry.css">
 </head>
 <body>
+    <noscript><style>.login-page .form-group,.login-page .btn-login,.login-page .identity-switch{display:none!important}</style></noscript>
     <div class="login-page" id="loginPage">
         <div class="login-header">
             <div class="login-logo">
@@ -465,25 +467,28 @@
             </div>
             <div class="login-title">万象商城</div>
             <div class="login-subtitle">精选好物，品质生活</div>
-            <div class="identity-switch" onclick="showClerkLogin()">店员入口</div>
+            <button type="button" class="identity-switch" onclick="showClerkLogin()">店员演示入口</button>
         </div>
         <div class="login-form-container">
+            <p class="member-demo-note">交互演示 · 不发送短信、不验证真实账户。请使用示例信息，不要输入真实密码。操作仅保存在本浏览器的演示数据中。</p>
+            <noscript><p class="member-demo-note">此交互原型需要 JavaScript。<a href="../../../physical-mall.html">返回实物商城案例</a></p></noscript>
             <div class="form-group">
-                <label class="form-label">手机号</label>
-                <input type="tel" class="form-input" id="loginPhone" placeholder="请输入手机号">
+                <label class="form-label" for="loginPhone">示例手机号</label>
+                <input type="tel" class="form-input" id="loginPhone" value="13800000000" inputmode="numeric" autocomplete="off">
             </div>
             <div class="form-group">
-                <label class="form-label">验证码</label>
+                <label class="form-label" for="loginCode">演示验证码</label>
                 <div class="code-row">
-                    <input type="text" class="form-input" id="loginCode" placeholder="请输入验证码">
-                    <button class="btn-code" id="sendCodeBtn" onclick="sendCode()">获取验证码</button>
+                    <input type="text" class="form-input" id="loginCode" placeholder="点击填入演示码" readonly>
+                    <button class="btn-code" id="sendCodeBtn" onclick="sendCode()">填入演示码</button>
                 </div>
             </div>
-            <button class="btn-login" onclick="handleUserLogin()">登 录</button>
+            <button class="btn-login" onclick="handleUserLogin()">进入用户演示</button>
+            <p id="userEntryFeedback" class="member-demo-note" role="status"></p>
         </div>
     </div>
 
-    <div class="login-page" id="clerkLoginPage" style="display:none; background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);">
+    <div class="login-page" id="clerkLoginPage" style="display:none;">
         <div class="login-header">
             <div class="login-logo">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
@@ -493,18 +498,21 @@
             </div>
             <div class="login-title">门店核销</div>
             <div class="login-subtitle">店员工作台</div>
-            <div class="identity-switch" onclick="showUserLogin()">用户登录</div>
+            <button type="button" class="identity-switch" onclick="showUserLogin()">用户演示入口</button>
         </div>
         <div class="login-form-container">
+            <p class="member-demo-note">交互演示 · 不发送短信、不验证真实账户。请使用示例信息，不要输入真实密码。操作仅保存在本浏览器的演示数据中。</p>
+            <noscript><p class="member-demo-note">此交互原型需要 JavaScript。<a href="../../../physical-mall.html">返回实物商城案例</a></p></noscript>
             <div class="form-group">
-                <label class="form-label">账号</label>
-                <input type="text" class="form-input" id="clerkAccount" placeholder="请输入账号">
+                <label class="form-label" for="clerkAccount">演示账号</label>
+                <input type="text" class="form-input" id="clerkAccount" value="demo-clerk" autocomplete="off">
             </div>
             <div class="form-group">
-                <label class="form-label">密码</label>
-                <input type="password" class="form-input" id="clerkPassword" placeholder="请输入密码">
+                <label class="form-label" for="clerkPassword">演示口令</label>
+                <input type="text" class="form-input" id="clerkPassword" value="demo" readonly>
             </div>
-            <button class="btn-login" onclick="handleClerkLogin()" style="background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);">登 录</button>
+            <button class="btn-login" onclick="handleClerkLogin()">进入店员演示</button>
+            <p id="clerkEntryFeedback" class="member-demo-note" role="status"></p>
         </div>
     </div>
 
@@ -522,9 +530,9 @@
             <div class="page active" id="homePage">
                 <div class="banner">
                     <div class="banner-content">
-                        <span class="banner-tag">限时活动</span>
-                        <div class="banner-title">新品首发</div>
-                        <div class="banner-desc">全场商品低至5折起</div>
+                        <span class="banner-tag">作品集演示</span>
+                        <div class="banner-title">探索样例商品</div>
+                        <div class="banner-desc">体验浏览与下单流程，不进行真实交易</div>
                     </div>
                 </div>
 
@@ -666,11 +674,11 @@
                         <div class="delivery-options">
                             <div class="delivery-option active" id="deliveryExpress" onclick="selectDelivery('express')">
                                 <div class="delivery-option-title">快递配送</div>
-                                <div class="delivery-option-desc">1-3个工作日送达</div>
+                                <div class="delivery-option-desc">演示配送流程，不实际发货</div>
                             </div>
                             <div class="delivery-option" id="deliveryPickup" onclick="selectDelivery('pickup')">
                                 <div class="delivery-option-title">线下自提</div>
-                                <div class="delivery-option-desc">到店自提免运费</div>
+                                <div class="delivery-option-desc">选择样例门店，不实际备货</div>
                             </div>
                         </div>
                         <div class="pickup-store-link" id="pickupStoreLink" onclick="showPickupStores()">
@@ -688,7 +696,7 @@
                                 </div>
                                 <div class="purchase-info">
                                     <div class="purchase-title">付费购买</div>
-                                    <div class="purchase-desc">在线支付完成购买</div>
+                                    <div class="purchase-desc">演示购买方式，不进行扣款</div>
                                 </div>
                             </div>
                             <div class="purchase-option" id="purchaseCode" onclick="selectPurchaseMethod('code')">
@@ -699,7 +707,7 @@
                                 </div>
                                 <div class="purchase-info">
                                     <div class="purchase-title">权益兑换</div>
-                                    <div class="purchase-desc">使用兑换券兑换商品</div>
+                                    <div class="purchase-desc">演示兑换方式，不核验或扣券</div>
                                 </div>
                             </div>
                         </div>
@@ -712,7 +720,7 @@
                     </div>
                 </div>
                 <div class="product-detail-footer">
-                    <button class="btn-submit-order" onclick="buyNow()">提交订单</button>
+                    <button class="btn-submit-order" onclick="buyNow()">预览演示订单</button>
                 </div>
             </div>
 
@@ -769,7 +777,7 @@
                                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                                 </svg>
                             </div>
-                            <span class="menu-text">我的兑换券</span>
+                            <span class="menu-text">兑换券样例</span>
                             <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M9 18l6-6-6-6"/>
                             </svg>
@@ -783,7 +791,7 @@
                                     <circle cx="18.5" cy="18.5" r="2.5"/>
                                 </svg>
                             </div>
-                            <span class="menu-text">发货说明</span>
+                            <span class="menu-text">配送与演示说明</span>
                             <svg class="menu-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M9 18l6-6-6-6"/>
                             </svg>
@@ -879,7 +887,7 @@
             <div class="page" id="clerkOrdersPage">
                 <div class="clerk-orders-page">
                     <div class="clerk-header-title-section">
-                    <div class="clerk-role-badge">店长视图</div>
+                    <div class="clerk-role-badge">店员演示</div>
                     <div class="clerk-store-name">北京中关村店</div>
                 </div>
                     <div class="filter-tags">
@@ -893,7 +901,7 @@
 
             <div class="page" id="clerkProfilePage">
                 <div class="profile-page">
-                    <div class="user-card" style="background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);">
+                    <div class="user-card">
                         <div class="user-info">
                             <div class="user-avatar">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2">
@@ -902,13 +910,13 @@
                                 </svg>
                             </div>
                             <div>
-                                <div class="user-name" id="clerkName">店员</div>
+                                <div class="user-name" id="clerkProfileName">店员</div>
                                 <div class="user-phone">门店工作人员</div>
                             </div>
                         </div>
                     </div>
 
-                    <button class="btn-logout" onclick="clerkLogout()" style="border-color: #DC2626; color: #DC2626;">退出登录</button>
+                    <button class="btn-logout" onclick="clerkLogout()">退出登录</button>
                 </div>
             </div>
         </main>
@@ -938,7 +946,7 @@
                 <button class="modal-close" onclick="closeModal('addressModal')">×</button>
                 <h3 class="modal-title">收货地址</h3>
             </div>
-            <div class="modal-body" id="addressList"></div>
+            <div class="modal-body" id="addressModalList"></div>
             <div class="modal-footer">
                 <button class="btn-add-address" onclick="showAddAddress()">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
@@ -1048,7 +1056,7 @@
         <div class="modal-content">
             <div class="order-confirm-modal">
                 <div class="modal-header">
-                    <h3>确认订单</h3>
+                    <h3>确认演示订单</h3>
                     <button class="modal-close" onclick="closeModal('confirmOrderModal')">×</button>
                 </div>
                 <div class="modal-body">
@@ -1086,7 +1094,7 @@
                 </div>
                 <div class="modal-footer">
                     <button class="btn-modal btn-secondary" onclick="closeModal('confirmOrderModal')">取消</button>
-                    <button class="btn-modal" onclick="submitOrder()">确认下单</button>
+                    <button class="btn-modal" onclick="submitOrder()">生成本地演示记录</button>
                 </div>
             </div>
         </div>
@@ -1103,8 +1111,8 @@
                         <polyline points="20 6 9 17 4 12"/>
                     </svg>
                 </div>
-                <h3 class="success-title">下单成功</h3>
-                <p class="success-desc">您的订单已提交，请等待配送</p>
+                <h3 class="success-title">演示记录已生成</h3>
+                <p class="success-desc">仅为本地演示，未支付、未扣券，也不会配送或备货。</p>
             </div>
             <div class="modal-footer">
                 <button class="btn-modal" onclick="closeSuccessModal()">查看订单</button>
@@ -1137,72 +1145,32 @@
         </div>
     </div>
 
-    <div class="modal-overlay" id="voucherModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button class="modal-close" onclick="closeModal('voucherModal')">×</button>
-                <h3 class="modal-title">我的兑换券</h3>
-            </div>
-            <div class="modal-body" id="voucherList">
-                <div class="order-card" style="margin-bottom: 12px;">
-                    <div style="padding: 16px;">
-                        <div style="font-size: 15px; font-weight: 600; margin-bottom: 8px;">蓝牙耳机兑换券</div>
-                        <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 4px;">有效期至 2025-12-31</div>
-                        <div style="font-size: 13px; color: var(--success);">可使用</div>
-                    </div>
-                </div>
-                <div class="order-card" style="margin-bottom: 12px;">
-                    <div style="padding: 16px;">
-                        <div style="font-size: 15px; font-weight: 600; margin-bottom: 8px;">运动T恤兑换券</div>
-                        <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 4px;">有效期至 2025-06-30</div>
-                        <div style="font-size: 13px; color: var(--text-muted);">已使用</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <div class="modal-overlay" id="deliveryInfoModal">
         <div class="modal-content delivery-info">
             <div class="modal-header">
                 <button class="modal-close" onclick="closeModal('deliveryInfoModal')">×</button>
-                <h3 class="modal-title">发货说明</h3>
+                <h3 class="modal-title">配送与演示说明</h3>
             </div>
             <div class="modal-body">
-                <div style="margin-bottom: 16px;">
-                    <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--text-primary);">快递配送</h4>
-                    <div style="background: var(--primary-light); padding: 12px; border-radius: var(--radius-md);">
-                        <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5;">
-                            下单后我们将在1-3个工作日内安排发货，偏远地区可能需要额外1-2天送达。发货后您可以在订单详情中查看物流信息。
-                        </p>
-                    </div>
-                </div>
-                <div style="margin-bottom: 16px;">
-                    <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--text-primary);">线下自提</h4>
-                    <div style="background: var(--bg-secondary); padding: 12px; border-radius: var(--radius-md);">
-                        <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5;">
-                            选择门店自提后，您可以查看该商品可自提的门店列表，并凭订单凭证到店取货。自提订单无需支付运费。
-                        </p>
-                    </div>
-                </div>
-                <div style="margin-bottom: 16px;">
-                    <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--text-primary);">注意事项</h4>
-                    <ul style="font-size: 13px; color: var(--text-secondary); line-height: 1.7; padding-left: 18px; margin: 0;">
-                        <li>请确保收货地址准确无误</li>
-                        <li>自提订单请在7天内到店取货</li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--text-primary);">联系客服</h4>
-                    <div style="background: var(--primary-light); padding: 12px; border-radius: var(--radius-md);">
-                        <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 6px;">
-                            如有任何疑问，请拨打客服热线：<span style="font-weight: 600; color: var(--primary);">400-808-2835</span>
-                        </p>
-                        <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin: 0;">
-                            服务时间：<span style="font-weight: 600;">9:00-21:00</span>
-                        </p>
-                    </div>
-                </div>
+                <p class="member-demo-note">这是作品集中的交互原型，不是实际营业商城。所有订单、物流和门店信息均用于演示。</p>
+                <details open>
+                    <summary>快递配送如何体验？</summary>
+                    <p>先添加虚构收货地址，选择商品和数量，再核对默认地址并生成本地演示记录。页面不会支付、安排发货或查询真实物流。</p>
+                </details>
+                <details>
+                    <summary>门店自提如何体验？</summary>
+                    <p>选择并确认一间样例门店后，可预览自提记录。不会预留库存或通知门店；样例凭证不能用于实际扫码取货。</p>
+                </details>
+                <details>
+                    <summary>兑换券与核销会生效吗？</summary>
+                    <p>不会。券列表保留历史样例，按本机日期展示到期状态；查看商品不会使用券。购买方式中的权益选项也不核验或扣券。店员模拟核销只修改本浏览器的样例状态。</p>
+                </details>
+                <details>
+                    <summary>配送时效、费用和客服信息在哪里？</summary>
+                    <p>当前原型未接入真实商家的服务配置，不能据此承诺发货时间、免运费或取货期限，也不提供经核实的客服电话。实际服务应以相应商家的正式信息为准。</p>
+                </details>
+                <p class="member-demo-note">请勿填写真实个人信息。缓存不可用时，页面会提示修改仅在本次演示中有效。</p>
+                <a class="member-checkout-link" href="../../../physical-mall.html">返回实物商城案例</a>
             </div>
         </div>
     </div>
@@ -1211,7 +1179,7 @@
         <div class="voucher-modal-content">
             <div class="modal-header">
                 <button class="modal-close" onclick="closeModal('voucherQrModal')">×</button>
-                <h3 class="modal-title">取货凭证</h3>
+                <h3 class="modal-title">取货凭证样例</h3>
             </div>
             <div class="modal-body" style="padding: 30px 20px;">
                 <div class="voucher-qr">
@@ -1225,12 +1193,12 @@
                     </svg>
                 </div>
                 <div class="voucher-code-text" id="voucherCode">ORD20250525001</div>
-                <div class="voucher-tip">请出示此凭证给店员核销</div>
+                <div class="voucher-tip">仅供界面演示，不能扫码、核销或用于实际取货。</div>
             </div>
         </div>
     </div>
 
-    <div class="page" id="orderDetailPage" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--bg-secondary); z-index: 150; overflow-y: auto; display: none;">
+    <div class="member-order-detail" id="orderDetailPage">
         <header class="app-header">
             <div class="header-back" onclick="closeOrderDetail()">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
@@ -1297,7 +1265,11 @@
                 <div id="pickupInfo" style="display: none;">
                     <div class="order-detail-row pickup-store-row">
                         <span class="order-detail-label">自提门店</span>
-                        <button class="btn-view-stores" onclick="showPickupStoresFromDetail()">查看自提门店列表</button>
+                        <span class="order-detail-value" id="detailPickupStore"></span>
+                    </div>
+                    <div class="order-detail-row">
+                        <span class="order-detail-label">门店地址</span>
+                        <span class="order-detail-value" id="detailPickupAddress"></span>
                     </div>
                 </div>
             </div>
@@ -1311,7 +1283,7 @@
                 <div id="payInfo">
                     <div class="order-detail-row">
                         <span class="order-detail-label">支付方式</span>
-                        <span class="order-detail-value">在线支付</span>
+                        <span class="order-detail-value" id="detailPaymentState">样例在线支付</span>
                     </div>
                     <div class="order-detail-row">
                         <span class="order-detail-label">支付金额</span>
@@ -1333,6 +1305,7 @@
         <div class="order-detail-footer" id="detailFooter"></div>
     </div>
 
+    <script src="member-demo-store.js"></script>
     <script>
         const products = [
             { 
@@ -1475,15 +1448,9 @@
             }
         ];
 
-        let orders = JSON.parse(localStorage.getItem('orders') || 'null') || mockOrders;
-        let userData = JSON.parse(localStorage.getItem('userData') || 'null') || {"isLoggedIn":false,"phone":"","addresses":[{"id":"addr001","name":"张三","phone":"13812348888","region":"北京市海淀区","detail":"中关村大街1号科技大厦A座1201室","isDefault":true},{"id":"addr002","name":"李四","phone":"13966666666","region":"上海市浦东新区","detail":"陆家嘴环路1000号恒生银行大厦20层","isDefault":false}]};
-        if (userData.addresses && userData.addresses.length === 0) {
-            userData.addresses = [
-                {"id":"addr001","name":"张三","phone":"13812348888","region":"北京市海淀区","detail":"中关村大街1号科技大厦A座1201室","isDefault":true},
-                {"id":"addr002","name":"李四","phone":"13966666666","region":"上海市浦东新区","detail":"陆家嘴环路1000号恒生银行大厦20层","isDefault":false}
-            ];
-        }
-        let clerkData = JSON.parse(localStorage.getItem('clerkData') || '{"isLoggedIn":false,"username":""}');
+        let orders = demoStore.read('orders', mockOrders);
+        let userData = demoStore.read('userData', {"isLoggedIn":false,"phone":"","addresses":[{"id":"addr001","name":"张三","phone":"13812348888","region":"北京市海淀区","detail":"中关村大街1号科技大厦A座1201室","isDefault":true},{"id":"addr002","name":"李四","phone":"13966666666","region":"上海市浦东新区","detail":"陆家嘴环路1000号恒生银行大厦20层","isDefault":false}]});
+        let clerkData = demoStore.read('clerkData', {isLoggedIn:false,username:''});
         let currentPage = 'home';
         let pageHistory = ['home'];
         let currentProduct = null;
@@ -1493,6 +1460,7 @@
         let selectedStore = '';
         let currentOrderDetail = null;
         let currentStoreFilter = 'all';
+        let memberAppReady = false;
 
         const regionData = {
             "北京": {
@@ -1539,79 +1507,66 @@
         ];
 
         function init() {
+            renderProducts();
+            renderOrders();
+            updateUserInfo();
+            memberAppReady = true;
             if (userData.isLoggedIn) {
                 showMainApp();
             } else if (clerkData.isLoggedIn) {
                 showClerkApp();
             }
-            renderProducts();
-            renderOrders();
-            updateUserInfo();
         }
 
         function showClerkLogin() {
             document.getElementById('loginPage').style.display = 'none';
             document.getElementById('clerkLoginPage').style.display = 'flex';
+            document.getElementById('clerkAccount').focus();
         }
 
         function showUserLogin() {
             document.getElementById('clerkLoginPage').style.display = 'none';
             document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('loginPhone').focus();
         }
 
         function sendCode() {
-            const phone = document.getElementById('loginPhone').value.trim();
-            if (!phone || phone.length !== 11) {
-                alert('请输入正确的手机号');
-                return;
-            }
-            let countdown = 60;
-            const btn = document.getElementById('sendCodeBtn');
-            btn.disabled = true;
-            btn.textContent = countdown + 's';
-            const timer = setInterval(() => {
-                countdown--;
-                if (countdown <= 0) {
-                    clearInterval(timer);
-                    btn.disabled = false;
-                    btn.textContent = '获取验证码';
-                } else {
-                    btn.textContent = countdown + 's';
-                }
-            }, 1000);
+            document.getElementById('loginCode').value = '123456';
+            document.getElementById('userEntryFeedback').textContent = '已填入演示码 123456，未发送短信。';
         }
 
         function handleUserLogin() {
-            const phone = document.getElementById('loginPhone').value.trim();
-            const code = document.getElementById('loginCode').value.trim();
-            if (!phone || phone.length !== 11) {
-                alert('请输入正确的手机号');
+            if (!memberAppReady) {
+                document.getElementById('userEntryFeedback').textContent = '演示功能正在加载，请稍后再次进入。';
                 return;
             }
-            if (!code || code.length !== 6) {
-                alert('请输入6位验证码');
-                return;
+            const phone = document.getElementById('loginPhone');
+            const feedback = document.getElementById('userEntryFeedback');
+            if (!/^1\d{10}$/.test(phone.value.trim())) {
+                feedback.textContent = '请使用 11 位示例手机号，例如 13800000000。'; phone.focus(); return;
             }
-            userData.isLoggedIn = true;
-            userData.phone = phone;
-            localStorage.setItem('userData', JSON.stringify(userData));
-            showMainApp();
-            updateUserInfo();
-            alert('登录成功');
+            if (document.getElementById('loginCode').value !== '123456') {
+                feedback.textContent = '请先点击“填入演示码”。'; document.getElementById('sendCodeBtn').focus(); return;
+            }
+            userData.isLoggedIn = true; userData.phone = phone.value.trim(); clerkData.isLoggedIn = false;
+            demoStore.write('userData', JSON.stringify(userData)); demoStore.write('clerkData', JSON.stringify(clerkData));
+            showMainApp(); updateUserInfo();
+            const title = document.getElementById('headerTitle'); title.tabIndex = -1; title.focus();
         }
 
         function handleClerkLogin() {
-            const account = document.getElementById('clerkAccount').value.trim();
-            const password = document.getElementById('clerkPassword').value.trim();
-            if (!account || !password) {
-                alert('请输入账号和密码');
+            if (!memberAppReady) {
+                document.getElementById('clerkEntryFeedback').textContent = '演示功能正在加载，请稍后再次进入。';
                 return;
             }
-            clerkData.isLoggedIn = true;
-            clerkData.username = account;
-            localStorage.setItem('clerkData', JSON.stringify(clerkData));
+            const account = document.getElementById('clerkAccount');
+            if (!account.value.trim()) {
+                document.getElementById('clerkEntryFeedback').textContent = '请填写演示账号，例如 demo-clerk。'; account.focus(); return;
+            }
+            clerkData.isLoggedIn = true; clerkData.username = account.value.trim(); userData.isLoggedIn = false;
+            demoStore.write('clerkData', JSON.stringify(clerkData)); demoStore.write('userData', JSON.stringify(userData));
             showClerkApp();
-            alert('登录成功');
+            const app = document.getElementById('clerkApp'); app.tabIndex = -1; app.focus();
         }
 
         function showMainApp() {
@@ -1626,40 +1581,42 @@
             document.getElementById('clerkLoginPage').style.display = 'none';
             document.getElementById('mainApp').classList.remove('active');
             document.getElementById('clerkApp').classList.add('active');
-            renderClerkOrders();
+            clerkDemo.enter();
         }
 
         function handleLogout() {
             userData.isLoggedIn = false;
             userData.phone = '';
-            localStorage.setItem('userData', JSON.stringify(userData));
+            demoStore.write('userData', JSON.stringify(userData));
             document.getElementById('mainApp').classList.remove('active');
             document.getElementById('loginPage').style.display = 'flex';
         }
 
-        function clerkLogout() {
-            clerkData.isLoggedIn = false;
-            clerkData.username = '';
-            localStorage.setItem('clerkData', JSON.stringify(clerkData));
-            document.getElementById('clerkApp').classList.remove('active');
-            document.getElementById('loginPage').style.display = 'flex';
-        }
 
-        function switchPage(page) {
+        function switchPage(page, fromBack = false) {
+            if (!document.getElementById(page + 'Page')) return;
+            memberScrollPositions.set(currentPage, window.scrollY);
+            const previous = document.activeElement;
+            if (previous && document.getElementById(currentPage + 'Page')?.contains(previous)) {
+                memberReturnFocus.set(currentPage, previous);
+            }
             const isSubPage = page === 'address' || page === 'voucher' || page === 'productList' || page === 'productDetail';
+            if (!fromBack) {
+                if (!isSubPage) pageHistory = [page];
+                else if (pageHistory.at(-1) !== page) pageHistory.push(page);
+            }
             if (!isSubPage) {
                 document.querySelector('.tab-bar').style.display = 'flex';
             }
 
             if (page === 'productList') {
                 document.getElementById('headerBack').style.display = 'flex';
-                document.getElementById('headerTitle').textContent = '商品列表';
-                pageHistory.push('productList');
+                document.getElementById('headerTitle').textContent = memberCatalog.title();
+                document.querySelector('.tab-bar').style.display = 'none';
             } else if (page === 'productDetail') {
                 document.getElementById('headerBack').style.display = 'flex';
                 document.getElementById('headerTitle').textContent = '商品详情';
                 document.querySelector('.tab-bar').style.display = 'none';
-                pageHistory.push('productDetail');
             } else if (page === 'orders') {
                 document.getElementById('headerBack').style.display = 'none';
                 document.getElementById('headerTitle').textContent = '我的订单';
@@ -1674,7 +1631,7 @@
                 renderAddressList();
             } else if (page === 'voucher') {
                 document.getElementById('headerBack').style.display = 'flex';
-                document.getElementById('headerTitle').textContent = '我的兑换券';
+                document.getElementById('headerTitle').textContent = '兑换券样例';
                 document.querySelector('.tab-bar').style.display = 'none';
                 renderVoucherList();
             } else {
@@ -1687,100 +1644,31 @@
 
             document.querySelectorAll('.tab-item').forEach(item => {
                 item.classList.toggle('active', item.dataset.page === page);
+                if (item.dataset.page === page) item.setAttribute('aria-current', 'page');
+                else item.removeAttribute('aria-current');
             });
 
             currentPage = page;
+            window.scrollTo(0, fromBack ? memberScrollPositions.get(page) || 0 : 0);
+            const returnTarget = fromBack ? memberReturnFocus.get(page) : null;
+            const title = document.getElementById('headerTitle'); title.tabIndex = -1;
+            (returnTarget?.isConnected && returnTarget.getClientRects().length ? returnTarget : title).focus({preventScroll:true});
         }
 
         let currentCategory = '';
+        const memberReturnFocus = new Map();
+        const memberScrollPositions = new Map();
 
-        function openProductList(category) {
-            currentCategory = category;
-            document.getElementById('headerBack').style.display = 'flex';
-            document.getElementById('headerTitle').textContent = category ? category : '全部商品';
-            pageHistory.push('productList');
-            
-            const filterBar = document.getElementById('filterBar');
-            const currentFilter = document.getElementById('currentFilter');
-            
-            if (category) {
-                filterBar.style.display = 'flex';
-                currentFilter.textContent = category;
-            } else {
-                filterBar.style.display = 'none';
-            }
-            
-            renderProductList(category);
-            
-            document.querySelectorAll('.main-app .page').forEach(p => p.classList.remove('active'));
-            document.getElementById('productListPage').classList.add('active');
-            document.querySelector('.tab-bar').style.display = 'none';
-            currentPage = 'productList';
-        }
 
-        function clearCategoryFilter() {
-            openProductList('');
-        }
 
-        function renderProductList(category) {
-            const grid = document.getElementById('allProductGrid');
-            const filteredProducts = category 
-                ? products.filter(p => p.category === category)
-                : products;
-            
-            grid.innerHTML = filteredProducts.map(p => `
-                <div class="product-card" onclick="openProductDetail('${p.id}')">
-                    <div class="product-image">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <rect x="3" y="3" width="18" height="18" rx="2"/>
-                        </svg>
-                    </div>
-                    <div class="product-info">
-                        <div class="product-name">${p.name}</div>
-                        <div class="product-desc">${p.desc}</div>
-                        <div class="product-price">¥${p.price}</div>
-                        ${p.tags.length > 0 ? p.tags.map(t => `<i class="product-tag">${t}</i>`).join('') : ''}
-                    </div>
-                </div>
-            `).join('');
-        }
 
         function goBack() {
-            pageHistory.pop();
+            if (pageHistory.length > 1) pageHistory.pop();
             const prevPage = pageHistory[pageHistory.length - 1] || 'home';
-            switchPage(prevPage);
+            switchPage(prevPage, true);
         }
 
-        function clerkSwitchPage(page) {
-            document.querySelectorAll('.clerk-page .page').forEach(p => p.classList.remove('active'));
-            document.getElementById('clerk' + page.charAt(0).toUpperCase() + page.slice(1) + 'Page').classList.add('active');
 
-            document.querySelectorAll('.clerk-tab').forEach(item => {
-                item.classList.toggle('active', item.dataset.page === page);
-            });
-
-            if (page === 'orders') {
-                renderClerkOrders();
-            }
-        }
-
-        function renderProducts() {
-            const html = products.map(p => `
-                <div class="product-card" onclick="openProductDetail('${p.id}')">
-                    <div class="product-image">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <rect x="3" y="3" width="18" height="18" rx="2"/>
-                        </svg>
-                    </div>
-                    <div class="product-info">
-                        <div class="product-name">${p.name}</div>
-                        <div class="product-desc">${p.desc}</div>
-                        <div class="product-price">¥${p.price}</div>
-                    </div>
-                </div>
-            `).join('');
-            document.getElementById('productGrid').innerHTML = html;
-        }
 
         let currentSlide = 0;
 
@@ -1853,124 +1741,15 @@
             document.getElementById('purchaseCode').classList.remove('active');
             document.getElementById('pickupStoreLink').style.display = 'none';
             
+            memberCheckout.reset();
             switchPage('productDetail');
         }
 
-        function selectDelivery(type) {
-            deliveryType = type;
-            document.getElementById('deliveryExpress').classList.toggle('active', type === 'express');
-            document.getElementById('deliveryPickup').classList.toggle('active', type === 'pickup');
-            document.getElementById('pickupStoreLink').style.display = type === 'pickup' ? 'block' : 'none';
-        }
 
-        function selectPurchaseMethod(method) {
-            purchaseMethod = method;
-            document.getElementById('purchasePay').classList.toggle('active', method === 'pay');
-            document.getElementById('purchaseCode').classList.toggle('active', method === 'code');
-        }
 
-        function showPickupStores() {
-            alert('自提门店列表：\n\n1. 万象商城-朝阳店\n   地址：北京市朝阳区建国路88号\n   营业时间：09:00-21:00\n\n2. 万象商城-海淀店\n   地址：北京市海淀区中关村大街66号\n   营业时间：09:00-21:00');
-        }
 
-        function updateDetailQty(delta) {
-            detailQty = Math.max(1, detailQty + delta);
-            document.getElementById('detailQty').textContent = detailQty;
-        }
 
-        function buyNow() {
-            if (!currentProduct) return;
-            
-            // 验证自提门店
-            if (deliveryType === 'pickup' && !selectedStore) {
-                alert('请先选择自提门店');
-                return;
-            }
-            
-            // 验证收货地址
-            if (deliveryType === 'express' && userData.addresses.length === 0) {
-                alert('请先添加收货地址');
-                switchPage('address');
-                return;
-            }
-            
-            const deliveryText = deliveryType === 'express' ? '快递配送' : '线下自提';
-            const purchaseText = purchaseMethod === 'pay' ? '付费购买' : '权益兑换';
-            
-            // 填充订单确认弹窗
-            document.getElementById('confirmProductName').textContent = currentProduct.name;
-            document.getElementById('confirmProductPrice').textContent = '¥' + currentProduct.price;
-            document.getElementById('confirmQuantity').textContent = detailQty;
-            document.getElementById('confirmDelivery').textContent = deliveryText;
-            document.getElementById('confirmPurchase').textContent = purchaseText;
-            document.getElementById('confirmTotal').textContent = '¥' + (currentProduct.price * detailQty);
-            
-            // 显示自提门店或收货地址
-            if (deliveryType === 'pickup') {
-                document.getElementById('confirmStoreSection').style.display = 'flex';
-                document.getElementById('confirmAddressSection').style.display = 'none';
-                document.getElementById('confirmStore').textContent = selectedStore;
-            } else {
-                document.getElementById('confirmStoreSection').style.display = 'none';
-                document.getElementById('confirmAddressSection').style.display = 'flex';
-                const defaultAddress = userData.addresses.find(a => a.isDefault) || userData.addresses[0];
-                document.getElementById('confirmAddress').textContent = defaultAddress.name + ' ' + defaultAddress.phone + '\n' + defaultAddress.region + defaultAddress.detail;
-            }
-            
-            document.getElementById('confirmOrderModal').classList.add('show');
-        }
 
-        function submitOrder() {
-            if (!currentProduct) return;
-            
-            const deliveryText = deliveryType === 'express' ? '快递配送' : '线下自提';
-            const purchaseText = purchaseMethod === 'pay' ? '付费购买' : '权益兑换';
-            
-            const order = {
-                id: 'ORD' + Date.now(),
-                product: { 
-                    id: currentProduct.id, 
-                    name: currentProduct.name, 
-                    price: currentProduct.price 
-                },
-                quantity: detailQty,
-                total: currentProduct.price * detailQty,
-                status: 'pending',
-                deliveryType: deliveryType,
-                deliveryText: deliveryText,
-                purchaseMethod: purchaseMethod,
-                purchaseText: purchaseText,
-                createTime: new Date().toLocaleString()
-            };
-            
-            if (deliveryType === 'pickup' && selectedStore) {
-                const storeData = {
-                    '北京中关村店': { name: '北京中关村店', address: '北京市海淀区中关村大街1号科技大厦1层', time: '09:00-21:00' },
-                    '北京国贸店': { name: '北京国贸店', address: '北京市朝阳区建国路88号SOHO现代城', time: '09:00-21:00' },
-                    '上海南京路店': { name: '上海南京路店', address: '上海市黄浦区南京东路100号', time: '10:00-22:00' },
-                    '上海徐家汇店': { name: '上海徐家汇店', address: '上海市徐汇区漕溪北路88号', time: '10:00-22:00' },
-                    '广州天河店': { name: '广州天河店', address: '广州市天河区天河路200号', time: '09:30-21:30' }
-                };
-                order.pickupStore = storeData[selectedStore] || { name: selectedStore, address: '-', time: '-' };
-            }
-            
-            if (deliveryType === 'express') {
-                const defaultAddress = userData.addresses.find(a => a.isDefault) || userData.addresses[0];
-                order.address = defaultAddress;
-                order.logistics = { company: '待发货', trackingNo: '-' };
-            }
-            
-            if (purchaseMethod === 'code') {
-                order.voucher = currentProduct.name + '兑换券';
-            }
-            
-            orders.unshift(order);
-            localStorage.setItem('orders', JSON.stringify(orders));
-            
-            closeModal('confirmOrderModal');
-            document.getElementById('successModal').classList.add('show');
-            renderOrders();
-        }
 
         function addToCart() {
             if (!currentProduct) return;
@@ -1987,381 +1766,35 @@
                 });
             }
             
-            localStorage.setItem('userData', JSON.stringify(userData));
+            demoStore.write('userData', JSON.stringify(userData));
             alert('已加入购物车！');
         }
 
-        function showPickupStores() {
-            currentStoreFilter = 'all';
-            document.getElementById('storeSearchInput').value = '';
-            document.querySelectorAll('.store-filter-tag').forEach(tag => {
-                tag.classList.toggle('active', tag.textContent.includes('全部'));
-            });
-            renderStoreList();
-            document.getElementById('pickupStoreModal').classList.add('show');
-        }
 
         function showPickupStoresFromDetail() {
             showPickupStores();
         }
 
-        function renderStoreList() {
-            const keyword = document.getElementById('storeSearchInput').value.trim().toLowerCase();
-            let filteredStores = storeList.filter(store => {
-                const matchCity = currentStoreFilter === 'all' || store.city === currentStoreFilter;
-                const matchKeyword = !keyword || store.name.toLowerCase().includes(keyword) || store.address.toLowerCase().includes(keyword);
-                return matchCity && matchKeyword;
-            });
-            
-            filteredStores.sort((a, b) => a.distance - b.distance);
-            
-            const container = document.getElementById('storeList');
-            if (filteredStores.length === 0) {
-                container.innerHTML = '<div style="text-align: center; padding: 40px 0; color: var(--text-muted);">暂无匹配的门店</div>';
-                return;
-            }
-            
-            container.innerHTML = filteredStores.map(store => `
-                <div class="pickup-store-item ${selectedStore === store.name ? 'selected' : ''}" data-city="${store.city}" onclick="selectStore(this, '${store.name}')">
-                    <div class="pickup-store-header">
-                        <div class="pickup-store-name">${store.name}</div>
-                        <div class="pickup-store-distance">${store.distance}km</div>
-                    </div>
-                    <div class="pickup-store-address">${store.address}</div>
-                    <div class="pickup-store-time">营业时间：${store.time}</div>
-                </div>
-            `).join('');
-        }
 
         function searchStores() {
             renderStoreList();
         }
 
-        function filterStores(city) {
-            currentStoreFilter = city;
-            document.querySelectorAll('.store-filter-tag').forEach(tag => {
-                tag.classList.toggle('active', tag.textContent.includes(city === 'all' ? '全部' : city));
-            });
-            renderStoreList();
-        }
 
-        function selectStore(element, storeName) {
-            document.querySelectorAll('.pickup-store-item').forEach(item => item.classList.remove('selected'));
-            element.classList.add('selected');
-            selectedStore = storeName;
-        }
 
-        function confirmStore() {
-            if (!selectedStore) {
-                alert('请选择一个门店');
-                return;
-            }
-            closeModal('pickupStoreModal');
-            alert('已选择门店：' + selectedStore);
-        }
 
-        function showVoucherModal() {
-            document.getElementById('voucherModal').classList.add('show');
-        }
 
-        function renderAddressList() {
-            const container = document.getElementById('addressList');
-            if (userData.addresses.length === 0) {
-                container.innerHTML = `
-                    <div class="cart-empty">
-                        <div class="cart-empty-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                                <circle cx="12" cy="10" r="3"/>
-                            </svg>
-                        </div>
-                        <div class="cart-empty-text">暂无收货地址</div>
-                    </div>
-                `;
-                return;
-            }
 
-            container.innerHTML = userData.addresses.map(addr => `
-                <div class="address-item">
-                    <div class="address-header">
-                        <div class="address-user">
-                            <span class="address-name">${addr.name}</span>
-                            <span class="address-phone">${addr.phone}</span>
-                        </div>
-                        ${addr.isDefault ? '<span class="address-tag">默认</span>' : ''}
-                    </div>
-                    <div class="address-detail">${addr.region} ${addr.detail}</div>
-                    <div class="address-actions">
-                        <button class="address-btn edit" onclick="editAddress('${addr.id}')">编辑</button>
-                        <button class="address-btn delete" onclick="deleteAddress('${addr.id}')">删除</button>
-                        ${!addr.isDefault ? `<button class="address-btn" style="background: var(--primary-light); color: var(--primary);" onclick="setDefaultAddress('${addr.id}')">设为默认</button>` : ''}
-                    </div>
-                </div>
-            `).join('');
-        }
 
-        function renderVoucherList() {
-            const container = document.getElementById('voucherListPage');
-            const vouchers = [
-                { id: 'V001', name: '蓝牙耳机兑换券', value: 299, product: '蓝牙耳机 Pro Max', expire: '2025-12-31', status: 'available' },
-                { id: 'V002', name: '运动T恤兑换券', value: 199, product: '运动T恤 男款', expire: '2025-06-30', status: 'used' },
-                { id: 'V003', name: '智能手表兑换券', value: 1999, product: '智能手表 Ultra', expire: '2025-08-15', status: 'available' },
-                { id: 'V004', name: '坚果礼盒兑换券', value: 158, product: '坚果礼盒装', expire: '2025-04-01', status: 'expired' }
-            ];
 
-            if (vouchers.length === 0) {
-                container.innerHTML = `
-                    <div class="cart-empty">
-                        <div class="cart-empty-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                            </svg>
-                        </div>
-                        <div class="cart-empty-text">暂无兑换券</div>
-                    </div>
-                `;
-                return;
-            }
 
-            const statusText = { available: '可使用', used: '已使用', expired: '已过期' };
 
-            const productNameToId = {
-                '蓝牙耳机 Pro Max': 'SP001',
-                '智能手表 Ultra': 'SP002',
-                '运动T恤 男款': 'SP003',
-                '坚果礼盒装': 'SP004',
-                '便携充电宝': 'SP005'
-            };
 
-            container.innerHTML = vouchers.map(v => `
-                <div class="voucher-card">
-                    <div class="voucher-card-header">
-                        <div class="voucher-card-left">
-                            <div class="voucher-card-name">${v.name}</div>
-                            <div class="voucher-card-value">¥${v.value}</div>
-                        </div>
-                        <span class="voucher-card-status ${v.status}">${statusText[v.status]}</span>
-                    </div>
-                    <div class="voucher-card-body">
-                        <div class="voucher-card-row-flex">
-                            <div class="voucher-card-info">
-                                <div class="voucher-card-row-left">
-                                    <span class="voucher-card-label">适用商品</span>
-                                    <span class="voucher-card-value-text">${v.product}</span>
-                                </div>
-                                <div class="voucher-card-row-left">
-                                    <span class="voucher-card-label">有效期至</span>
-                                    <span class="voucher-card-value-text">${v.expire}</span>
-                                </div>
-                            </div>
-                            ${v.status === 'available' ? `
-                            <button class="voucher-use-btn" onclick="useVoucher('${v.product}')">去使用</button>
-                            ` : ''}
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        }
 
-        function useVoucher(productName) {
-            const productNameToId = {
-                '蓝牙耳机 Pro Max': 'SP001',
-                '智能手表 Ultra': 'SP002',
-                '运动T恤 男款': 'SP003',
-                '坚果礼盒装': 'SP004',
-                '便携充电宝': 'SP005'
-            };
-            const id = productNameToId[productName];
-            if (id) {
-                document.getElementById('voucherPage').classList.remove('active');
-                document.getElementById('homePage').classList.remove('active');
-                openProductDetail(id);
-            }
-        }
 
-        function showDeliveryInfo() {
-            document.getElementById('deliveryInfoModal').classList.add('show');
-        }
 
-        function openOrderDetail(orderId) {
-            const order = orders.find(o => o.id === orderId);
-            if (!order) return;
-            
-            currentOrderDetail = order;
-            
-            document.getElementById('detailStatus').textContent = getStatusText(order.status);
-            document.getElementById('detailOrderId').textContent = '订单号: ' + order.id;
-            
-            document.getElementById('detailOrderNo').textContent = order.id;
-            document.getElementById('detailTime').textContent = order.createTime;
-            document.getElementById('detailStatusText').textContent = getStatusText(order.status);
-            
-            const quantity = order.quantity || 1;
-            document.getElementById('detailProduct').innerHTML = `
-                <div class="order-detail-product-image">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                        <rect x="3" y="3" width="18" height="18" rx="2"/>
-                    </svg>
-                </div>
-                <div class="order-detail-product-info">
-                    <div class="order-detail-product-name">${order.product.name}</div>
-                    <div class="order-detail-product-qty">购买数量: ${quantity}</div>
-                    <div class="order-detail-product-price">¥${order.product.price}</div>
-                </div>
-            `;
-            
-            const isPickup = order.deliveryType === 'pickup';
-            document.getElementById('detailDelivery').textContent = order.deliveryText || '快递配送';
-            
-            if (isPickup) {
-                document.getElementById('expressInfo').style.display = 'none';
-                document.getElementById('pickupInfo').style.display = 'block';
-            } else {
-                document.getElementById('expressInfo').style.display = 'block';
-                document.getElementById('pickupInfo').style.display = 'none';
-                const logistics = order.logistics || { company: '-', trackingNo: '-' };
-                document.getElementById('detailLogistics').textContent = logistics.company;
-                document.getElementById('detailTrackingNo').textContent = logistics.trackingNo;
-                
-                // 显示收货地址信息
-                if (order.address) {
-                    document.getElementById('detailReceiver').textContent = order.address.name || '-';
-                    document.getElementById('detailReceiverPhone').textContent = order.address.phone || '-';
-                    document.getElementById('detailAddress').textContent = (order.address.region || '') + (order.address.detail || '');
-                } else {
-                    document.getElementById('detailReceiver').textContent = '-';
-                    document.getElementById('detailReceiverPhone').textContent = '-';
-                    document.getElementById('detailAddress').textContent = '-';
-                }
-            }
-            
-            const isCode = order.purchaseMethod === 'code';
-            document.getElementById('detailPurchase').textContent = order.purchaseText || '付费购买';
-            
-            if (isCode) {
-                document.getElementById('payInfo').style.display = 'none';
-                document.getElementById('codeInfo').style.display = 'block';
-                document.getElementById('detailVoucher').textContent = order.voucher || '商品兑换券';
-                document.getElementById('detailCodeAmount').textContent = '¥' + order.total.toFixed(2);
-            } else {
-                document.getElementById('payInfo').style.display = 'block';
-                document.getElementById('codeInfo').style.display = 'none';
-                document.getElementById('detailAmount').textContent = '¥' + order.total.toFixed(2);
-            }
-            
-            const showConfirmBtn = order.status === 'pending' && !isPickup;
-            const showVoucherBtn = order.status === 'pending' && isPickup;
-            
-            let footerHtml = '<button class="btn-detail-secondary btn-detail-action" onclick="closeOrderDetail()">返回</button>';
-            if (showConfirmBtn) {
-                footerHtml += '<button class="btn-detail-primary btn-detail-action" onclick="confirmReceiptFromDetail()">确认收货</button>';
-            }
-            if (showVoucherBtn) {
-                footerHtml += '<button class="btn-detail-primary btn-detail-action" onclick="showVoucherQrFromDetail()">出示凭证</button>';
-            }
-            
-            document.getElementById('detailFooter').innerHTML = footerHtml;
-            document.getElementById('orderDetailPage').style.display = 'block';
-        }
 
-        function closeOrderDetail() {
-            document.getElementById('orderDetailPage').style.display = 'none';
-        }
 
-        function confirmReceiptFromDetail() {
-            if (currentOrderDetail) {
-                currentOrderDetail.status = 'completed';
-                localStorage.setItem('orders', JSON.stringify(orders));
-                closeOrderDetail();
-                renderOrders();
-                alert('确认收货成功');
-            }
-        }
-
-        function showVoucherQr(orderId) {
-            document.getElementById('voucherCode').textContent = orderId;
-            document.getElementById('voucherQrModal').classList.add('show');
-        }
-
-        function showVoucherQrFromDetail() {
-            if (currentOrderDetail) {
-                showVoucherQr(currentOrderDetail.id);
-            }
-        }
-
-        function renderOrders() {
-            const container = document.getElementById('ordersContent');
-            if (orders.length === 0) {
-                container.innerHTML = `
-                    <div class="cart-empty">
-                        <div class="cart-empty-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                                <polyline points="14 2 14 8 20 8"/>
-                            </svg>
-                        </div>
-                        <div class="cart-empty-text">暂无订单</div>
-                    </div>
-                `;
-                return;
-            }
-
-            container.innerHTML = orders.map(order => {
-                const isPickup = order.deliveryType === 'pickup';
-                const showConfirmBtn = order.status === 'pending' && !isPickup;
-                const showVoucherBtn = order.status === 'pending' && isPickup;
-                const quantity = order.quantity || 1;
-                
-                return `
-                <div class="order-card-new">
-                    <div class="order-card-header">
-                        <span class="order-card-orderNo">订单号：${order.id}</span>
-                        <span class="order-card-status ${order.status}">${getStatusText(order.status)}</span>
-                    </div>
-                    <div class="order-card-top">
-                        <div class="order-card-product">
-                            <div class="order-card-image">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                    <rect x="3" y="3" width="18" height="18" rx="2"/>
-                                </svg>
-                            </div>
-                            <div class="order-card-info">
-                                <div class="order-card-name">${order.product.name}</div>
-                                <div class="order-card-detail">
-                                    <span>¥${order.product.price}</span>
-                                    <span class="order-card-qty">x${quantity}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="order-card-bottom">
-                        <div class="order-card-total">
-                            <span class="order-card-total-label">合计</span>
-                            <span class="order-card-total-price">¥${order.total.toFixed(2)}</span>
-                        </div>
-                        <div class="order-card-actions">
-                            <button class="order-card-btn secondary" onclick="openOrderDetail('${order.id}')">查看详情</button>
-                            ${showConfirmBtn ? `<button class="order-card-btn primary" onclick="confirmReceipt('${order.id}')">确认收货</button>` : ''}
-                            ${showVoucherBtn ? `<button class="order-card-btn primary" onclick="showVoucherQr('${order.id}')">出示凭证</button>` : ''}
-                        </div>
-                    </div>
-                </div>
-            `}).join('');
-        }
-
-        function getStatusText(status) {
-            const map = { pending: '待收货', shipping: '配送中', completed: '已完成' };
-            return map[status] || status;
-        }
-
-        function confirmReceipt(orderId) {
-            const order = orders.find(o => o.id === orderId);
-            if (order) {
-                order.status = 'completed';
-                localStorage.setItem('orders', JSON.stringify(orders));
-                renderOrders();
-            }
-        }
 
         function closeSuccessModal() {
             closeModal('successModal');
@@ -2371,45 +1804,11 @@
         function updateUserInfo() {
             document.getElementById('userPhone').textContent = userData.isLoggedIn ? userData.phone : '未登录';
             document.getElementById('clerkName').textContent = clerkData.isLoggedIn ? clerkData.username : '店员';
+            document.getElementById('clerkProfileName').textContent = clerkData.isLoggedIn ? clerkData.username : '店员';
         }
 
-        function showAddressModal() {
-            renderAddresses();
-            document.getElementById('addressModal').classList.add('show');
-        }
 
-        function renderAddresses() {
-            const container = document.getElementById('addressList');
-            if (userData.addresses.length === 0) {
-                container.innerHTML = '<div style="text-align: center; padding: 40px 0; color: var(--text-muted);">暂无收货地址</div>';
-                return;
-            }
-            container.innerHTML = userData.addresses.map(addr => `
-                <div class="address-item">
-                    <div class="address-header">
-                        <div class="address-user">
-                            <span class="address-name">${addr.name}</span>
-                            <span class="address-phone">${addr.phone}</span>
-                        </div>
-                        ${addr.isDefault ? '<span class="address-tag">默认</span>' : ''}
-                    </div>
-                    <div class="address-detail">${addr.region} ${addr.detail}</div>
-                    <div class="address-actions">
-                        <button class="address-btn edit" onclick="editAddress('${addr.id}')">编辑</button>
-                        <button class="address-btn delete" onclick="deleteAddress('${addr.id}')">删除</button>
-                    </div>
-                </div>
-            `).join('');
-        }
 
-        function showAddAddress() {
-            document.getElementById('addName').value = '';
-            document.getElementById('addPhone').value = '';
-            document.getElementById('addDetail').value = '';
-            document.getElementById('addIsDefault').checked = false;
-            initProvinceSelect();
-            document.getElementById('addAddressModal').classList.add('show');
-        }
 
         function initProvinceSelect() {
             const provinceSelect = document.getElementById('addProvince');
@@ -2480,127 +1879,8 @@
             }
         }
 
-        function confirmAddAddress() {
-            const name = document.getElementById('addName').value.trim();
-            const phone = document.getElementById('addPhone').value.trim();
-            const province = document.getElementById('addProvince').value;
-            const city = document.getElementById('addCity').value;
-            const district = document.getElementById('addDistrict').value;
-            const detail = document.getElementById('addDetail').value.trim();
-            const isDefault = document.getElementById('addIsDefault').checked;
-            
-            if (!name || !phone) {
-                alert('请填写姓名和手机号');
-                return;
-            }
-            
-            if (!province || !city) {
-                alert('请选择省和市');
-                return;
-            }
-            
-            const region = province + city + (district ? district : '');
-            
-            if (isDefault) {
-                userData.addresses.forEach(addr => addr.isDefault = false);
-            }
-            
-            const newAddress = {
-                id: Date.now().toString(),
-                name, phone, region, detail,
-                isDefault: isDefault || userData.addresses.length === 0
-            };
-            userData.addresses.push(newAddress);
-            localStorage.setItem('userData', JSON.stringify(userData));
-            closeModal('addAddressModal');
-            renderAddressList();
-        }
 
-        function editAddress(id) {
-            const addr = userData.addresses.find(a => a.id === id);
-            if (!addr) return;
-            
-            document.getElementById('editAddressId').value = id;
-            document.getElementById('editName').value = addr.name;
-            document.getElementById('editPhone').value = addr.phone;
-            document.getElementById('editDetail').value = addr.detail;
-            document.getElementById('editIsDefault').checked = addr.isDefault;
-            
-            initEditProvinceSelect();
-            
-            const provinces = Object.keys(regionData);
-            let matchedProvince = '';
-            let matchedCity = '';
-            let matchedDistrict = '';
-            
-            for (const province of provinces) {
-                if (addr.region.startsWith(province)) {
-                    matchedProvince = province;
-                    document.getElementById('editProvince').value = province;
-                    onEditProvinceChange();
-                    
-                    if (regionData[province]) {
-                        for (const city of Object.keys(regionData[province])) {
-                            const cityPart = addr.region.substring(province.length, province.length + city.length);
-                            if (cityPart === city) {
-                                matchedCity = city;
-                                document.getElementById('editCity').value = city;
-                                onEditCityChange();
-                                
-                                const districtPart = addr.region.substring(province.length + city.length);
-                                if (regionData[province][city] && regionData[province][city].includes(districtPart)) {
-                                    matchedDistrict = districtPart;
-                                    document.getElementById('editDistrict').value = districtPart;
-                                }
-                                break;
-                            }
-                        }
-                    }
-                    break;
-                }
-            }
-            
-            document.getElementById('editAddressModal').classList.add('show');
-        }
 
-        function confirmEditAddress() {
-            const id = document.getElementById('editAddressId').value;
-            const name = document.getElementById('editName').value.trim();
-            const phone = document.getElementById('editPhone').value.trim();
-            const province = document.getElementById('editProvince').value;
-            const city = document.getElementById('editCity').value;
-            const district = document.getElementById('editDistrict').value;
-            const detail = document.getElementById('editDetail').value.trim();
-            const isDefault = document.getElementById('editIsDefault').checked;
-            
-            if (!name || !phone) {
-                alert('请填写姓名和手机号');
-                return;
-            }
-            
-            if (!province || !city) {
-                alert('请选择省和市');
-                return;
-            }
-            
-            const region = province + city + (district ? district : '');
-            
-            if (isDefault) {
-                userData.addresses.forEach(addr => addr.isDefault = false);
-            }
-            
-            const addrIndex = userData.addresses.findIndex(a => a.id === id);
-            if (addrIndex !== -1) {
-                userData.addresses[addrIndex] = {
-                    ...userData.addresses[addrIndex],
-                    name, phone, region, detail,
-                    isDefault: isDefault
-                };
-                localStorage.setItem('userData', JSON.stringify(userData));
-                closeModal('editAddressModal');
-                renderAddressList();
-            }
-        }
 
         function clearAddressForm() {
             document.getElementById('addName').value = '';
@@ -2646,23 +1926,8 @@
             }
         }
 
-        function deleteAddress(id) {
-            if (confirm('确定删除该地址？')) {
-                userData.addresses = userData.addresses.filter(a => a.id !== id);
-                localStorage.setItem('userData', JSON.stringify(userData));
-                renderAddressList();
-            }
-        }
 
-        function setDefaultAddress(id) {
-            userData.addresses.forEach(a => a.isDefault = a.id === id);
-            localStorage.setItem('userData', JSON.stringify(userData));
-            renderAddressList();
-        }
 
-        function editAddress(id) {
-            alert('编辑地址功能开发中');
-        }
 
         function showRegionSelect() {
             const regions = ['北京市', '上海市', '广州市', '深圳市', '杭州市', '成都市', '武汉市', '南京市'];
@@ -2676,46 +1941,20 @@
             document.getElementById(id).classList.remove('show');
         }
 
-        function startScan() {
-            alert('扫码功能需要调用摄像头API');
-        }
 
-        function verifyOrder() {
-            const orderId = document.getElementById('verifyOrderId').value.trim();
-            if (!orderId) {
-                alert('请输入订单号');
-                return;
-            }
-            alert('订单 ' + orderId + ' 核销成功');
-        }
 
-        function renderClerkOrders() {
-            const container = document.getElementById('clerkOrdersContent');
-            if (orders.length === 0) {
-                container.innerHTML = '<div style="text-align: center; padding: 40px 0; color: var(--text-muted);">暂无订单</div>';
-                return;
-            }
-            const mockClerkNames = ['张三', '李四', '王五', '赵六'];
-            container.innerHTML = orders.map((order, index) => {
-                const clerkName = mockClerkNames[index % mockClerkNames.length];
-                return `
-                <div class="clerk-order-card manager-view">
-                    <div class="clerk-order-header">
-                        <span class="clerk-order-id">${order.id}</span>
-                        <span class="clerk-order-price">¥${order.total.toFixed(2)}</span>
-                    </div>
-                    <div class="clerk-order-time">${order.createTime}</div>
-                    <div class="clerk-order-product">${order.product ? order.product.name : '商品'}</div>
-                    <div class="clerk-info-section" style="padding-bottom: 30px;">
-                        <div class="clerk-info-label">核销店员</div>
-                        <div class="clerk-info-value">${clerkName}</div>
-                    </div>
-                    <span class="clerk-order-status">已完成</span>
-                </div>
-            `}).join('');
-        }
 
-        init();
+        ['loginPhone','loginCode'].forEach(id => document.getElementById(id).addEventListener('keydown', e => { if(e.key === 'Enter') { e.preventDefault(); handleUserLogin(); } }));
+        ['clerkAccount','clerkPassword'].forEach(id => document.getElementById(id).addEventListener('keydown', e => { if(e.key === 'Enter') { e.preventDefault(); handleClerkLogin(); } }));
     </script>
+    <script src="member-navigation.js"></script>
+    <script src="member-dialogs.js"></script>
+    <script src="member-address.js"></script>
+    <script src="member-checkout.js"></script>
+    <script src="member-orders.js"></script>
+    <script src="clerk-demo.js"></script>
+    <script src="member-vouchers.js"></script>
+    <script src="member-catalog.js"></script>
+    <script>init();</script>
 </body>
 </html>

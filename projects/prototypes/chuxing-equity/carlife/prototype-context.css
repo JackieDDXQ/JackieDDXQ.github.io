@@ -1,0 +1,21 @@
+.prototype-context {
+  padding: 16px max(18px, calc((100% - 900px) / 2));
+  background: #fff;
+  color: #25354a;
+  border-bottom: 1px solid #dde4ec;
+  font: 14px/1.65 Arial, "Microsoft YaHei", sans-serif;
+}
+.prototype-case-link { font-weight: 600; color: #175ab2; }
+.prototype-context p { margin: 7px 0; color: #526176; font-size: 12px; }
+.prototype-context summary { padding: 8px 0; min-height: 40px; cursor: pointer; color: #175ab2; }
+.prototype-context nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; padding: 12px 0; }
+.prototype-context h2 { margin: 0 0 6px; font-size: 14px; color: #526176; }
+.prototype-context ul { list-style: none; padding: 0; margin: 0; }
+.prototype-context li a { display: block; padding: 10px 8px; min-height: 44px; color: #175ab2; border-bottom: 1px solid #eef2f6; }
+.prototype-context a:hover { background: #eef6ff; }
+.prototype-context a[aria-current] { background: #e7f2ff; font-weight: 700; }
+.prototype-context :focus-visible, .prototype-fallback a:focus-visible { outline: 2px solid #175ab2; outline-offset: 2px; }
+.prototype-fallback { max-width: 640px; margin: 40px auto; padding: 24px; background: #fff; font: 16px/1.8 Arial, "Microsoft YaHei", sans-serif; color: #25354a; }
+.prototype-fallback h1 { font-size: 26px; }
+.prototype-fallback a { color: #175ab2; text-decoration: underline; }
+@media (max-width: 480px) { .prototype-context nav { grid-template-columns: 1fr; } }

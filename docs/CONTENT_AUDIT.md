@@ -2,6 +2,10 @@
 
 ## Purpose
 
+### Public qualification follow-up — 2026-09-19
+
+The About page now visibly qualifies its inherited user-scale, expert/question, efficiency, livestream and sales figures as pending confirmation of dates, definitions and contribution scope. The AI development-efficiency figure has a local qualification beside it. This marks uncertainty; it does not verify or reconcile the original statistics. The rights-platform adoption count now follows the explicit confirmation recorded in `docs/plans/2026-09-08-collection-home-and-rights-design.md`: 28 second-level units, platform scope rather than an individual outcome or coverage of every workflow. Earlier tables below remain a historical audit baseline; references to Experience now resolve to the consolidated About page.
+
 This audit separates statements that are structurally supported by the repository from statements that still need source evidence or owner confirmation. It is a review document, not proof that every published claim is correct.
 
 Status labels:

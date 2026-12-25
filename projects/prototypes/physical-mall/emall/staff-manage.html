@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../../shared/admin-ui.css">
-    <title>店员管理 - 云仓系统</title>
+    <title>万象实物商城 - 店员管理</title>
     <style>
         * {
             margin: 0;
@@ -634,31 +634,49 @@
             gap: 10px;
         }
     </style>
+    <link rel="stylesheet" href="navigation.css">
+    <link rel="stylesheet" href="workbench.css">
+    <script src="workbench.js" defer></script>
 </head>
 <body>
     <div class="container">
-        <aside class="sidebar">
-            <div class="sidebar-header">
-                <h1>云仓</h1>
-            </div>
-            <ul class="menu">
-                <li class="menu-item"><a href="index.html">首页</a></li>
-                <li class="menu-item has-submenu open">
-                    <a href="brand-manage.html">品牌管理</a>
-                    <ul class="submenu open">
-                        <li class="submenu-item"><a href="brand-manage.html">品牌管理</a></li>
-                        <li class="submenu-item active"><a href="store-manage.html">门店管理</a></li>
-                    </ul>
-                </li>
-                <li class="menu-item"><a href="index.html">上架管理</a></li>
-                <li class="menu-item"><a href="order-manage.html">订单管理</a></li>
-            </ul>
+        <aside class="sidebar emall-navigation">
+            <div class="sidebar-header"><strong>万象 · 实物商城</strong></div>
+            <nav aria-label="实物商城后台">
+                <ul class="menu">
+                    <li class="menu-item"><a href="index.html">上架管理</a></li>
+                    <li class="menu-item"><a href="order-manage.html">订单管理</a></li>
+                    <li class="menu-item"><a href="brand-manage.html">品牌管理</a></li>
+                    <li class="menu-item"><a href="store-manage.html">门店管理</a></li>
+                    <li class="menu-item active"><a href="staff-manage.html" aria-current="page">店员管理</a></li>
+                    <li class="menu-item"><a href="address-manage.html">地址管理</a></li>
+                    <li class="menu-item"><a href="h5-new.html">会员商城预览</a></li>
+                    <li class="menu-item"><a href="../../../physical-mall.html">返回项目案例</a></li>
+                </ul>
+            </nav>
+            <p class="emall-nav-note">交互原型 · 示例数据<br>不连接真实业务服务</p>
         </aside>
 
         <main class="main-content">
+            <details class="emall-mobile-navigation">
+                <summary>实物商城导航 · 店员管理</summary>
+                <nav aria-label="实物商城手机导航">
+                    <ul class="menu">
+                    <li class="menu-item"><a href="index.html">上架管理</a></li>
+                    <li class="menu-item"><a href="order-manage.html">订单管理</a></li>
+                    <li class="menu-item"><a href="brand-manage.html">品牌管理</a></li>
+                    <li class="menu-item"><a href="store-manage.html">门店管理</a></li>
+                    <li class="menu-item active"><a href="staff-manage.html" aria-current="page">店员管理</a></li>
+                    <li class="menu-item"><a href="address-manage.html">地址管理</a></li>
+                    <li class="menu-item"><a href="h5-new.html">会员商城预览</a></li>
+                    <li class="menu-item"><a href="../../../physical-mall.html">返回项目案例</a></li>
+                    </ul>
+                </nav>
+                <p class="emall-nav-note">交互原型 · 示例数据，不连接真实业务服务</p>
+            </details>
             <header class="header">
                 <div class="header-left">
-                    <h1 class="page-title">店员管理</h1>
+                    <span class="page-title">店员管理</span>
                 </div>
                 <div class="header-right">
                     <div class="search-box">
@@ -736,21 +754,21 @@
                     </div>
                     <div class="search-row" style="margin-top: 10px;">
                         <button class="btn btn-success" onclick="openAddModal()">新建店员</button>
-                        <button class="btn btn-import">
+                        <button class="btn btn-import" disabled title="本原型未实现批量导入">
                             <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                                 <polyline points="17 8 12 3 7 8"/>
                                 <line x1="12" y1="3" x2="12" y2="15"/>
                             </svg>
-                            批量导入
+                            批量导入 · 未实现
                         </button>
-                        <button class="btn btn-secondary">
+                        <button class="btn btn-secondary" disabled title="本原型未提供导出文件">
                             <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                                 <polyline points="7 10 12 15 17 10"/>
                                 <line x1="12" y1="15" x2="12" y2="3"/>
                             </svg>
-                            导出
+                            导出 · 未实现
                         </button>
                     </div>
                 </div>

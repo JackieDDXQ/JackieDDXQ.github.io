@@ -293,15 +293,16 @@
             color: var(--text-light);
         }
     </style>
+    <link rel="stylesheet" href="member-flow.css">
 </head>
 <body>
     <div class="container">
         <div class="header-banner">
-            <div class="back-btn" onclick="window.location.href='index.html'">
+            <a class="back-btn" href="index.html" aria-label="返回上一层">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M15 19l-7-7 7-7"></path>
                 </svg>
-            </div>
+            </a>
             <div class="banner-title">黄金会员</div>
             <div class="banner-subtitle">尊享多重特权，购物更省心</div>
             <div class="price-container">
@@ -313,6 +314,7 @@
         </div>
         
         <div class="content">
+            <p class="demo-note">交互原型 · 套餐、金额及日期均为静态示例，不代表实际账户，不提供支付或权益发放。</p>
             <div class="benefits-section">
                 <div class="section-title">会员专享权益</div>
                 <div class="benefits-grid">
@@ -364,7 +366,7 @@
             </div>
             
             <div class="security-info">
-                🔒 安全支付 · 随时退款 · 隐私保护
+                流程演示 · 不发起支付 · 不产生订阅
             </div>
         </div>
         
@@ -373,7 +375,7 @@
                 <div class="total-label">合计</div>
                 <div class="total-price">¥19.9</div>
             </div>
-            <button class="buy-btn" onclick="alert('支付成功！'); window.location.href='benefit-detail.html'">立即开通</button>
+            <a class="buy-btn" href="benefit-detail.html">查看开通后示例</a>
         </div>
     </div>
 </body>

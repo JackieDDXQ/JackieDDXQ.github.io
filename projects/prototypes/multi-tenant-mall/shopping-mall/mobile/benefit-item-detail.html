@@ -188,19 +188,21 @@
             border-radius: 50%;
         }
     </style>
+    <link rel="stylesheet" href="member-flow.css">
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <div class="back-btn" onclick="window.location.href='benefit-detail.html'">
+            <a class="back-btn" href="benefit-detail.html" aria-label="返回上一层">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M15 19l-7-7 7-7"></path>
                 </svg>
-            </div>
+            </a>
             <div class="header-title">权益详情</div>
         </div>
         
         <div class="content">
+            <p class="demo-note">交互原型 · 套餐、金额及日期均为静态示例，不代表实际账户，不提供支付或权益发放。</p>
             <div class="benefit-header">
                 <div class="benefit-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -214,7 +216,9 @@
                 <div class="benefit-subtitle">满50减20优惠券</div>
             </div>
             
-            <button class="btn btn-primary" onclick="claimBenefit()">立即领取</button>
+            <button class="btn btn-primary" id="claim-demo" hidden>演示领取反馈</button>
+            <p id="claim-feedback" class="demo-note" role="status"></p>
+            <noscript><p class="demo-note">领取反馈演示需要 JavaScript；本页权益说明及返回链接仍可浏览。</p></noscript>
             
             <div class="benefit-detail-card">
                 <div class="card-title">权益详情</div>
@@ -233,7 +237,6 @@
                     <li class="instruction-item">领取后优惠券将存入您的账户</li>
                     <li class="instruction-item">消费时出示优惠券二维码即可使用</li>
                     <li class="instruction-item">每笔订单限用一张优惠券</li>
-                    <li class="instruction-item">每笔订单限用一张优惠券</li>
                     <li class="instruction-item">不可与其他优惠活动叠加使用</li>
                     <li class="instruction-item">过期未使用的优惠券将自动失效</li>
                 </ul>
@@ -242,10 +245,13 @@
     </div>
     
     <script>
-        function claimBenefit() {
-            alert('领取成功！优惠券已存入您的账户');
-            window.location.href = 'benefit-detail.html';
-        }
+        const claimButton = document.getElementById('claim-demo');
+        claimButton.hidden = false;
+        claimButton.addEventListener('click', () => {
+            document.getElementById('claim-feedback').textContent = '领取反馈示例：已展示领取完成状态。未发放优惠券，也未修改账户；刷新页面可重新演示。';
+            claimButton.textContent = '已演示领取';
+            claimButton.disabled = true;
+        });
     </script>
 </body>
 </html>

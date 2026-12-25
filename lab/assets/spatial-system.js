@@ -21,6 +21,10 @@
   const viewport = document.querySelector('.viewport');
   const mobile = matchMedia('(max-width:700px)');
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+  // Keep the change observer separate from the query read by animation frames.
+  // In the Edge transition regression, the frequently read query updated its
+  // match state without delivering change. A dedicated observer avoids this.
+  const reducedChanges = matchMedia('(prefers-reduced-motion:reduce)');
   let current = 'overview';
   let path = ['overview'];
   let activeHover = null;
@@ -133,6 +137,8 @@
       if (id === current) a.setAttribute('aria-current', 'location');
       trail.append(a);
     });
+    // Keep the current destination visible when the exploration trail overflows.
+    trail.scrollLeft = trail.scrollWidth;
     const depth = current === 'overview' ? 0 : topics[current] ? 1 : current === 'project' ? 2 : 3;
     document.querySelector('.depth b').textContent = '0' + depth;
     document.querySelectorAll('.depth i').forEach((dot, i) => dot.classList.toggle('on', i < depth));
@@ -251,7 +257,7 @@
     animateLines();
   }
   motionToggle.addEventListener('click', () => { motionEnabled = !motionEnabled; syncMotionPreference(); });
-  reduced.addEventListener('change', syncMotionPreference);
+  reducedChanges.addEventListener('change', syncMotionPreference);
   mobile.addEventListener('change', cancelMotion);
   syncMotionPreference();
   document.addEventListener('click', event => {
@@ -259,6 +265,12 @@
     const a = event.target.closest('a[href^="#"]');
     if (!a || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const id = a.getAttribute('href').slice(1);
+    if (id === 'main-content') {
+      event.preventDefault();
+      document.getElementById(id).focus();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
     if (!valid(id)) return;
     event.preventDefault(); navigate(id, a);
   });

@@ -184,7 +184,7 @@
             color: var(--text-light);
         }
         
-        .faq-item.expanded .faq-arrow {
+        .faq-item[open] .faq-arrow {
             transform: rotate(180deg);
         }
         
@@ -197,7 +197,7 @@
             display: none;
         }
         
-        .faq-item.expanded .faq-answer {
+        .faq-item[open] .faq-answer {
             display: block;
         }
         
@@ -233,22 +233,25 @@
         .tab-item:not(.active) svg { color:#BBB; }
         .tab-item:not(.active) .tab-label { color:#BBB; }
     </style>
+    <link rel="stylesheet" href="member-flow.css">
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <div class="back-btn" onclick="window.location.href='profile.html'">
+            <a class="back-btn" href="profile.html" aria-label="返回上一层">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M15 19l-7-7 7-7"></path>
                 </svg>
-            </div>
-            <div class="header-title">帮助中心</div>
+            </a>
+            <h1 class="header-title">帮助中心</h1>
         </div>
         
         <div class="content">
+            <p class="demo-note">交互原型 · 套餐、金额及日期均为静态示例，不代表实际账户，不提供支付或权益发放。</p>
             <div class="help-section">
-                <div class="section-title">联系我们</div>
+                <h2 class="section-title">客服信息示例</h2>
                 <div class="contact-info">
+                    <p class="demo-note">以下号码及服务时间沿用原型样例，未核实，不作为实际客服联系方式。</p>
                     <div class="contact-item">
                         <div class="contact-icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -276,62 +279,57 @@
             </div>
             
             <div class="help-section">
-                <div class="section-title">常见问题</div>
+                <h2 class="section-title">常见问题</h2>
                 <div class="faq-list">
-                    <div class="faq-item" onclick="toggleFaq(this)">
-                        <div class="faq-question">
+                    <details class="faq-item">
+                        <summary class="faq-question">
                             <span class="faq-question-text">如何领取权益？</span>
-                            <div class="faq-arrow">
+                            <span class="faq-arrow" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M5 12h14M12 5l7 7-7 7"/>
                                 </svg>
-                            </div>
-                        </div>
+                            </span>
+                        </summary>
                         <div class="faq-answer">
-                            在个人中心点击"我的订购"，选择对应套餐的权益进行领取即可。
+                            在<a href="benefit-detail.html">我的权益</a>中打开麦当劳优惠券，可演示领取后的反馈。本原型不会发放优惠券或修改账户。
                         </div>
-                    </div>
-                    <div class="faq-item" onclick="toggleFaq(this)">
-                        <div class="faq-question">
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-question">
                             <span class="faq-question-text">权益有效期多久？</span>
-                            <div class="faq-arrow">
+                            <span class="faq-arrow" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M5 12h14M12 5l7 7-7 7"/>
                                 </svg>
-                            </div>
-                        </div>
+                            </span>
+                        </summary>
                         <div class="faq-answer">
-                            不同权益的有效期不同，请查看权益详情页面中的有效期信息。
+                            不同权益的有效期应以实际券面为准。本原型中的日期是静态样例，不代表当前可用；可查看<a href="benefit-item-detail.html">权益详情示例</a>了解信息位置。
                         </div>
-                    </div>
-                    <div class="faq-item" onclick="toggleFaq(this)">
-                        <div class="faq-question">
+                    </details>
+                    <details class="faq-item">
+                        <summary class="faq-question">
                             <span class="faq-question-text">如何取消自动续费？</span>
-                            <div class="faq-arrow">
+                            <span class="faq-arrow" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M5 12h14M12 5l7 7-7 7"/>
                                 </svg>
-                            </div>
-                        </div>
+                            </span>
+                        </summary>
                         <div class="faq-answer">
-                            在"我的订购"页面点击"取消订购"按钮，取消后会员权益在当前周期结束后停止。
+                            在<a href="benefit-detail.html">订阅与权益</a>页面展开“退订说明”，可阅读示例规则。本原型没有真实订阅，也不会执行取消续费。
                         </div>
-                    </div>
+                    </details>
                 </div>
             </div>
         </div>
         
         <div class="tabbar">
-            <div class="tab-item" onclick="window.location.href='index.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10z"/><path d="M9 21v-7h6v7"/></svg><span class="tab-label">首页</span></div>
-            <div class="tab-item" onclick="window.location.href='orders.html'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18"/></svg><span class="tab-label">订单</span></div>
-            <div class="tab-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4.5"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span class="tab-label">我的</span></div>
+            <a class="tab-item" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V10z"/><path d="M9 21v-7h6v7"/></svg><span class="tab-label">首页</span></a>
+            <a class="tab-item" href="orders.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18"/></svg><span class="tab-label">订单</span></a>
+            <a class="tab-item active" href="profile.html" aria-current="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4.5"/><path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span class="tab-label">我的</span></a>
         </div>
     </div>
     
-    <script>
-        function toggleFaq(el) {
-            el.classList.toggle('expanded');
-        }
-    </script>
 </body>
 </html>

@@ -61,11 +61,18 @@ body.portfolio-page{margin:0;background:var(--canvas);color:var(--ink);font:13px
 .experience-description ul{padding-left:20px;margin:0;color:var(--muted)}
 /* Contact is a quiet conversation, not a promotional banner. */
 .contact-content{display:grid;grid-template-columns:1.2fr 1fr;gap:70px;align-items:center;min-height:440px;padding:30px 0 60px}
-.contact-text h3{font-size:clamp(28px,3.4vw,44px);letter-spacing:-.045em;line-height:1.7;margin:0;max-width:500px}
+.contact-text h2{font-size:clamp(28px,3.4vw,44px);letter-spacing:-.045em;line-height:1.7;margin:0;max-width:500px}
 .contact-info{background:#dcebe5;border:1px solid #fff;border-radius:24px;padding:36px;box-shadow:0 16px 32px #354b6609}
 .contact-info p{font-size:12px;line-height:2.1}
 .contact-email{margin-top:30px;padding-top:20px;border-top:1px solid #bbd0c7}
 .contact-email a{font-size:clamp(15px,1.8vw,22px);overflow-wrap:anywhere;letter-spacing:-.02em}
+.contact-info{position:relative;border-top-left-radius:0;margin-top:22px}
+.contact-info:before{content:'';position:absolute;top:-15px;left:-1px;width:44%;height:15px;background:inherit;border:1px solid #fff;border-bottom:0;border-radius:10px 10px 0 0}
+.contact-info>.eyebrow{font-size:10px;letter-spacing:.1em;color:#496b5f;margin-bottom:22px}
+.contact-email{background:#f8fcfa;border:1px solid #fff;border-radius:14px;padding:18px 20px}
+.contact-email-label{display:block;font-size:11px;color:#526b60;margin-bottom:10px}
+.contact-email a{display:inline-block;padding:8px 0;text-decoration:underline;text-decoration-color:#a4bcb0;text-underline-offset:6px;text-decoration-thickness:1px}
+.contact-email a:hover{text-decoration-color:currentColor}
 /* Case studies: compact overview, then readable source material on white sheets. */
 .case-tools{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);font-size:11px;color:#647780}
 .project-header{padding:44px 0 48px;display:grid;grid-template-columns:1.3fr 1fr;gap:18px 60px;align-items:start}
@@ -108,7 +115,7 @@ body.portfolio-page{margin:0;background:var(--canvas);color:var(--ink);font:13px
  .working-method-intro{grid-template-columns:1fr;gap:0}.working-method-intro h3{font-size:25px}.working-method-grid{gap:14px}.working-method-grid li{padding:20px}.working-method-grid strong{font-size:17px}
  .capability-grid,.education-timeline{grid-template-columns:1fr;gap:22px}.divider{margin:36px 0 28px}
  .experience-item{grid-template-columns:1fr;gap:14px;padding:24px 0 32px}.experience-description{padding:22px}.experience-title{font-size:24px}
- .contact-content{grid-template-columns:1fr;gap:30px;padding:16px 0 30px;min-height:0}.contact-info{padding:27px}.contact-text h3{font-size:30px}
+ .contact-content{grid-template-columns:1fr;gap:30px;padding:16px 0 30px;min-height:0}.contact-info{padding:27px}.contact-text h2{font-size:30px}.contact-email{padding:16px 12px}
  .project-header{grid-template-columns:1fr;gap:16px;padding:30px 0}.project-title-large{font-size:30px}.project-subtitle{font-size:13px}.case-tools{font-size:10px}
  .project-section{padding:24px 20px}.challenge-solution-grid{grid-template-columns:1fr;gap:15px}.challenge-solution-grid>div:first-child{padding:0}.challenge-solution-grid>div:nth-child(2){padding:20px}.results-grid{grid-template-columns:1fr}.result-card{flex-direction:row;align-items:center;justify-content:space-between;padding:22px}.result-value{font-size:29px}.result-value.text{font-size:22px}.result-label{max-width:45%;text-align:right}
  .next-project{flex-wrap:wrap}.next-project-label{display:none}.next-project a{max-width:100%;overflow-wrap:anywhere}.portfolio-page .collection-footer{margin-top:25px}

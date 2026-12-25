@@ -80,6 +80,7 @@
 .home-shell .quiet-note .eyebrow{font-size:9px;letter-spacing:.13em}
 .home-motion-off .home-shell .preview-sheet:hover,.home-motion-off .home-shell .project-folder:hover,.home-motion-off .method-readings>a:hover{transform:none}
 .home-motion-off .home-shell *{transition:none!important}
+.home-motion-off .home-ai:hover,.home-motion-off .home-ai:hover::before,.home-motion-off .home-ai .ai-notes article:hover,.home-motion-off .home-ai .soft-link:hover span{transform:none!important;transition:none!important}
 .home-motion-off .project-glyph{translate:none!important}
 @media(max-width:1100px){
  .home-shell .featured-copy{padding:32px}.home-shell .featured-preview{padding-right:28px;gap:13px}

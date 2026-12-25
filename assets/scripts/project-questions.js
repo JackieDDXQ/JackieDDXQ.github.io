@@ -14,13 +14,21 @@
     animations.clear();
   }
   function reveal(element, delay = 0) {
+    if (!Element.prototype.animate || motion.matches || document.hidden || element.contains(document.activeElement)) return;
     const animation = element.animate(
       [{opacity: .25, transform: 'translateY(12px)'}, {opacity: 1, transform: 'translateY(0)'}],
       {duration: 360, delay, fill: 'backwards', easing: 'cubic-bezier(.22,.7,.2,1)'}
     );
     animations.add(animation);
-    animation.onfinish = () => animations.delete(animation);
+    animation.onfinish = animation.oncancel = () => animations.delete(animation);
   }
+  document.addEventListener('focusin', event => {
+    animations.forEach(animation => {
+      if (animation.effect?.target.contains(event.target)) animation.cancel();
+    });
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stopMotion(); });
+  window.addEventListener('pagehide', stopMotion);
   motion.addEventListener('change', stopMotion);
   nav.setAttribute('role', 'tablist');
   nav.setAttribute('aria-orientation', 'vertical');

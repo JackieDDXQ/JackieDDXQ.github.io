@@ -1,0 +1,10 @@
+/* Static content remains usable before the application loads or without scripts. */
+.prototype-startup{box-sizing:border-box;max-width:760px;margin:clamp(24px,8vh,88px) auto;padding:32px;background:#fff;border:1px solid #e2e8f0;color:#172033;font:15px/1.9 system-ui,'Microsoft YaHei',sans-serif}
+.prototype-startup *{box-sizing:border-box}
+.prototype-startup .startup-label{font-size:12px;color:#64748b;letter-spacing:.08em}
+.prototype-startup h1{font-size:clamp(25px,4vw,36px);font-weight:600;line-height:1.5;margin:12px 0 20px}
+.prototype-startup p{margin:0 0 18px}
+.prototype-startup nav{display:flex;gap:16px 28px;flex-wrap:wrap;border-top:1px solid #e2e8f0;padding-top:20px}
+.prototype-startup a{color:#2457e6;text-decoration:underline;text-underline-offset:5px;padding:8px 0}
+.prototype-startup a:focus-visible{outline:3px solid #2457e6;outline-offset:5px}
+@media(max-width:600px){.prototype-startup{margin:20px 12px;padding:24px}.prototype-startup nav{flex-direction:column;gap:4px}}

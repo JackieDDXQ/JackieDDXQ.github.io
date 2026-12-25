@@ -6,6 +6,7 @@
     "start": "python scripts/preview.py",
     "deploy": "gh-pages -d .",
     "build": "echo 'No build required for static site'",
+    "check:ui": "node scripts/check-ui.cjs",
     "generate:redirects": "node scripts/generate-legacy-redirects.mjs"
   },
   "devDependencies": {

@@ -329,28 +329,37 @@
             border-top: 1px solid #f0f0f0;
         }
     </style>
+    <link rel="stylesheet" href="navigation.css">
 </head>
 <body>
     <div class="container">
-        <div class="sidebar">
-            <div class="logo">
-                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20system%20logo%20with%20blue%20and%20green%20colors&image_size=square" alt="管理后台">
-                <span>管理后台</span>
-            </div>
-            <ul class="menu">
-                <li class="menu-item active">
-                    示例-充电品牌
-                    <ul class="submenu show">
-                        <li class="submenu-item">权益管理</li>
-                        <li class="submenu-item active">订购管理</li>
-                        <li class="submenu-item">订单管理</li>
-                        <li class="submenu-item">站点管理</li>
-                        <li class="submenu-item">用户管理</li>
-                    </ul>
-                </li>
-            </ul>
-        </div>
+        <aside class="sidebar teld-sidebar">
+            <div class="logo"><span>充电运营后台</span></div>
+            <nav class="teld-navigation" aria-label="充电运营后台">
+                <a href="jincke-teld-rights.html">权益管理</a>
+                <a href="order-management.html" aria-current="page">订购管理</a>
+                <a href="order-management-charging.html">订单管理</a>
+                <a href="station-management.html">站点管理</a>
+                <a href="user-management.html">用户管理</a>
+                <a href="../carlife/index.html">用户端流程</a>
+                <a href="../../../chuxing-equity.html">返回项目案例</a>
+            </nav>
+            <p class="teld-demo-note">交互原型 · 示例数据<br>不连接真实业务服务</p>
+        </aside>
         <div class="main-content">
+            <details class="teld-mobile-navigation">
+                <summary>充电后台导航 · 订购管理</summary>
+                <nav class="teld-navigation" aria-label="充电后台手机导航">
+                <a href="jincke-teld-rights.html">权益管理</a>
+                <a href="order-management.html" aria-current="page">订购管理</a>
+                <a href="order-management-charging.html">订单管理</a>
+                <a href="station-management.html">站点管理</a>
+                <a href="user-management.html">用户管理</a>
+                <a href="../carlife/index.html">用户端流程</a>
+                <a href="../../../chuxing-equity.html">返回项目案例</a>
+                </nav>
+                <p class="teld-demo-note">交互原型 · 示例数据，不连接真实业务服务</p>
+            </details>
             <div class="header">
                 <div class="breadcrumb">
                     首页 / 示例-充电品牌 / 订购管理
@@ -364,7 +373,7 @@
             </div>
             <div class="content">
                 <div class="page-header">
-                    <div class="page-title">订购管理</div>
+                    <h1 class="page-title">订购管理</h1>
                 </div>
                 <div class="search-form">
                     <div class="form-row">

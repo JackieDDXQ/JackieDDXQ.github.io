@@ -1,0 +1,57 @@
+/* Native navigation shared by the physical-mall administrative prototypes. */
+.emall-navigation .sidebar-header strong {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 650;
+}
+.emall-navigation .menu-item { list-style: none; }
+.emall-nav-note {
+  margin: 12px 22px;
+  color: #98a2b3;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.emall-mobile-navigation { display: none; }
+.emall-navigation a:focus-visible,
+.emall-mobile-navigation :focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: -3px;
+}
+@media (max-width: 760px) {
+  .emall-mobile-navigation {
+    display: block;
+    flex: 0 0 auto;
+    background: var(--ops-sidebar);
+    color: #fff;
+  }
+  .emall-mobile-navigation summary {
+    min-height: 48px;
+    padding: 14px;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .emall-mobile-navigation .menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .emall-mobile-navigation .menu-item { margin: 0; list-style: none; }
+  .emall-mobile-navigation .menu-item.active > a::before { display: none; }
+  .emall-mobile-navigation .menu-item a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 10px 12px;
+    color: #d0d5dd;
+    font-size: 14px;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+  .emall-mobile-navigation .menu-item a:hover { background: #25334a; color: #fff; }
+  .emall-mobile-navigation .menu-item a[aria-current] { background: var(--ops-primary); color: #fff; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .emall-mobile-navigation .menu-item a { transition: none; }
+}

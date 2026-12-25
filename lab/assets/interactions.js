@@ -39,6 +39,7 @@
   const initial = { x: -260, y: -170 };
   const position = { ...initial };
   const pointer = { id: null, x: 0, y: 0 };
+  const readingLayout = matchMedia('(max-width: 1023px)');
 
   const bounds = () => ({
     minX: Math.min(0, viewport.clientWidth - stage.offsetWidth),
@@ -53,6 +54,7 @@
   };
 
   viewport.addEventListener('pointerdown', (event) => {
+    if (readingLayout.matches) return;
     if (event.target.closest('button, a')) return;
     pointer.id = event.pointerId;
     pointer.x = event.clientX;
@@ -80,6 +82,7 @@
   viewport.addEventListener('pointercancel', stopDragging);
 
   viewport.addEventListener('keydown', (event) => {
+    if (readingLayout.matches) return;
     const step = event.shiftKey ? 120 : 48;
     const movement = {
       ArrowLeft: [step, 0],

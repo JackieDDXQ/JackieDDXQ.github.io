@@ -9,6 +9,7 @@ const {chromium} = require(process.env.PLAYWRIGHT_PATH || 'playwright');
       const page = await browser.newPage({viewport: {width, height: 950}});
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
+      page.on('requestfailed', request => console.error('Request failed:', request.url(), request.failure()?.errorText));
       await page.goto(`http://localhost:8080/projects/${project}.html#project`);
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(600);

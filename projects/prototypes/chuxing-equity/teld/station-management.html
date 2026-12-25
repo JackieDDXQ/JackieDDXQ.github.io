@@ -395,29 +395,61 @@
         .modal-close:hover {
             color: #333;
         }
+        #equipmentStatusModal {
+            inset: 0;
+            margin: auto;
+            padding: 0;
+            width: min(1200px, calc(100% - 24px));
+            height: fit-content;
+            max-height: calc(100dvh - 24px);
+            border: 0 !important;
+            overflow: hidden;
+        }
+        #equipmentStatusModal[open] { display: block; animation: equipment-enter 160ms ease-out; }
+        #equipmentStatusModal::backdrop { background: rgba(15, 23, 42, .48); }
+        #equipmentStatusModal .modal-content {
+            width: 100%; margin: 0; max-height: calc(100dvh - 24px);
+            padding: 18px; display: flex; flex-direction: column; overflow: hidden;
+        }
+        #equipmentStatusModal .modal-header { flex: 0 0 auto; margin-bottom: 12px; }
+        #equipmentStatusModal .modal-close { width: 44px; height: 44px; background: transparent; border: 0; }
+        #equipmentStatusModal .section { min-height: 0; overflow-y: auto; }
+        #equipmentStatusModal .equipment-note { color: #667085; font-size: 13px; line-height: 1.7; margin-bottom: 12px; }
+        #equipmentStatusModal .table-container { outline-offset: -3px; }
+        @keyframes equipment-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+        @media (prefers-reduced-motion: reduce) { #equipmentStatusModal[open] { animation: none; } }
     </style>
+    <link rel="stylesheet" href="navigation.css">
 </head>
 <body>
     <div class="container">
-        <div class="sidebar">
-            <div class="logo">
-                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20system%20logo%20with%20blue%20and%20green%20colors&image_size=square" alt="管理后台">
-                <span>管理后台</span>
-            </div>
-            <ul class="menu">
-                <li class="menu-item active">
-                    示例-充电品牌
-                    <ul class="submenu show">
-                        <li class="submenu-item">权益管理</li>
-                        <li class="submenu-item">订购管理</li>
-                        <li class="submenu-item">订单管理</li>
-                        <li class="submenu-item active">站点管理</li>
-                        <li class="submenu-item">用户管理</li>
-                    </ul>
-                </li>
-            </ul>
-        </div>
+        <aside class="sidebar teld-sidebar">
+            <div class="logo"><span>充电运营后台</span></div>
+            <nav class="teld-navigation" aria-label="充电运营后台">
+                <a href="jincke-teld-rights.html">权益管理</a>
+                <a href="order-management.html">订购管理</a>
+                <a href="order-management-charging.html">订单管理</a>
+                <a href="station-management.html" aria-current="page">站点管理</a>
+                <a href="user-management.html">用户管理</a>
+                <a href="../carlife/index.html">用户端流程</a>
+                <a href="../../../chuxing-equity.html">返回项目案例</a>
+            </nav>
+            <p class="teld-demo-note">交互原型 · 示例数据<br>不连接真实业务服务</p>
+        </aside>
         <div class="main-content">
+            <details class="teld-mobile-navigation">
+                <summary>充电后台导航 · 站点管理</summary>
+                <nav class="teld-navigation" aria-label="充电后台手机导航">
+                <a href="jincke-teld-rights.html">权益管理</a>
+                <a href="order-management.html">订购管理</a>
+                <a href="order-management-charging.html">订单管理</a>
+                <a href="station-management.html" aria-current="page">站点管理</a>
+                <a href="user-management.html">用户管理</a>
+                <a href="../carlife/index.html">用户端流程</a>
+                <a href="../../../chuxing-equity.html">返回项目案例</a>
+                </nav>
+                <p class="teld-demo-note">交互原型 · 示例数据，不连接真实业务服务</p>
+            </details>
             <div class="header">
                 <div class="breadcrumb">
                     首页 / 示例-充电品牌 / 站点管理
@@ -431,7 +463,7 @@
             </div>
             <div class="content">
                 <div class="page-header">
-                    <div class="page-title">站点管理</div>
+                    <h1 class="page-title">站点管理</h1>
                 </div>
                 <div class="search-form">
                     <div class="form-row">
@@ -577,14 +609,15 @@
     </div>
     
     <!-- 设备状态弹窗 -->
-    <div class="modal" id="equipmentStatusModal">
+    <dialog class="modal" id="equipmentStatusModal" aria-labelledby="equipment-dialog-title" aria-describedby="equipment-dialog-note">
         <div class="modal-content">
             <div class="modal-header">
-                <div class="modal-title">充电桩详情</div>
-                <span class="modal-close" onclick="closeModal()">&times;</span>
+                <h2 class="modal-title" id="equipment-dialog-title">充电桩详情 · 示例</h2>
+                <button type="button" class="modal-close" aria-label="关闭设备状态" onclick="closeModal()">&times;</button>
             </div>
             <div class="section">
-                <div class="table-container">
+                <p class="equipment-note" id="equipment-dialog-note">以下为统一的设备状态示例，不代表所选站点的实时数据。表格可横向滚动查看完整字段。</p>
+                <div class="table-container" tabindex="0" role="region" aria-label="设备状态表格，可横向滚动">
                     <table>
                         <thead>
                             <tr>
@@ -658,7 +691,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </dialog>
     
     <script>
         // 菜单展开/折叠功能
@@ -700,12 +733,12 @@
         
         // 打开弹窗函数
         function openModal() {
-            document.getElementById('equipmentStatusModal').style.display = 'block';
+            document.getElementById('equipmentStatusModal').showModal();
         }
         
         // 关闭弹窗函数
         function closeModal() {
-            document.getElementById('equipmentStatusModal').style.display = 'none';
+            document.getElementById('equipmentStatusModal').close();
         }
         
         // 为设备状态按钮添加点击事件
@@ -719,7 +752,7 @@
         window.onclick = function(event) {
             const modal = document.getElementById('equipmentStatusModal');
             if (event.target == modal) {
-                modal.style.display = 'none';
+                closeModal();
             }
         }
     </script>

@@ -115,21 +115,39 @@ button {
   outline-offset: 4px;
 }
 
-@media (max-width: 800px) {
-  .prototype::before {
-    position: fixed;
-    z-index: 200;
-    inset: 0;
-    display: grid;
-    padding: 32px;
-    place-items: center;
-    color: #111;
-    background: #f2f1ec;
-    content: "本轮 Prototype 仅针对 Desktop。请在较宽的窗口中查看。";
-    font-size: 18px;
-    line-height: 1.5;
-    text-align: center;
-  }
+@media (max-width: 1023px) {
+  body.prototype{min-width:0;height:auto;overflow-x:clip;overflow-y:auto}
+  .prototype .lab-bar{position:relative;inset:auto;grid-template-columns:1fr auto;gap:12px;padding:16px 6%;letter-spacing:.04em}
+  .prototype .lab-switcher{grid-column:2}
+  .prototype .lab-switcher+p{grid-column:1/-1;justify-self:start}
+  .prototype .lab-switcher a{width:38px;height:38px}
+  .prototype .atlas{width:88%}
+  .prototype .atlas-hero{min-height:0;padding:32px 0}
+  .prototype .atlas-hero h1{font-size:clamp(78px,19vw,170px);line-height:.95;margin:26px 0}
+  .prototype .atlas-hero__edition,.prototype .atlas-hero__cn,.prototype .atlas-hero__role{position:static;text-align:left;margin:16px 0}
+  .prototype .atlas-index,.prototype .atlas-case,.prototype .atlas-metrics{grid-template-columns:1fr;gap:28px;min-height:0;padding:36px 0}
+  .prototype .atlas-case>*{grid-column:1}
+  .prototype .atlas-case__diagram{grid-template-columns:1fr;gap:12px}
+  .prototype .atlas-case__diagram small{grid-column:1}
+  .prototype .atlas-index h2{font-size:42px}
+  .prototype .atlas-metrics strong{font-size:64px}
+  .prototype .graph{height:auto;min-height:0;padding:26px 6% 40px;display:grid;gap:16px}
+  .prototype .graph__caption{position:static;display:block;line-height:1.8}
+  .prototype .graph__caption p{margin-top:10px}
+  .prototype .graph__lines{display:none}
+  .prototype .graph-node,.prototype .graph-project{position:static;width:100%;padding:18px;text-align:left;border:1px solid #b9c9bf;border-radius:12px;background:#ffffff60}
+  .prototype .graph-node{font-size:23px}
+  .prototype .graph-node--identity{font-size:46px;line-height:1.1}
+  .prototype .graph-project ul{flex-wrap:wrap;gap:16px}
+  .prototype .canvas-viewport{position:relative;inset:auto;overflow:visible;touch-action:auto;cursor:auto;padding:24px 6%}
+  .prototype .canvas-controls{display:none}
+  .prototype .canvas-stage{position:static;width:auto;height:auto;transform:none!important;display:grid;gap:22px;will-change:auto}
+  .prototype .canvas-stage:before{display:none}
+  .prototype .canvas-region{position:static;width:100%;min-height:0;padding:22px;overflow-wrap:anywhere}
+  .prototype .canvas-region h1{font-size:52px;margin-top:24px}
+  .prototype .canvas-region h2{font-size:32px;margin-top:24px}
+  .prototype .canvas-region--metrics div{display:flex;flex-wrap:wrap;gap:22px}
+  .prototype .canvas-region--architecture div{grid-template-columns:1fr;gap:12px}
 }
 
 @media (prefers-reduced-motion: reduce) {

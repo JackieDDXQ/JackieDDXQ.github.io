@@ -1,19 +1,20 @@
 (() => {
   const section = document.querySelector('.home-ai');
-  if (!section || !('IntersectionObserver' in window)) return;
+  if (!section || !('IntersectionObserver' in window) || !Element.prototype.animate) return;
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   const animations = new Set();
   const seen = new WeakSet();
   let observer;
+  const canMove = () => !preference.matches && !document.documentElement.classList.contains('home-motion-off');
   function setup() {
     observer?.disconnect();
     animations.forEach(animation => animation.cancel());
     animations.clear();
-    if (preference.matches) return;
+    if (!canMove()) return;
     observer = new IntersectionObserver(entries => {
       let index = 0;
       entries.forEach(entry => {
-        if (!entry.isIntersecting || seen.has(entry.target)) return;
+        if (!entry.isIntersecting || seen.has(entry.target) || !canMove()) return;
         seen.add(entry.target);
         observer.unobserve(entry.target);
         const animation = entry.target.animate([
@@ -29,5 +30,14 @@
     });
   }
   preference.addEventListener('change', setup);
+  document.addEventListener('portfolio:motionchange', setup);
+  section.addEventListener('focusin', event => {
+    animations.forEach(animation => {
+      if (animation.effect?.target?.contains(event.target)) animation.cancel();
+    });
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) animations.forEach(animation => animation.cancel());
+  });
   setup();
 })();

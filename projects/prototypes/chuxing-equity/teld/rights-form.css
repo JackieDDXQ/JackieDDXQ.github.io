@@ -1,0 +1,13 @@
+.config-demo-note { margin: 0 0 22px; padding: 14px 16px; background: var(--ops-primary-soft); border-left: 3px solid var(--ops-primary); color: var(--ops-text-2); font-size: 13px; line-height: 1.8; }
+#config-check-status { margin: 16px 0; color: var(--ops-text); font-size: 14px; line-height: 1.8; }
+#config-check-status:empty { margin: 0; }
+.form-container [aria-invalid="true"] { border-color: var(--ops-danger) !important; }
+#check-config[hidden] { display: none !important; }
+.form-actions a.btn { display: inline-flex; justify-content: center; align-items: center; text-decoration: none; }
+.form-container .switch:focus-within { outline: 2px solid var(--ops-primary); outline-offset: 3px; }
+@media (max-width: 760px) {
+  .form-container .form-group { min-width: 0 !important; max-width: 100% !important; }
+  .form-container .radio-group { flex-wrap: wrap; }
+  .form-container .price-input input { min-width: 0; }
+  .form-actions .btn { min-height: 44px; }
+}

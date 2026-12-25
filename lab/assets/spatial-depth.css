@@ -284,3 +284,60 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   .nodes a, .project-node, .object, .story-visual, .policy-level { transition: none!important; }
   .scene-ghost { display: none!important; }
 }
+
+/* Focused reading must not compete with positioned nodes on narrow canvases. */
+@media (max-width:1000px) {
+  .atlas.is-focused {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    min-height: 0;
+    height: auto;
+    padding: 28px 24px 36px;
+    overflow: visible;
+  }
+  .atlas.is-focused .identity,
+  .atlas.is-focused .connections,
+  .atlas.is-focused .atlas-caption p { display: none; }
+  .atlas.is-focused .atlas-caption { position: static; order: 0; }
+  .atlas.is-focused .topic-copy {
+    position: static;
+    order: 1;
+    width: 100%;
+    max-width: 640px;
+  }
+  .atlas.is-focused .topic-copy > p { max-width: none; }
+  .atlas.is-focused .nodes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    order: 2;
+  }
+  .atlas.is-focused .nodes a[data-node],
+  .depth-enabled .atlas.is-focused .nodes a[data-node] {
+    position: relative;
+    inset: auto !important;
+    transform: none !important;
+    white-space: normal;
+    min-width: 0;
+    opacity: 1;
+  }
+  .atlas.is-focused .nodes a > span,
+  .atlas.is-focused .nodes a.selected > span { font-size: clamp(18px, 3.5vw, 30px) !important; overflow-wrap: anywhere; }
+  .atlas.is-focused .nodes a::after { right: 5px; bottom: 5px; }
+  .atlas.is-focused .nodes a:focus-visible { outline-offset: 2px; }
+  .atlas.is-focused .project-node {
+    position: static;
+    order: 3;
+    width: 100% !important;
+    max-width: 640px !important;
+    transform: none;
+  }
+  .atlas.is-focused .relation-hint { position: static; display: block; order: 4; line-height: 1.7; }
+}
+.static-topics { padding: 30px clamp(24px, 5vw, 80px); max-width: 1000px; margin: auto; }
+.static-topics > p { line-height: 1.8; }
+.static-topics article { padding: 26px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 20px; }
+.static-topics h2 { font-size: 24px; }
+.static-topics article p { margin: 14px 0; line-height: 1.8; }
+.static-topics a { text-decoration: underline; text-underline-offset: 4px; }

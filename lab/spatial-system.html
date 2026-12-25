@@ -6,22 +6,24 @@
   <meta name="description" content="Jackie Hou 的工作与思考图谱。通过系统、机制与体验，探索项目之间的关系。">
   <title>Work & Thinking — Jackie Hou</title>
   <link rel="stylesheet" href="assets/spatial-system.css">
-  <link rel="stylesheet" href="assets/spatial-depth.css">
-  <script src="assets/spatial-system.js" defer></script>
+  <link rel="stylesheet" href="assets/spatial-depth.css?v=20260919-reading">
+  <script src="assets/spatial-system.js?v=20260920-motion-sync" defer></script>
 </head>
 <body>
-  <a class="skip" href="#atlas">跳转到关系地图</a>
+  <a class="skip" href="#main-content">跳转到当前内容</a>
   <header class="masthead">
     <a class="signature" href="#overview" data-go="overview">JH<span>Jackie Hou</span></a>
     <p class="edition">AN ATLAS OF WORK & THINKING</p>
     <div class="header-actions"><button class="motion-toggle" type="button" aria-pressed="true" hidden><span aria-hidden="true">◈</span> 空间动效 <b>开</b></button><a class="lab-link" href="./">实验室 <span>↗</span></a></div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
+    <span id="overview" aria-hidden="true"></span>
     <section id="atlas" class="atlas" aria-label="工作与思考的关系地图">
       <div class="atlas-caption"><span class="eyebrow">00 / THE BIG PICTURE</span><p>从一个概念开始，<br>看见工作之间的联系。</p></div>
       <svg class="connections" aria-hidden="true"></svg>
       <div class="identity"><p>Product manager</p><h1>Jackie Hou</h1><span class="identity-note">产品 · 系统 · 体验</span></div>
+      <div class="topic-copy" hidden><span class="eyebrow">CONNECTED THROUGH</span><h2 tabindex="-1"></h2><p></p><div class="topic-links"></div></div>
       <nav class="nodes" aria-label="探索主题">
         <a href="#product" data-node="product" style="--x:23;--y:31"><small>01 / 产品</small><span>Product</span></a>
         <a href="#systems" data-node="systems" style="--x:43;--y:18"><small>02 / 系统</small><span>Systems</span></a>
@@ -31,11 +33,22 @@
         <a href="#architecture" data-node="architecture" style="--x:86;--y:44"><small>06 / 建筑背景</small><span>Architecture</span></a>
         <a href="#notes" data-node="notes" style="--x:12;--y:83"><small>07 / 思考</small><span>Notes</span></a>
       </nav>
-      <div class="topic-copy" hidden><span class="eyebrow">CONNECTED THROUGH</span><h2 tabindex="-1"></h2><p></p><div class="topic-links"></div></div>
       <a class="project-node" href="#project" data-go="project"><span class="eyebrow">SELECTED WORK / 01 <span>↗</span></span><h2>运营商权益<br>全链路管理系统</h2><span class="project-tags">资源 · 配置 · 运营</span><span class="project-enter">进入项目空间 <span>→</span></span></a>
       <p class="relation-hint" aria-live="polite">选择一个词，展开它的关系。</p>
     </section>
 
+    <noscript>
+      <section class="static-topics" aria-label="主题阅读入口">
+        <p>静态阅读模式：以下主题连接现有案例；项目全景和五篇内容可继续向下阅读。</p>
+        <article id="product"><h2>Product · 产品</h2><p>从角色和场景出发，观察资源、规则与协作。</p><a href="../projects/multi-tenant-mall.html">多租户商城 · 产品复用 →</a></article>
+        <article id="systems"><h2>Systems · 系统</h2><p>沿系统边界，理解资源抽象、规则复用与角色协作。</p><a href="../projects/zhishu-platform.html">知枢平台 · 平台组织 →</a></article>
+        <article id="mechanism"><h2>Mechanism · 机制</h2><p>从条件、边界与状态，进入产品背后的运行逻辑。</p><a href="#policy">三级限办机制 →</a></article>
+        <article id="experience"><h2>Experience · 体验</h2><p>从用户的下一步操作，回看配置、状态与交付方式。</p><a href="../projects/rights-management.html#experience">权益系统 · 领取端体验 →</a></article>
+        <article id="research"><h2>Research · 研究</h2><p>独立研究材料尚待整理，先阅读项目中的问题与决策。</p><a href="../projects/rights-management.html">权益系统 · 问题与决策 →</a></article>
+        <article id="architecture"><h2>Architecture · 建筑背景</h2><p>建筑背景是理解结构与关系的一条线索；与产品系统的联系仍是探索假设。</p><a href="../about.html">个人背景 →</a></article>
+        <article id="notes"><h2>Notes · 思考</h2><p>独立笔记尚待整理，先连接现有项目中的设计决策。</p><a href="#policy">三级机制 · 规则与边界 →</a></article>
+      </section>
+    </noscript>
     <section class="project-space" id="project" aria-label="运营商权益项目空间">
       <div class="space-heading"><span class="eyebrow">01 / OPERATOR BENEFIT SYSTEM</span><p>资源、规则与体验，<br>在同一条链路里。</p></div>
       <div class="viewport" tabindex="0" aria-label="项目画布。可拖动空白处或用方向键平移，也可直接选择内容区域。">

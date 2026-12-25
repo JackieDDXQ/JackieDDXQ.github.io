@@ -396,7 +396,24 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text-1);line-heigh
 }
 @media(max-width:768px){
   .insight-row{grid-template-columns:1fr}
-}</style>
+}
+/* Keep dense comparisons scrollable inside their panels on narrow screens. */
+.panel,.retention-grid>*,.section-row>*,.kpi-card{min-width:0}
+.heatmap,.ch-table,#supplierTable,#inventoryTable{overflow-x:auto}
+.ch-table .ch-row{min-width:440px}
+.demo-note{font-size:12px;color:var(--text-2);line-height:1.8;padding:12px 16px;margin-bottom:24px;background:var(--blue-bg);border-left:3px solid var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+@media(max-width:768px){
+  .header{position:static;flex-wrap:wrap;gap:16px}
+  .panel{padding:16px}
+  .panel-header{flex-wrap:wrap;gap:12px}
+  .prod-ret-item{flex-wrap:wrap;gap:8px}
+  .prod-ret-name{flex-basis:100%;white-space:normal}
+  .chart-controls-left,.chart-controls-right{flex-wrap:wrap}
+  .kpi-card{padding:16px 12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
 <div class="dashboard">
@@ -406,7 +423,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text-1);line-heigh
     <div class="header-left">
       <div class="logo">JG</div>
       <div>
-        <div class="header-title">权益运营中台</div>
+        <h1 class="header-title">权益运营中台</h1>
         <div class="header-sub">数据看板 · Data Dashboard</div>
       </div>
     </div>
@@ -417,6 +434,7 @@ body{font-family:var(--sans);background:var(--bg);color:var(--text-1);line-heigh
   </header>
 
   <!-- KPI CARDS -->
+  <p class="demo-note">交互原型 · 本页数值、异常提示和 AI 分析用于演示看板的组织与交互，不代表实时业务数据或已验证的项目成果。</p>
   <div class="kpi-row" id="kpiRow"></div>
 
   <!-- AI INSIGHT CARDS -->
