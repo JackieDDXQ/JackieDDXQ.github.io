@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>和包出行 × 特来电 · 原型演示台</title>
+  <meta name="description" content="金科-特来电项目植入 App 端 Figma 高保真复刻原型，按真实业务主流程、配套页面与异常分支组织交互演示。">
+  <meta name="theme-color" content="#edf0f4">
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <script>
+    // Guard: prevent the workbench shell from ever rendering nested inside its own phone iframe
+    if (window.self !== window.top && (location.search.indexOf('embed=1') >= 0 || (window.frameElement && window.frameElement.id === 'demo-iframe'))) {
+      location.replace('./station-list.html?embed=1');
+    }
+  </script>
+  <link rel="stylesheet" href="./preview.css">
+  <style>
+    .wb-shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 22px 24px 40px;
+    }
+
+    /* Mode 1: Interactive Flow Workbench */
+    .wb-demo {
+      display: grid;
+      grid-template-columns: 268px minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .wb-sidebar {
+      position: sticky;
+      top: 84px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #dde4e8;
+      border-radius: 20px;
+      padding: 18px 12px 16px;
+      box-shadow: 0 12px 28px rgba(52, 77, 99, 0.06);
+    }
+
+    .wb-side-head {
+      padding: 0 8px 14px;
+      border-bottom: 1px solid var(--shell-line-soft);
+      margin-bottom: 14px;
+    }
+
+    .wb-eyebrow {
+      margin: 0 0 4px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--shell-muted);
+    }
+
+    .wb-side-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .wb-side-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--shell-ink);
+    }
+
+    .wb-side-count {
+      font-size: 11px;
+      color: var(--shell-muted);
+    }
+
+    .wb-group {
+      margin-bottom: 14px;
+    }
+
+    .wb-group:last-of-type {
+      margin-bottom: 8px;
+    }
+
+    .wb-group-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 0 6px;
+      padding: 0 10px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--shell-muted);
+    }
+
+    .wb-group-hint {
+      font-weight: 400;
+      font-size: 10px;
+      opacity: 0.8;
+    }
+
+    .wb-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .wb-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      padding: 7px 10px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--shell-ink);
+      font-size: 13px;
+      font-weight: 450;
+      text-align: left;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .wb-nav-item:hover {
+      background: #f2f5f7;
+    }
+
+    .wb-nav-item[aria-current="page"] {
+      background: var(--shell-sage-bg);
+      color: #1f3d32;
+      font-weight: 600;
+    }
+
+    .wb-nav-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 19px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--shell-muted);
+      background: #f1f4f6;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .wb-nav-tag--branch {
+      background: #f7f1e8;
+      color: #8c5c26;
+    }
+
+    .wb-nav-tag--side {
+      background: #edf2f6;
+      color: #4f6370;
+    }
+
+    .wb-nav-item[aria-current="page"] .wb-nav-tag {
+      background: #ffffff;
+      color: var(--shell-sage-deep);
+    }
+
+    .wb-nav-copy {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.3;
+    }
+
+    .wb-nav-sub {
+      font-size: 10.5px;
+      font-weight: 400;
+      color: var(--shell-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wb-side-note {
+      margin: 12px 8px 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--shell-line-soft);
+      font-size: 11px;
+      line-height: 1.6;
+      color: var(--shell-muted);
+    }
+
+    /* Center phone stage */
+    .wb-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .wb-phone {
+      position: relative;
+      width: 375px;
+      height: 812px;
+      border-radius: 36px;
+      overflow: hidden;
+      background: #f7f7f7;
+      box-shadow:
+        0 20px 52px rgba(24, 33, 38, 0.12),
+        0 2px 8px rgba(24, 33, 38, 0.06),
+        0 0 0 8px #ffffff,
+        0 0 0 9px rgba(24, 33, 38, 0.08);
+    }
+
+    .wb-phone iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #f7f7f7;
+    }
+
+    /* Context-aware flow panel under the phone (clean, outside Figma canvas) */
+    .wb-flow-bar {
+      width: 440px;
+      max-width: 100%;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid #dde4e8;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 8px 20px rgba(52, 77, 99, 0.04);
+    }
+
+    .wb-flow-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .wb-flow-status {
+      color: var(--shell-ink);
+      font-weight: 500;
+    }
+
+    .wb-flow-status small {
+      color: var(--shell-muted);
+      font-weight: 400;
+      margin-right: 6px;
+    }
+
+    .wb-flow-meta-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wb-flow-link {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      font-size: 11.5px;
+      color: var(--shell-muted);
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .wb-flow-link:hover {
+      color: var(--shell-ink);
+    }
+
+    .wb-branch-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wb-branch-label {
+      font-size: 11px;
+      color: var(--shell-muted);
+      margin-right: 2px;
+    }
+
+    .wb-branch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid var(--shell-line);
+      background: #ffffff;
+      color: var(--shell-ink);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease;
+      white-space: nowrap;
+    }
+
+    .wb-branch-btn:hover {
+      border-color: var(--shell-sage-border);
+      background: #f6faf8;
+    }
+
+    .wb-branch-btn--primary {
+      border-color: var(--shell-sage-border);
+      background: var(--shell-sage-bg);
+      color: #1f3d32;
+    }
+
+    .wb-branch-btn--primary:hover {
+      background: #cfe4d9;
+    }
+
+    .wb-branch-btn--warn {
+      border-color: #e9d7bc;
+      background: #fcf6ec;
+      color: #7d511f;
+    }
+
+    .wb-branch-btn--warn:hover {
+      background: #f7ebda;
+    }
+
+    .wb-branch-btn.is-current {
+      border-color: var(--shell-sage-deep);
+      color: #1f3d32;
+      background: var(--shell-sage-bg);
+    }
+
+    /* Mode 2: Flat Gallery Overview */
+    .wb-overview-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--shell-line);
+    }
+
+    .wb-overview-head h1 {
+      margin: 4px 0 0;
+      font-size: clamp(20px, 2.4vw, 26px);
+      font-weight: 550;
+      letter-spacing: -0.03em;
+    }
+
+    .wb-overview-head p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--shell-muted);
+      max-width: 440px;
+      text-align: right;
+    }
+
+    /* Concise flow topology card in overview */
+    .wb-topology {
+      background: #ffffff;
+      border: 1px solid #e2e8ec;
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--shell-muted);
+    }
+
+    .wb-topo-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wb-topo-row strong {
+      color: var(--shell-ink);
+      font-weight: 600;
+      min-width: 56px;
+    }
+
+    .wb-topo-chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--shell-sage-bg);
+      color: #1f3d32;
+      font-weight: 500;
+    }
+
+    .wb-topo-chip--side {
+      background: #f1f4f6;
+      color: var(--shell-ink);
+    }
+
+    .wb-topo-chip--branch {
+      background: #fcf6ec;
+      color: #7d511f;
+    }
+
+    .wb-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .wb-card {
+      background: #ffffff;
+      border: 1px solid #e2e8ec;
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 10px 26px rgba(52, 77, 99, 0.05);
+      transition: transform 200ms ease, box-shadow 200ms ease;
+    }
+
+    .wb-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(52, 77, 99, 0.09);
+    }
+
+    .wb-card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 2px;
+    }
+
+    .wb-card-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--shell-ink);
+    }
+
+    .wb-card-node {
+      font-size: 10.5px;
+      color: var(--shell-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .wb-card-desc {
+      margin: 0;
+      padding: 0 2px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--shell-muted);
+      min-height: 36px;
+    }
+
+    .wb-card-frame {
+      width: 100%;
+      aspect-ratio: 375 / 660;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--shell-line-soft);
+      background: #f7f7f7;
+    }
+
+    .wb-card-frame iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .wb-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .wb-card-demo-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--shell-sage-border);
+      background: var(--shell-sage-bg);
+      color: #21372e;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 160ms ease;
+    }
+
+    .wb-card-demo-btn:hover {
+      background: #cfe4d9;
+    }
+
+    .wb-card-open {
+      font-size: 12px;
+      color: var(--shell-muted);
+      text-decoration: none;
+      padding: 4px 6px;
+    }
+
+    .wb-card-open:hover {
+      color: var(--shell-ink);
+    }
+
+    .wb-footer {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 18px 24px 36px;
+      border-top: 1px solid var(--shell-line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 11.5px;
+      color: var(--shell-muted);
+    }
+
+    .wb-footer a {
+      color: var(--shell-muted);
+      text-decoration: none;
+    }
+
+    .wb-footer a:hover {
+      color: var(--shell-ink);
+    }
+
+    @media (max-width: 1080px) {
+      .wb-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .wb-shell {
+        padding: 18px 16px 36px;
+      }
+
+      .wb-demo {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .wb-sidebar {
+        position: static;
+        padding: 12px;
+        border-radius: 16px;
+      }
+
+      .wb-side-head,
+      .wb-group-label,
+      .wb-nav-sub,
+      .wb-side-note {
+        display: none;
+      }
+
+      .wb-groups {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .wb-groups::-webkit-scrollbar {
+        display: none;
+      }
+
+      .wb-group {
+        display: contents;
+      }
+
+      .wb-nav-list {
+        flex-direction: row;
+        gap: 6px;
+      }
+
+      .wb-nav-item {
+        width: auto;
+        white-space: nowrap;
+        padding: 7px 12px;
+        background: #f4f7f8;
+        border-radius: 999px;
+      }
+
+      .wb-overview-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .wb-overview-head p {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .wb-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .wb-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .wb-phone {
+        width: 100%;
+        height: 760px;
+        border-radius: 24px;
+      }
+
+      .wb-flow-bar {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="preview-toolbar" aria-label="原型预览导航">
+    <div class="preview-toolbar-left">
+      <a class="preview-brand" href="../../../chuxing-equity.html" aria-label="返回一次充电三方系统案例">
+        <b>J<i>·</i>H</b>
+        <span>和包出行 × 特来电 · 原型预览</span>
+      </a>
+    </div>
+    <div class="preview-toolbar-right">
+      <div class="preview-toggle" role="group" aria-label="切换预览视图">
+        <button type="button" id="mode-demo" aria-pressed="true">交互演示</button>
+        <button type="button" id="mode-overview" aria-pressed="false">平铺总览</button>
+      </div>
+      <a class="preview-back" href="../../../chuxing-equity.html">← 案例</a>
+    </div>
+  </header>
+
+  <main class="wb-shell">
+    <!-- Mode 1: Flow-aware Interactive Demo -->
+    <section class="wb-demo" id="view-demo" aria-label="交互流程演示">
+      <aside class="wb-sidebar" aria-label="业务流程目录">
+        <div class="wb-side-head">
+          <p class="wb-eyebrow">INTERACTION FLOW</p>
+          <div class="wb-side-title-row">
+            <h1 class="wb-side-title">充电业务流程</h1>
+            <span class="wb-side-count">13 项入口</span>
+          </div>
+        </div>
+        <div class="wb-groups" id="wb-groups"></div>
+        <p class="wb-side-note">手机内返回键会记住实际来源页。异常与独立单据不混入主线顺序，可在下方分支栏直接触发模拟。</p>
+      </aside>
+
+      <div class="wb-stage">
+        <div class="wb-phone">
+          <iframe id="demo-iframe" src="./station-list.html?embed=1" title="充电流程实时交互演示"></iframe>
+        </div>
+
+        <!-- Clean contextual branch panel outside the Figma screen -->
+        <div class="wb-flow-bar" aria-label="当前页面流转与分支模拟">
+          <div class="wb-flow-top">
+            <div class="wb-flow-status" id="flow-status"><small>主流程 1/7</small>找站首页</div>
+            <div class="wb-flow-meta-actions">
+              <button type="button" class="wb-flow-link" id="back-history-btn">← 返回来源</button>
+              <a class="wb-flow-link" id="open-standalone" href="./station-list.html" target="_blank" rel="noopener">独立打开 ↗</a>
+            </div>
+          </div>
+          <div class="wb-branch-row" id="branch-row"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mode 2: Flat Gallery Overview -->
+    <section id="view-overview" aria-label="全部页面平铺总览" hidden>
+      <div class="wb-overview-head">
+        <div>
+          <p class="eyebrow">FIGMA REPLICA / 14 SCREENS</p>
+          <h1>充电业务流程 · 平铺总览</h1>
+        </div>
+        <p>前 10 页直采自 Figma 节点上下文；新增 4 页（订单列表/启动中/确认中/账单生成中）基于缓存字段结构与已复刻规范延伸。</p>
+      </div>
+
+      <div class="wb-topology" aria-label="页面流转关系总览">
+        <div class="wb-topo-row">
+          <strong>主流程</strong>
+          <span class="wb-topo-chip">1 找站首页</span>→
+          <span class="wb-topo-chip">2 电站详情</span>→
+          <span class="wb-topo-chip">3 扫码充电</span>→
+          <span class="wb-topo-chip">4 启动中</span>→
+          <span class="wb-topo-chip">5 充电中</span>→
+          <span class="wb-topo-chip">6 账单生成中</span>→
+          <span class="wb-topo-chip">7 已完成</span>
+        </div>
+        <div class="wb-topo-row">
+          <strong>配套页</strong>
+          <span class="wb-topo-chip wb-topo-chip--side">会员中心（找站 / 详情往返）</span>
+          <span class="wb-topo-chip wb-topo-chip--side">充电订单列表（找站「充电记录」进入）</span>
+          <span class="wb-topo-chip wb-topo-chip--side">全部终端（隐藏于目录，详情「查看更多」进入）</span>
+        </div>
+        <div class="wb-topo-row">
+          <strong>分支单据</strong>
+          <span class="wb-topo-chip wb-topo-chip--branch">启动结果确认中（未知态 · 查询原流水）</span>
+          <span class="wb-topo-chip wb-topo-chip--branch">启动失败（明确失败 · 重试 / 取消全额退）</span>
+          <span class="wb-topo-chip wb-topo-chip--branch">退款详情（差额退 ¥69.80 / 取消全额退 ¥100）</span>
+          <span class="wb-topo-chip wb-topo-chip--branch">超时占位费（关联原充电单的独立账单）</span>
+        </div>
+      </div>
+
+      <div class="wb-grid" id="wb-grid"></div>
+    </section>
+
+    <noscript>
+      <section style="margin-top:24px;padding:16px;background:#fff;border-radius:16px;border:1px solid #d0d8dc;">
+        <p style="margin:0 0 10px;font-weight:600;">页面直达链接：</p>
+        <ul style="margin:0;padding-left:20px;line-height:2;">
+          <li>主流程：<a href="./station-list.html">找站首页</a> → <a href="./station-detail.html">电站详情</a> → <a href="./scan-charge.html">扫码充电</a> → <a href="./order-starting.html">启动中</a> → <a href="./order-charging.html">充电中</a> → <a href="./order-settling.html">账单生成中</a> → <a href="./order-completed.html">已完成</a></li>
+          <li>配套页：<a href="./membership-center.html">会员中心</a> · <a href="./order-list.html">充电订单列表</a> · <a href="./station-terminals.html">全部终端</a></li>
+          <li>分支单据：<a href="./order-confirming.html">启动结果确认中</a> · <a href="./order-failed.html">启动失败</a> · <a href="./refund-detail.html?reason=diff">退款详情（差额）</a> · <a href="./refund-detail.html?reason=cancel">退款详情（全额）</a> · <a href="./overtime-fee.html">超时占位费</a></li>
+        </ul>
+      </section>
+    </noscript>
+  </main>
+
+  <footer class="wb-footer">
+    <span>Figma「充电整合」高保真复刻 · 纯静态本地资源</span>
+    <a href="../../../chuxing-equity.html">回到「一次充电，三方系统」案例 →</a>
+  </footer>
+
+  <script>
+    (function () {
+      const GROUPS = [
+        { key: 'main', label: '主流程', hint: '正常闭环' },
+        { key: 'support', label: '配套页面', hint: '原路返回' },
+        { key: 'branch', label: '分支场景', hint: '异常与独立单据' }
+      ];
+
+      const PAGES = [
+        // Main happy path (1 -> 7)
+        {
+          id: 'station-list',
+          group: 'main',
+          tag: '1',
+          stage: '主流程 1/7',
+          title: '找站首页',
+          sub: '地图 · 筛选 · 入口',
+          file: 'station-list.html',
+          node: '1:11694',
+          parent: null,
+          desc: '地图标点、实时搜索筛选、金色会员引流条与悬浮扫码/记录入口。',
+          branches: [
+            { label: '电站详情 →', target: 'station-detail.html', tone: 'primary' },
+            { label: '充电记录', target: 'order-list.html' },
+            { label: '会员中心', target: 'membership-center.html' }
+          ]
+        },
+        {
+          id: 'station-detail',
+          group: 'main',
+          tag: '2',
+          stage: '主流程 2/7',
+          title: '电站详情',
+          sub: '价格 · 规则 · 终端',
+          file: 'station-detail.html',
+          node: '1:15400',
+          parent: 'station-list.html',
+          desc: '实景画廊、快慢充筛选、原价 vs 会员价对比与分时电价。',
+          branches: [
+            { label: '扫码充电 →', target: 'scan-charge.html', tone: 'primary' },
+            { label: '全部终端', target: 'station-terminals.html' },
+            { label: '会员中心', target: 'membership-center.html' }
+          ]
+        },
+        {
+          id: 'scan-charge',
+          group: 'main',
+          tag: '3',
+          stage: '主流程 3/7',
+          title: '扫码充电',
+          sub: '扫码 / 输入编码',
+          file: 'scan-charge.html',
+          node: '11013:4234',
+          parent: 'station-detail.html',
+          desc: '取景框扫描线与输入编码弹层；支付确认后自动发起启充。',
+          branches: [
+            { label: '确认启充 → 启动中', target: 'order-starting.html', tone: 'primary' },
+            { label: '模拟未知 → 确认中', target: 'order-confirming.html', tone: 'warn' }
+          ]
+        },
+        {
+          id: 'order-starting',
+          group: 'main',
+          tag: '4',
+          stage: '主流程 4/7',
+          title: '启动中',
+          sub: '已预付 ≠ 已充电',
+          file: 'order-starting.html',
+          node: '1:13231*',
+          parent: 'scan-charge.html',
+          desc: '预付到账后自动通知枪口启充，等待特来电返回物理确认结果。',
+          branches: [
+            { label: '启动成功 → 充电中', target: 'order-charging.html', tone: 'primary' },
+            { label: '结果未知 → 确认中', target: 'order-confirming.html', tone: 'warn' },
+            { label: '明确失败 → 启动失败', target: 'order-failed.html', tone: 'warn' }
+          ]
+        },
+        {
+          id: 'order-charging',
+          group: 'main',
+          tag: '5',
+          stage: '主流程 5/7',
+          title: '充电中',
+          sub: '监控 · 二次确认停止',
+          file: 'order-charging.html',
+          node: '1:13550',
+          parent: 'order-starting.html',
+          desc: '橙色充电徽标、进度时间线、预付/预估电费与结束二次确认。',
+          branches: [
+            { label: '结束充电 → 账单生成中', target: 'order-settling.html', tone: 'primary' },
+            { label: '查看电站详情', target: 'station-detail.html' }
+          ]
+        },
+        {
+          id: 'order-settling',
+          group: 'main',
+          tag: '6',
+          stage: '主流程 6/7',
+          title: '账单生成中',
+          sub: '等待最终账单',
+          file: 'order-settling.html',
+          node: '1:14333*',
+          parent: 'order-charging.html',
+          desc: '物理充电结束 ≠ 结算完成，需等待供应方回传最终账单再计算优惠。',
+          branches: [
+            { label: '账单已出 → 已完成', target: 'order-completed.html', tone: 'primary' }
+          ]
+        },
+        {
+          id: 'order-completed',
+          group: 'main',
+          tag: '7',
+          stage: '主流程 7/7',
+          title: '已完成',
+          sub: '最终账单 · 差额退',
+          file: 'order-completed.html',
+          node: '1:14823',
+          parent: 'order-settling.html',
+          desc: '完整起止时间线、可展开费用明细与预付差额退款入口。',
+          branches: [
+            { label: '差额退款 ¥69.80', target: 'refund-detail.html?reason=diff', tone: 'primary' },
+            { label: '模拟超时占位费', target: 'overtime-fee.html', tone: 'warn' }
+          ]
+        },
+        // Supporting pages
+        {
+          id: 'station-terminals',
+          group: 'support',
+          sidebarVisible: false,
+          sidebarParentId: 'station-detail',
+          tag: '↳',
+          stage: '配套页 · 终端',
+          title: '全部终端',
+          sub: '来自电站详情',
+          file: 'station-terminals.html',
+          node: '1:18536',
+          parent: 'station-detail.html',
+          desc: '覆盖空闲、充电中、故障、已插枪、离网与预约锁定 7 种状态。',
+          branches: [
+            { label: '扫码充电 →', target: 'scan-charge.html', tone: 'primary' },
+            { label: '返回电站详情', target: 'station-detail.html' }
+          ]
+        },
+        {
+          id: 'membership-center',
+          group: 'support',
+          tag: '↳',
+          stage: '权益支线',
+          title: '会员中心',
+          sub: '来自找站 / 详情',
+          file: 'membership-center.html',
+          node: '1:3901',
+          parent: 'station-detail.html',
+          desc: '尊享/优享/轻享三档实时切换，联动权益对比表与协议勾选。',
+          branches: [
+            { label: '去找站首页', target: 'station-list.html' },
+            { label: '回电站详情看会员价', target: 'station-detail.html', tone: 'primary' }
+          ]
+        },
+        {
+          id: 'order-list',
+          group: 'support',
+          tag: '↳',
+          stage: '配套页 · 记录',
+          title: '充电订单列表',
+          sub: '覆盖各状态入口',
+          file: 'order-list.html',
+          node: '1:18981*',
+          parent: 'station-list.html',
+          desc: '串联进行中、结果确认中、账单生成中、已完成、失败及超时占位单。',
+          branches: [
+            { label: '回到找站首页', target: 'station-list.html' },
+            { label: '查看会员中心', target: 'membership-center.html' }
+          ]
+        },
+        // Branch / exception / independent orders
+        {
+          id: 'order-confirming',
+          group: 'branch',
+          tag: '?',
+          stage: '未知态分支',
+          title: '启动结果确认中',
+          sub: '查询原流水 · 禁重试',
+          file: 'order-confirming.html',
+          node: '1:13305*',
+          parent: 'order-starting.html',
+          desc: '结果未知不等于失败，仅允许查询原启动流水，暂不开放重试或退款。',
+          branches: [
+            { label: '确认已启动 → 充电中', target: 'order-charging.html', tone: 'primary' },
+            { label: '确认失败 → 启动失败', target: 'order-failed.html', tone: 'warn' }
+          ]
+        },
+        {
+          id: 'order-failed',
+          group: 'branch',
+          tag: '!',
+          stage: '异常分支',
+          title: '启动失败',
+          sub: '分叉自启充结果',
+          file: 'order-failed.html',
+          node: '1:13379',
+          parent: 'order-starting.html',
+          desc: '枪口通讯异常明确失败，支持重试原枪或取消并全额退款。',
+          branches: [
+            { label: '重试原枪 → 启动中', target: 'order-starting.html', tone: 'primary' },
+            { label: '取消全额退 ¥100', target: 'refund-detail.html?reason=cancel', tone: 'warn' }
+          ]
+        },
+        {
+          id: 'refund-detail',
+          group: 'branch',
+          tag: '↺',
+          stage: '资金结果',
+          title: '退款详情',
+          sub: '差额退 / 全额退',
+          file: 'refund-detail.html',
+          node: '1:13664',
+          parent: 'order-completed.html',
+          desc: '共用退款结果页：支持展示差额退款（¥69.80）与取消全额退（¥100.00）。',
+          branches: [
+            { label: '差额退 ¥69.80', target: 'refund-detail.html?reason=diff', stateKey: 'diff' },
+            { label: '取消全额退 ¥100', target: 'refund-detail.html?reason=cancel', stateKey: 'cancel' },
+            { label: '回到订单列表', target: 'order-list.html' }
+          ]
+        },
+        {
+          id: 'overtime-fee',
+          group: 'branch',
+          tag: '⏱',
+          stage: '独立单据',
+          title: '超时占位费',
+          sub: '关联原充电订单',
+          file: 'overtime-fee.html',
+          node: '1:13873',
+          parent: 'order-completed.html',
+          desc: '独立占位费账单与减免明细，关联原充电订单 ORDER0101。',
+          branches: [
+            { label: '查看关联充电单 →', target: 'order-completed.html', tone: 'primary' },
+            { label: '回到订单列表', target: 'order-list.html' }
+          ]
+        }
+      ];
+
+      const groupsEl = document.getElementById('wb-groups');
+      const gridEl = document.getElementById('wb-grid');
+      const iframe = document.getElementById('demo-iframe');
+      const flowStatus = document.getElementById('flow-status');
+      const branchRow = document.getElementById('branch-row');
+      const backHistoryBtn = document.getElementById('back-history-btn');
+      const openStandalone = document.getElementById('open-standalone');
+      const viewDemo = document.getElementById('view-demo');
+      const viewOverview = document.getElementById('view-overview');
+      const modeDemoBtn = document.getElementById('mode-demo');
+      const modeOverviewBtn = document.getElementById('mode-overview');
+
+      let currentPage = PAGES[0];
+      let currentQuery = '';
+      let currentMode = 'demo';
+      let overviewMounted = false;
+      // Canonical history stack owned by the workbench shell (works identically on http:// and file://)
+      let navStack = ['station-list.html'];
+
+      // Render semantic grouped sidebar (hide sub-pages like 全部终端 that belong under a parent)
+      groupsEl.innerHTML = GROUPS.map((g) => {
+        const items = PAGES.filter((p) => p.group === g.key && p.sidebarVisible !== false).map((p) => {
+          const tagCls = g.key === 'branch' ? 'wb-nav-tag wb-nav-tag--branch' : (g.key === 'support' ? 'wb-nav-tag wb-nav-tag--side' : 'wb-nav-tag');
+          return `<button type="button" class="wb-nav-item" data-page-id="${p.id}">` +
+            `<span class="${tagCls}">${p.tag}</span>` +
+            `<span class="wb-nav-copy"><span>${p.title}</span><span class="wb-nav-sub">${p.sub}</span></span>` +
+            `</button>`;
+        }).join('');
+        return `<div class="wb-group"><p class="wb-group-label"><span>${g.label}</span><span class="wb-group-hint">${g.hint}</span></p><div class="wb-nav-list">${items}</div></div>`;
+      }).join('');
+
+      function mountOverviewOnce() {
+        if (overviewMounted) return;
+        overviewMounted = true;
+        gridEl.innerHTML = PAGES.map((p) => `
+          <article class="wb-card">
+            <div class="wb-card-head">
+              <h2 class="wb-card-title">${p.tag} · ${p.title}</h2>
+              <span class="wb-card-node">${p.node}</span>
+            </div>
+            <p class="wb-card-desc">${p.desc}</p>
+            <div class="wb-card-frame">
+              <iframe src="./${p.file}?embed=1" title="${p.title}实时预览" loading="lazy"></iframe>
+            </div>
+            <div class="wb-card-foot">
+              <button type="button" class="wb-card-demo-btn" data-jump-demo="${p.id}">进入交互演示 →</button>
+              <a class="wb-card-open" href="./${p.file}" target="_blank" rel="noopener">独立打开 ↗</a>
+            </div>
+          </article>
+        `).join('');
+        gridEl.querySelectorAll('iframe').forEach((f) => {
+          f.addEventListener('load', () => {
+            try {
+              f.contentDocument.documentElement.classList.add('is-embed');
+              f.contentDocument.body.classList.add('is-embed');
+            } catch (e) {}
+          });
+        });
+      }
+
+      function withEmbed(target) {
+        const [base, hash] = target.split('#');
+        const sep = base.includes('?') ? '&' : '?';
+        return `./${base}${sep}embed=1${hash ? '#' + hash : ''}`;
+      }
+
+      function renderBranches(page, query) {
+        const reason = new URLSearchParams(query).get('reason') || 'diff';
+        const chips = page.branches.map((b) => {
+          const isCur = b.stateKey && b.stateKey === reason;
+          const toneCls = isCur ? 'is-current' : (b.tone === 'primary' ? 'wb-branch-btn--primary' : (b.tone === 'warn' ? 'wb-branch-btn--warn' : ''));
+          return `<button type="button" class="wb-branch-btn ${toneCls}" data-nav-target="${b.target}">${b.label}</button>`;
+        }).join('');
+        branchRow.innerHTML = `<span class="wb-branch-label">流转 / 分支</span>${chips}`;
+      }
+
+      function syncUI(page, query, updateHash) {
+        currentPage = page;
+        currentQuery = query || '';
+        const activeNavId = page.sidebarParentId || page.id;
+        groupsEl.querySelectorAll('.wb-nav-item').forEach((btn) => {
+          if (btn.dataset.pageId === activeNavId) btn.setAttribute('aria-current', 'page');
+          else btn.removeAttribute('aria-current');
+        });
+        const extra = (page.id === 'refund-detail')
+          ? (new URLSearchParams(currentQuery).get('reason') === 'cancel' ? ' · 全额退' : ' · 差额退')
+          : '';
+        flowStatus.innerHTML = `<small>${page.stage}</small>${page.title}${extra}`;
+        openStandalone.href = `./${page.file}${currentQuery ? '?' + currentQuery : ''}`;
+        backHistoryBtn.style.visibility = (navStack.length > 1 || page.parent) ? 'visible' : 'hidden';
+        renderBranches(page, currentQuery);
+        if (updateHash && currentMode === 'demo') {
+          history.replaceState(null, '', `#${page.id}${currentQuery ? '?' + currentQuery : ''}`);
+        }
+      }
+
+      function pushStack(entry) {
+        if (!entry) return;
+        if (navStack[navStack.length - 1] === entry) return;
+        const existingIdx = navStack.lastIndexOf(entry);
+        if (existingIdx >= 0) navStack.length = existingIdx + 1;
+        else navStack.push(entry);
+        if (navStack.length > 20) navStack = navStack.slice(-20);
+      }
+
+      function navigateIframe(target, resetStack = false) {
+        const [fileWithQs] = target.split('#');
+        const [file, qs] = fileWithQs.split('?');
+        const page = PAGES.find((p) => p.file === file);
+        if (resetStack) {
+          navStack = [fileWithQs];
+        } else {
+          pushStack(fileWithQs);
+        }
+        if (page) syncUI(page, qs || '', true);
+        iframe.setAttribute('src', withEmbed(target));
+      }
+
+      function goBackInDemo(fallbackHref) {
+        if (navStack.length > 1) {
+          navStack.pop();
+          const prev = navStack[navStack.length - 1];
+          const [prevFile, prevQs] = prev.split('?');
+          const prevPage = PAGES.find((p) => p.file === prevFile);
+          if (prevPage) syncUI(prevPage, prevQs || '', true);
+          iframe.setAttribute('src', withEmbed(prev));
+          return;
+        }
+        const fb = fallbackHref ? fallbackHref.replace(/^\.\//, '').replace(/[?&]embed=1/, '') : '';
+        if (fb && !fb.startsWith('index.html')) {
+          navigateIframe(fb, true);
+        } else if (currentPage.parent) {
+          navigateIframe(currentPage.parent, true);
+        }
+      }
+
+      function setMode(mode) {
+        currentMode = mode;
+        const isOverview = mode === 'overview';
+        viewDemo.hidden = isOverview;
+        viewOverview.hidden = !isOverview;
+        modeDemoBtn.setAttribute('aria-pressed', String(!isOverview));
+        modeOverviewBtn.setAttribute('aria-pressed', String(isOverview));
+        if (isOverview) {
+          mountOverviewOnce();
+          history.replaceState(null, '', '#overview');
+        } else {
+          history.replaceState(null, '', `#${currentPage.id}${currentQuery ? '?' + currentQuery : ''}`);
+        }
+      }
+
+      // Primary sync via postMessage from flow-nav.js (works on BOTH http:// and file://)
+      window.addEventListener('message', (e) => {
+        const data = e.data;
+        if (!data || typeof data !== 'object') return;
+        // Ignore messages originating from the overview gallery iframes
+        if (e.source !== iframe.contentWindow) return;
+        if (data.type === 'chuxing-proto-nav') {
+          const matched = PAGES.find((p) => p.file === data.file);
+          if (!matched) return;
+          const entry = data.file + (data.query ? '?' + data.query : '');
+          pushStack(entry);
+          syncUI(matched, data.query || '', currentMode === 'demo');
+        } else if (data.type === 'chuxing-proto-back') {
+          goBackInDemo(data.fallback);
+        }
+      });
+
+      groupsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-page-id]');
+        if (!btn) return;
+        const page = PAGES.find((p) => p.id === btn.dataset.pageId);
+        if (page) navigateIframe(page.id === 'refund-detail' ? 'refund-detail.html?reason=diff' : page.file, true);
+      });
+
+      branchRow.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-nav-target]');
+        if (btn) navigateIframe(btn.dataset.navTarget, false);
+      });
+
+      backHistoryBtn.addEventListener('click', () => {
+        goBackInDemo('');
+      });
+
+      gridEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-jump-demo]');
+        if (!btn) return;
+        const page = PAGES.find((p) => p.id === btn.dataset.jumpDemo);
+        if (!page) return;
+        setMode('demo');
+        navigateIframe(page.file, true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      modeDemoBtn.addEventListener('click', () => setMode('demo'));
+      modeOverviewBtn.addEventListener('click', () => setMode('overview'));
+
+      // Initial route restore from hash
+      const rawHash = location.hash.slice(1);
+      const [hashId, hashQs] = rawHash.split('?');
+      if (hashId === 'overview') {
+        syncUI(PAGES[0], '', false);
+        setMode('overview');
+      } else {
+        const found = PAGES.find((p) => p.id === hashId);
+        if (found) {
+          navigateIframe(`${found.file}${hashQs ? '?' + hashQs : ''}`, true);
+        } else {
+          syncUI(PAGES[0], '', false);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>

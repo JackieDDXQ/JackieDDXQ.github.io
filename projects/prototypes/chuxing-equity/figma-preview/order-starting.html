@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>订单详情 · 启动中（原型预览）</title>
+  <meta name="description" content="金科-特来电项目植入 App 端「订单详情-启动中」交互原型（基于已复刻设计规范及 Figma 1:13231 缓存字段结构构建）。">
+  <meta name="theme-color" content="#e6f2ff">
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./preview.css">
+  <link rel="stylesheet" href="./order.css">
+</head>
+<body>
+  <header class="preview-toolbar" aria-label="单页预览导航">
+    <div class="preview-toolbar-left">
+      <a class="preview-back" href="./index.html#order-starting">← 返回演示台</a>
+      <span class="preview-badge">主流程 4/7 · 启动中</span>
+    </div>
+    <div class="preview-toolbar-right">
+      <div class="preview-step-links">
+        <a class="preview-step-link" href="./order-charging.html">成功 → 充电中</a>
+        <a class="preview-step-link" href="./order-confirming.html">未知 → 确认中</a>
+        <a class="preview-step-link" href="./order-failed.html">失败 → 启动失败</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="preview-stage">
+    <div class="phone-frame" role="region" aria-label="启动中订单详情预览">
+      <article class="ord-screen ord-screen--fixed-h">
+        <div class="ord-top-bg" aria-hidden="true">
+          <img src="./assets/station/c0d72ea379194346.svg" width="375" height="586" alt="">
+        </div>
+
+        <header class="ord-header">
+          <div class="ord-statusbar" aria-hidden="true">
+            <p class="ord-status-time">9:41</p>
+            <img class="ord-status-cellular" src="./assets/station/3e53a42667b03793.svg" width="17" height="11" alt="">
+            <img class="ord-status-wifi" src="./assets/station/142384550c89e2f1.svg" width="16" height="11" alt="">
+            <div class="ord-status-battery">
+              <div class="ord-battery-border"></div>
+              <img class="ord-battery-cap" src="./assets/station/df91f70f7db22ffd.svg" width="2" height="4" alt="">
+              <div class="ord-battery-fill"></div>
+            </div>
+          </div>
+          <div class="ord-navbar">
+            <a class="ord-nav-back" href="./scan-charge.html" data-flow-back aria-label="返回上一页">
+              <img src="./assets/list/0efe84779726375d.svg" width="24" height="24" alt="">
+            </a>
+          </div>
+        </header>
+
+        <div class="ord-stack ord-stack--has-bar">
+          <!-- Hero status -->
+          <div class="ord-hero-status">
+            <div class="ord-circle-badge ord-circle-badge--blue ord-circle-badge--pulse" aria-hidden="true">
+              <span class="ord-spinner"></span>
+            </div>
+            <h1 class="ord-status-title">启动中</h1>
+            <p class="ord-status-sub">预付款已到账，正在通知充电桩启动</p>
+          </div>
+
+          <div class="ord-wait-note">
+            付款成功仅代表资金已到账；待特来电确认物理启动后，页面才会进入「充电中」。
+          </div>
+
+          <!-- Fee card -->
+          <section class="ord-card ord-card--tight" aria-labelledby="start-fee-title">
+            <div class="ord-card-head">
+              <h2 class="ord-card-title" id="start-fee-title">费用信息</h2>
+              <span class="ord-tag-blue">预付费</span>
+            </div>
+            <div class="ord-row">
+              <span class="ord-row-key">预付费</span>
+              <span class="ord-row-val ord-row-val--num">¥100.00</span>
+            </div>
+          </section>
+
+          <!-- Order info card -->
+          <section class="ord-card ord-card--tight" aria-labelledby="start-ord-title">
+            <h2 class="ord-card-title" id="start-ord-title">订单信息</h2>
+            <div class="ord-rows">
+              <div class="ord-row">
+                <span class="ord-row-key">订单编号</span>
+                <span class="ord-row-val">
+                  <span>ORDER0101</span>
+                  <span class="ord-vsep" aria-hidden="true"></span>
+                  <button type="button" class="ord-copy-btn" data-copy="ORDER0101">复制</button>
+                </span>
+              </div>
+              <div class="ord-row"><span class="ord-row-key">支付时间</span><span class="ord-row-val">2026.03.09 21:29:32</span></div>
+              <div class="ord-row">
+                <span class="ord-row-key">充电站</span>
+                <a class="ord-link-row" href="./station-detail.html"><span>沿湖大道充电站</span><img src="./assets/station/182b4b68de7d8201.svg" width="6" height="12" alt="" aria-hidden="true"></a>
+              </div>
+              <div class="ord-row">
+                <span class="ord-row-key">充电终端</span>
+                <a class="ord-link-row" href="./station-terminals.html"><span>101号直流</span><img src="./assets/station/182b4b68de7d8201.svg" width="6" height="12" alt="" aria-hidden="true"></a>
+              </div>
+              <div class="ord-row"><span class="ord-row-key">开票单位</span><span class="ord-row-val">北京觉观科技有限公司</span></div>
+              <div class="ord-row">
+                <span class="ord-row-key">开票及客服电话</span>
+                <a class="ord-phone-link" href="tel:400300001"><span>400-300-001</span><img src="./assets/order/91fa70cddead6bb6.svg" width="16" height="16" alt="" aria-hidden="true"></a>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <footer class="ord-bottom-bar">
+          <div class="ord-bottom-inner">
+            <button type="button" class="ord-stop-btn ord-stop-btn--muted" id="starting-btn" data-toast="正在等待设备返回启动结果，请稍候">正在启动，请稍候…</button>
+          </div>
+          <div class="ord-home-indicator" aria-hidden="true">
+            <span class="ord-home-pill"></span>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <div class="app-toast" id="app-toast" role="status" aria-live="polite"></div>
+
+  <script src="./flow-nav.js"></script>
+  <script>
+    (function () {
+      const toast = document.getElementById('app-toast');
+      let t = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('is-visible');
+        clearTimeout(t);
+        t = setTimeout(() => toast.classList.remove('is-visible'), 2000);
+      }
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.copy;
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(val).catch(() => {});
+          showToast(`已复制订单编号：${val}`);
+        });
+      });
+      document.querySelectorAll('[data-toast]').forEach((el) => {
+        el.addEventListener('click', () => showToast(el.getAttribute('data-toast')));
+      });
+    })();
+  </script>
+</body>
+</html>

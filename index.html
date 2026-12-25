@@ -7,11 +7,36 @@
   <meta name="theme-color" content="#edf0f4"><meta property="og:title" content="Jackie Hou · 工作与思考"><meta property="og:description" content="从一件具体的事，开始理解一个系统。"><meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/styles/collection.css"><link rel="stylesheet" href="assets/styles/home-atlas.css?v=20260915-tablet-row"><script src="assets/scripts/collection.js" defer></script><script src="assets/scripts/home-atlas.js?v=20260915-composition" defer></script>
   <link rel="stylesheet" href="assets/styles/home-content.css?v=20260918-motion-control">
+  <link rel="stylesheet" href="assets/styles/mini-tools.css?v=20261218-1">
+  <link rel="stylesheet" href="assets/styles/home-prelude.css?v=20261218-7">
+  <link rel="stylesheet" href="assets/styles/prototype-discovery.css?v=20261224-1">
+  <script>(() => { const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches; let paused = false, seen = false; try { paused = localStorage.getItem('portfolio:hero-motion') === 'off'; seen = sessionStorage.getItem('portfolio:prelude-seen') === '1'; } catch {} const nav = performance.getEntriesByType?.('navigation')?.[0]; const isReload = nav?.type === 'reload'; const force = new URLSearchParams(location.search).get('prelude') === '1'; document.documentElement.classList.add('has-prelude'); if (!reduced && !paused && !location.hash && (force || !seen || isReload)) document.documentElement.classList.add('is-prelude-active'); })();</script>
   <script src="assets/scripts/home-ai-motion.js?v=20260918-motion-control" defer></script>
   <script src="assets/scripts/home-motion.js?v=20260918-motion-control" defer></script>
+  <script src="assets/scripts/home-prelude.js?v=20261218-1" defer></script>
 </head>
 <body class="collection-home">
 <a class="skip-link" href="#main-content">跳转到主要内容</a>
+<div class="atlas-prelude is-animating" id="atlas-prelude" aria-label="开篇序言" aria-hidden="true">
+  <div class="prelude-top">
+    <span class="prelude-code"><span class="atlas-identity-dot" aria-hidden="true"></span><span>00 / PROLOGUE</span></span>
+    <span class="prelude-signature">Jackie Hou · Product Manager</span>
+  </div>
+  <div class="prelude-stage">
+    <p class="prelude-badge">Order in systems, care in making.</p>
+    <span class="prelude-rule" aria-hidden="true"></span>
+    <blockquote class="prelude-quote">“Always design a thing by considering it in its next larger context — <br class="prelude-br">a <span class="prelude-scale" data-scale="0">chair</span> in a <span class="prelude-scale" data-scale="1">room</span>, a <span class="prelude-scale" data-scale="1">room</span> in a <span class="prelude-scale" data-scale="2">house</span>, a <span class="prelude-scale" data-scale="2">house</span> in an <span class="prelude-scale" data-scale="3">environment</span>, an <span class="prelude-scale" data-scale="3">environment</span> in a <span class="prelude-scale" data-scale="4">city plan</span>.”</blockquote>
+    <p class="prelude-zh">设计一件事物时，总要把它放进更大的语境里去思考——<br>椅子在房间里，房间在住宅里，住宅在环境里，环境在城市规划里。</p>
+    <p class="prelude-author">Eliel Saarinen · 埃利尔·沙里宁</p>
+  </div>
+  <div class="prelude-foot">
+    <div class="prelude-progress-wrap">
+      <span class="prelude-progress-track" aria-hidden="true"><span class="prelude-progress-bar"></span></span>
+      <span class="prelude-hint">随后展开工作与关系地图</span>
+    </div>
+    <button class="atlas-prelude-skip" type="button">直接进入 <span aria-hidden="true">↓</span></button>
+  </div>
+</div>
 <header class="collection-header">
   <a class="collection-brand" href="index.html" aria-label="Jackie Hou 首页"><b>J<i>·</i>H</b><span>Jackie Hou / 工作与思考</span></a>
   <button class="menu-button" aria-expanded="false" aria-controls="collection-navigation" type="button">菜单 ＋</button>
@@ -20,10 +45,13 @@
 <main id="main-content" class="home-shell">
   <section class="home-atlas" id="home-atlas" aria-label="Jackie Hou 的工作与思考地图">
     <div class="atlas-caption"><p class="eyebrow">00 / WORK &amp; THINKING</p><p>工作、关系，<br>与持续生长的思考。</p></div>
-    <button class="atlas-motion" type="button" aria-pressed="false" hidden><span aria-hidden="true">◌</span> <span class="atlas-motion-label">动态已开启</span></button>
+    <div class="atlas-controls">
+      <button class="atlas-replay" type="button" hidden aria-label="重看开篇序幕"><span aria-hidden="true">↺</span> <span class="atlas-replay-label">重看开篇</span></button>
+      <button class="atlas-motion" type="button" aria-pressed="false" hidden><span aria-hidden="true">◌</span> <span class="atlas-motion-label">动态已开启</span></button>
+    </div>
     <svg class="atlas-lines" aria-hidden="true"></svg>
     <div class="atlas-intro" data-atlas-id="center"><h2>从具体的工作出发，<br>看见问题之间的联系。</h2></div>
-    <div class="atlas-identity" data-atlas-id="identity"><p class="eyebrow"><span class="atlas-identity-dot" aria-hidden="true"></span> PRODUCT MANAGER</p><h1 id="intro-title">Jackie Hou<span aria-hidden="true">.</span></h1><p class="atlas-statement">在业务、系统与人之间，<em>整理关系。</em></p><a href="about.html">关于我的路径 <span aria-hidden="true">↗</span></a></div>
+    <div class="atlas-identity" data-atlas-id="identity"><p class="eyebrow"><span class="atlas-identity-dot" aria-hidden="true"></span> PRODUCT MANAGER</p><h1 id="intro-title">Jackie Hou<span aria-hidden="true">.</span></h1><p class="atlas-statement">在业务、系统与人之间，<em>整理关系。</em></p><p class="atlas-motto">Order in systems, care in making.</p><a href="about.html">关于我的路径 <span aria-hidden="true">↗</span></a></div>
     <nav class="atlas-topics" aria-label="从工作主题探索内容">
       <a class="atlas-topic topic-modeling" href="projects/rights-management.html#project/map" data-atlas-id="modeling" data-atlas-topic="modeling"><span class="atlas-topic-surface"><small>01 / MODELING <i aria-hidden="true">↗</i></small><strong>业务建模</strong><span class="atlas-topic-note">对象、边界与结构</span></span></a>
       <a class="atlas-topic topic-decisions" href="projects/rights-management.html#project/manual" data-atlas-id="decisions" data-atlas-topic="decisions"><span class="atlas-topic-surface"><small>02 / DECISIONS <i aria-hidden="true">↗</i></small><strong>规则与取舍</strong><span class="atlas-topic-note">在约束中作出判断</span></span></a>
@@ -34,34 +62,131 @@
     </nav>
     <p class="atlas-route" hidden><span class="atlas-route-label"></span><span class="atlas-route-question"></span></p>
     <section class="atlas-detail" id="atlas-detail" aria-labelledby="atlas-detail-title" hidden><div class="atlas-detail-top"><p class="eyebrow">FOLLOW THE CONNECTION</p><button class="atlas-reset" type="button" aria-label="关闭材料，回到全景">关闭 ×</button></div><h2 id="atlas-detail-title" tabindex="-1"></h2><p class="atlas-detail-description"></p><div class="atlas-detail-links"></div></section>
+    <aside class="atlas-epigraph" aria-label="开篇引语：埃利尔·沙里宁">
+      <p class="eyebrow">SCALE / ELIEL SAARINEN</p>
+      <blockquote>“Always design a thing by considering it in its next larger context — a chair in a room, a room in a house, a house in an environment, an environment in a city plan.”</blockquote>
+    </aside>
     <div class="atlas-bottom"><p class="atlas-hint" aria-live="polite">每个主题，都通向一份具体的材料。</p><a href="#collections">浏览项目收藏 <span aria-hidden="true">↓</span></a></div>
   </section>
   <section id="collections" class="collection-section" aria-labelledby="collections-title">
-    <div class="section-bar"><h2 id="collections-title">工作与思考 <small>SELECTED COLLECTIONS</small></h2><div class="view-toggle" data-home-views role="group" aria-label="选择浏览方式" hidden><button type="button" data-home-view="projects" aria-pressed="true" aria-controls="project-collections">按项目浏览</button><button type="button" data-home-view="questions" aria-pressed="false" aria-controls="question-collections">从问题进入</button></div></div>
+    <div class="section-bar"><h2 id="collections-title">工作与思考 <small>SELECTED COLLECTIONS</small></h2><div class="section-bar-actions"><a class="proto-shelf-link" href="projects.html#prototypes"><i class="proto-dot" aria-hidden="true"></i>可交互原型展柜 <span aria-hidden="true">↗</span></a><div class="view-toggle" data-home-views role="group" aria-label="选择浏览方式" hidden><button type="button" data-home-view="projects" aria-pressed="true" aria-controls="project-collections">按项目浏览</button><button type="button" data-home-view="questions" aria-pressed="false" aria-controls="question-collections">从问题进入</button></div></div></div>
     <div id="project-collections" data-home-panel="projects">
       <article class="featured-folder">
-        <div class="featured-copy"><p class="eyebrow">运营商权益全链路管理平台</p><h3>一张权益背后的系统</h3><p>用户领取一份会员权益，背后连接着多种供给、权益配置、套餐与渠道。从一件具体的事，进入整个业务。</p><div class="featured-meta"><span>产品经理</span><span>已接入 28 个二级单位</span></div><a class="soft-link" href="projects/rights-management.html">打开项目收藏 <span aria-hidden="true">↗</span></a></div>
+        <div class="featured-copy"><p class="eyebrow">运营商权益全链路管理平台</p><h3>一张权益背后的系统</h3><p>用户领取一份会员权益，背后连接着多种供给、权益配置、套餐与渠道。从一件具体的事，进入整个业务。</p><div class="featured-meta"><span>产品经理</span><span>已接入 28 个二级单位</span><span class="proto-badge"><i class="proto-dot" aria-hidden="true"></i>可体验 · 3 系统 60 页 + 数据看板</span></div><div class="featured-actions"><a class="soft-link" href="projects/rights-management.html">打开项目收藏 <span aria-hidden="true">↗</span></a><a class="proto-direct-link" href="projects/prototypes/rights-management/index.html" target="_blank" rel="noopener">直接体验原型 <span aria-hidden="true">↗</span></a></div></div>
         <div class="featured-preview" aria-label="项目内容预览">
           <a class="preview-sheet" href="projects/rights-management.html#project/map"><small>结构 / 关系示意 <span aria-hidden="true">↗</span></small><h4>从供给，<br>到业务表达。</h4><dl><div><dt>来源</dt><dd>官方 / 第三方</dd></div><div><dt>内部对象</dt><dd>标准商品规格</dd></div><div><dt>对外表达</dt><dd>权益 / 套餐</dd></div></dl><span class="sheet-footer">一份资源如何被组织</span></a>
           <a class="preview-sheet sheet-quote" href="projects/rights-management.html#project/supply"><small>实践 / 供给选择 <span aria-hidden="true">↗</span></small><h4>同一张月卡，<br>不止一种选择。</h4><p>报价之外，<br>还有补货、返点，<br>以及付款条件。</p><span class="sheet-footer">从已确认的工作方式出发</span></a>
         </div>
       </article>
       <div class="project-grid">
-        <a class="project-folder" href="projects/zhishu-platform.html"><svg class="project-glyph" viewBox="0 0 114 96" aria-hidden="true"><circle cx="24" cy="22" r="12"/><circle cx="84" cy="22" r="12"/><circle cx="54" cy="72" r="12"/><path d="M36 22h36M30 33l18 28m30-28L60 61"/></svg><small>02 / AI &amp; COLLABORATION <span aria-hidden="true">↗</span></small><h3>命题智能<br>协同平台</h3><p>多角色的命题过程，如何组织成共同工作的流程？</p><span>协作机制 · AI 应用 <i aria-hidden="true">→</i></span></a>
-        <a class="project-folder" href="projects/chuxing-equity.html"><svg class="project-glyph" viewBox="0 0 114 96" aria-hidden="true"><path d="M14 70h30a22 22 0 0 0 22-22V31a17 17 0 0 1 17-17h12"/><circle cx="14" cy="70" r="6"/><circle cx="66" cy="48" r="6"/><path d="m85 5 10 9-10 9"/></svg><small>03 / SERVICE EXPERIENCE <span aria-hidden="true">↗</span></small><h3>和包 APP<br>出行权益生态</h3><p>把服务、支付和会员状态，放回连续的出行体验。</p><span>用户旅程 · 服务连接 <i aria-hidden="true">→</i></span></a>
-        <a class="project-folder" href="projects/multi-tenant-mall.html"><svg class="project-glyph" viewBox="0 0 114 96" aria-hidden="true"><rect x="30" y="10" width="66" height="44" rx="8"/><rect x="20" y="26" width="66" height="44" rx="8"/><rect x="10" y="42" width="66" height="44" rx="8"/><path d="M24 55h22m-22 11h36"/></svg><small>04 / SHARED CAPABILITIES <span aria-hidden="true">↗</span></small><h3>多租户<br>会员订阅商城</h3><p>共享的产品能力，怎样容纳不同租户的业务差异？</p><span>平台边界 · 配置能力 <i aria-hidden="true">→</i></span></a>
-        <a class="project-folder" href="projects/physical-mall.html"><svg class="project-glyph" viewBox="0 0 114 96" aria-hidden="true"><rect x="5" y="30" width="27" height="30" rx="6"/><rect x="43" y="30" width="27" height="30" rx="6"/><rect x="81" y="30" width="27" height="30" rx="6"/><path d="M32 45h11m27 0h11M18 30v-9h77v9"/></svg><small>05 / COMMERCE OPERATIONS <span aria-hidden="true">↗</span></small><h3>实物商城<br>产品与运营</h3><p>让商品、订单、库存与物流，接成完整的业务链。</p><span>业务链路 · 运营流程 <i aria-hidden="true">→</i></span></a>
+        <article class="project-folder"><svg class="project-glyph" viewBox="0 0 114 96" aria-hidden="true"><circle cx="24" cy="22" r="12"/><circle cx="84" cy="22" r="12"/><circle cx="54" cy="72" r="12"/><path d="M36 22h36M30 33l18 28m30-28L60 61"/></svg><div class="folder-top"><small>02 / AI &amp; COLLABORATION <span aria-hidden="true">↗</span></small><span class="proto-badge proto-badge--quiet"><i class="proto-dot" aria-hidden="true"></i>定价原型</span></div><a class="folder-card-link" href="projects/zhishu-platform.html"><h3>命题智能<br>协同平台</h3><p>多角色的命题过程，如何组织成共同工作的流程？</p></a><div class="folder-foot"><span class="folder-tags">协作机制 · AI 应用 <i aria-hidden="true">→</i></span><a class="folder-proto-btn" href="projects/quality-pricing.html" target="_blank" rel="noopener">直接体验 ↗</a></div></article>
+        <article class="project-folder"><svg class="project-glyph" viewBox="0 0 114 96" aria-hidden="true"><path d="M14 70h30a22 22 0 0 0 22-22V31a17 17 0 0 1 17-17h12"/><circle cx="14" cy="70" r="6"/><circle cx="66" cy="48" r="6"/><path d="m85 5 10 9-10 9"/></svg><div class="folder-top"><small>03 / SERVICE EXPERIENCE <span aria-hidden="true">↗</span></small><span class="proto-badge proto-badge--quiet"><i class="proto-dot" aria-hidden="true"></i>14 页 H5 + 后台</span></div><a class="folder-card-link" href="projects/chuxing-equity.html"><h3>和包 APP<br>出行权益生态</h3><p>把服务、支付和会员状态，放回连续的出行体验。</p></a><div class="folder-foot"><span class="folder-tags">用户旅程 · 服务连接 <i aria-hidden="true">→</i></span><a class="folder-proto-btn" href="projects/prototypes/chuxing-equity/figma-preview/index.html" target="_blank" rel="noopener">交互演示 ↗</a></div></article>
+        <article class="project-folder"><svg class="project-glyph" viewBox="0 0 114 96" aria-hidden="true"><rect x="30" y="10" width="66" height="44" rx="8"/><rect x="20" y="26" width="66" height="44" rx="8"/><rect x="10" y="42" width="66" height="44" rx="8"/><path d="M24 55h22m-22 11h36"/></svg><div class="folder-top"><small>04 / SHARED CAPABILITIES <span aria-hidden="true">↗</span></small><span class="proto-badge proto-badge--quiet"><i class="proto-dot" aria-hidden="true"></i>后台 + H5</span></div><a class="folder-card-link" href="projects/multi-tenant-mall.html"><h3>多租户<br>会员订阅商城</h3><p>共享的产品能力，怎样容纳不同租户的业务差异？</p></a><div class="folder-foot"><span class="folder-tags">平台边界 · 配置能力 <i aria-hidden="true">→</i></span><a class="folder-proto-btn" href="projects/prototypes/multi-tenant-mall/shopping-mall/admin/packages.html" target="_blank" rel="noopener">直接体验 ↗</a></div></article>
+        <article class="project-folder"><svg class="project-glyph" viewBox="0 0 114 96" aria-hidden="true"><rect x="5" y="30" width="27" height="30" rx="6"/><rect x="43" y="30" width="27" height="30" rx="6"/><rect x="81" y="30" width="27" height="30" rx="6"/><path d="M32 45h11m27 0h11M18 30v-9h77v9"/></svg><div class="folder-top"><small>05 / COMMERCE OPERATIONS <span aria-hidden="true">↗</span></small><span class="proto-badge proto-badge--quiet"><i class="proto-dot" aria-hidden="true"></i>后台 + H5</span></div><a class="folder-card-link" href="projects/physical-mall.html"><h3>实物商城<br>产品与运营</h3><p>让商品、订单、库存与物流，接成完整的业务链。</p></a><div class="folder-foot"><span class="folder-tags">业务链路 · 运营流程 <i aria-hidden="true">→</i></span><a class="folder-proto-btn" href="projects/prototypes/physical-mall/emall/index.html" target="_blank" rel="noopener">直接体验 ↗</a></div></article>
       </div>
+      <article class="featured-folder featured-folder-alt">
+        <div class="featured-copy">
+          <p class="eyebrow">觉观科技 · 企业官网</p>
+          <h3>把业务判断，<br>做成一个能上线的产品</h3>
+          <p>先读懂一家公司的业务结构，再决定访客的认知顺序，最后独立完成从设计到上线。</p>
+          <div class="featured-meta"><span>独立完成</span><span>Astro 静态站点 · 8 个页面</span></div>
+          <a class="soft-link" href="projects/company-website.html">打开项目 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="featured-preview" aria-label="项目内容预览">
+          <a class="preview-sheet preview-shot" href="projects/company-website.html"><small>官网首页 / 真实构建 <span aria-hidden="true">↗</span></small><img src="projects/assets/company-website/home-desktop.jpg" alt="觉观科技官网首页预览" width="1200" height="834" loading="lazy"><span class="sheet-footer">八个页面，一套统一的产品语言</span></a>
+          <a class="preview-sheet sheet-quote" href="projects/company-website.html"><small>实现路径 / 三个阶段 <span aria-hidden="true">↗</span></small><h4>从业务判断，<br>到独立交付。</h4><p>业务理解 → 表达设计<br>→ 独立完成上线。</p><span class="sheet-footer">从业务判断到可运行产品</span></a>
+        </div>
+      </article>
+      <section class="tools-shelf" aria-labelledby="mini-tools-title">
+        <div class="tools-shelf-head">
+          <h3 id="mini-tools-title">独立小工具 <small>INDEPENDENT MINI TOOLS</small></h3>
+          <p>从日常具体需求出发，用 Vibe Coding 独立完成设计与开发</p>
+        </div>
+        <div class="tools-grid">
+          <article class="tool-folder" data-tool-tab="MINI TOOL / 01">
+            <div class="tool-folder-copy">
+              <div class="tool-status-row">
+                <span class="tool-platform">微信小程序</span>
+                <span class="tool-status"><i class="tool-status-dot" aria-hidden="true"></i>体验版已上线</span>
+              </div>
+              <h4>MyFitness<br>训练饮食记录</h4>
+              <p>因为市面健身工具太零散，干脆自己做一个：把训练、动作进步、热量收支与体测串进同一条闭环，压低健身房里的录入成本。</p>
+              <div class="tool-tags">
+                <span>自用需求驱动</span>
+                <span>4 模块闭环</span>
+                <span>一键复训</span>
+              </div>
+              <a class="soft-link" href="projects/myfitness.html">查看设计与界面 <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="tool-mini-phone" aria-hidden="true">
+              <div class="mini-phone-bar"><span>9:41</span><span class="mini-phone-pill"></span></div>
+              <div class="mini-myfitness-hero">
+                <div class="mini-myfitness-top"><span>本周训练</span><span class="mini-myfitness-pill">＋ 记运动</span></div>
+                <div class="mini-myfitness-num">3<span>/ 4 次</span></div>
+                <div class="mini-myfitness-track"><i></i></div>
+                <div class="mini-week-dots">
+                  <span class="is-on">一</span><span>二</span><span class="is-on">三</span><span>四</span><span class="is-on">五</span><span>六</span><span>日</span>
+                </div>
+              </div>
+              <div class="mini-myfitness-cards">
+                <div class="mini-stat-box"><small>今日摄入</small><strong>1,640</strong></div>
+                <div class="mini-stat-box"><small>最新体重</small><strong>68.4 kg</strong></div>
+              </div>
+              <div class="mini-tab-row">
+                <span class="is-active">训练</span><span>饮食</span><span>体测</span><span>我的</span>
+              </div>
+            </div>
+          </article>
+          <article class="tool-folder tool-loomish" data-tool-tab="MINI TOOL / 02">
+            <div class="tool-folder-copy">
+              <div class="tool-status-row">
+                <span class="tool-platform">微信小程序</span>
+                <span class="tool-status"><i class="tool-status-dot" aria-hidden="true"></i>体验版已上线</span>
+              </div>
+              <h4>Loomish 织愿<br>共享心愿单</h4>
+              <p>围绕「表达心愿」与「好友送礼防买重」做的共享心愿单：用翻页叠卡保留仪式感与防剧透遮罩，并支持按分类拆分独立共享链接。</p>
+              <div class="tool-tags">
+                <span>共享心愿单</span>
+                <span>认领防剧透</span>
+                <span>独立分享链接</span>
+              </div>
+              <a class="soft-link" href="projects/loomish.html">查看设计与界面 <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="tool-mini-phone" aria-hidden="true">
+              <div class="mini-phone-bar"><span>9:41</span><span class="mini-phone-pill"></span></div>
+              <div class="mini-loomish-stage">
+                <div class="mini-loomish-head"><span>我的心愿单</span><span class="mini-loomish-badge">共享</span></div>
+                <div class="mini-loomish-stack">
+                  <div class="mini-loomish-back"></div>
+                  <div class="mini-loomish-front">
+                    <div class="mini-loomish-art">
+                      <span class="mini-loomish-pill">最想要</span>
+                      <span class="mini-loomish-claim">已认领</span>
+                    </div>
+                    <div class="mini-loomish-title">机械键盘 · 茶轴</div>
+                    <div class="mini-loomish-sub"><span>数码</span><span>¥ 499</span></div>
+                  </div>
+                </div>
+                <div class="mini-loomish-bento">
+                  <div><small>待认领</small><strong>04</strong></div>
+                  <div><small>已认领</small><strong>02</strong></div>
+                  <div><small>已实现</small><strong>01</strong></div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
     </div>
     <div id="question-collections" data-home-panel="questions">
       <div class="question-grid">
         <a class="question-card" href="projects/rights-management.html#project/map"><small>结构 · 系统边界</small><h3>变化的业务，<br>如何被系统承接？</h3><p>从供给来源、内部规格到对外权益，沿着对象之间的关系阅读。</p><span>权益项目 / 进入关系图 ↗</span></a>
         <a class="question-card" href="projects/rights-management.html#project/manual"><small>决策 · 人工与自动化</small><h3>哪些判断，<br>还需要人来完成？</h3><p>看一次真实的供给选择，以及尚未解释清楚的决策边界。</p><span>权益项目 / 进入判断记录 ↗</span></a>
         <a class="question-card" href="projects/rights-management.html#project/complexity"><small>思考 · 产品的使用成本</small><h3>系统清晰了，<br>使用也更简单了吗？</h3><p>回到日常配置与理解成本，检验分层和抽象的另一面。</p><span>权益项目 / 进入开放思考 ↗</span></a>
-      </div><p class="questions-caption">从权益项目开始积累，让一个问题连接多份材料。</p>
+      </div><p class="questions-caption">从权益项目开始积累，让一个问题连接多份材料；企业官网与两个独立小工具请在上方「按项目浏览」中查看。</p>
     </div>
   </section>
-  <nav class="home-index" aria-label="继续了解我"><span>项目之外</span><a href="#path">我的路径 ↓</a><a href="#method">工作方法 ↓</a><a href="#ai-practice">AI 实践 ↓</a></nav>
+  <nav class="home-index" aria-label="继续了解我"><span>项目之外 &nbsp;·&nbsp; <em class="home-index-motto">Order in systems, care in making.</em></span><a href="#path">我的路径 ↓</a><a href="#method">工作方法 ↓</a><a href="#ai-practice">AI 实践 ↓</a></nav>
   <section class="home-chapter home-path" id="path" aria-labelledby="path-title">
     <div class="chapter-intro"><p class="eyebrow">01 / BACKGROUND</p><h2 id="path-title">从城乡规划，<br>到产品实践。</h2><p class="path-origin">学习与工作的几个转折，构成了今天的我。</p><p>我曾经在清华学习城乡规划与工程教育，工作从数字化运营走向平台产品。这里记录着几段不同的学习与实践。</p><a class="under-link" href="about.html#experience">展开工作经历 ↗</a></div>
     <ol class="path-stops">
@@ -84,7 +209,7 @@
     <div class="chapter-intro"><p class="eyebrow">03 / LEARNING BY MAKING</p><h2 id="ai-title">把 AI 放进<br>具体的实践里。</h2><p>从材料整理、想法推敲到页面与原型，我在探索 AI 怎样参与产品工作。这个网站本身，就是一次持续修改的实践。</p><a class="soft-link" href="lab/index.html">走进设计实验室 <span aria-hidden="true">↗</span></a></div>
     <div class="ai-notes"><article><span>INPUT / 材料</span><h3>先整理问题，再生成答案。</h3><p>把项目文档和零散记录组织成结构，区分事实、判断与待验证的问题。</p></article><article><span>MAKE / 原型</span><h3>让想法变得可以操作。</h3><p>用对话推进页面和交互，在具体原型里讨论信息层级、业务流程与使用体验。</p></article><article><span>REFINE / 复用</span><h3>把修改过程，积累成方法。</h3><p>通过实际反馈迭代内容与设计，将可复用的工作步骤整理为 skill，继续用于下一次实践。</p></article><a class="under-link" href="lab/spatial-system.html">看看这版首页的空间网络探索 ↗</a></div>
   </section>
-  <section class="quiet-note" aria-labelledby="note-title"><div><p class="eyebrow">LET’S TALK</p><h2 id="note-title">项目会结束，<br>问题还会继续。</h2></div><div><p>如果你也在思考复杂业务、产品体验，或者 AI 怎样进入真实工作，欢迎交流。这里的材料与方法，也会随着新的实践继续生长。</p><a class="under-link" href="mailto:Jackiehou2016@outlook.com">给我写信 ↗</a></div></section>
+  <section class="quiet-note" aria-labelledby="note-title"><div><p class="eyebrow">LET’S TALK</p><h2 id="note-title">项目会结束，<br>问题还会继续。</h2><p class="quiet-motto">Order in systems, care in making.</p></div><div><p>如果你也在思考复杂业务、产品体验，或者 AI 怎样进入真实工作，欢迎交流。这里的材料与方法，也会随着新的实践继续生长。</p><a class="under-link" href="mailto:Jackiehou2016@outlook.com">给我写信 ↗</a></div></section>
 </main>
-<footer class="collection-footer"><span>J·H &nbsp; / &nbsp; Jackie Hou</span><span>工作、关系，与持续生长的思考。</span><a href="#main-content">回到顶部 ↑</a></footer>
+<footer class="collection-footer"><span>J·H &nbsp; / &nbsp; Jackie Hou</span><span>Order in systems, care in making. · 工作、关系，与持续生长的思考。</span><a href="#main-content">回到顶部 ↑</a></footer>
 </body></html>

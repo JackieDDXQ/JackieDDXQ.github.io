@@ -49,6 +49,7 @@
     ['collaboration', 'practice'], ['modeling', 'questions']
   ];
   const identity = atlas.querySelector('.atlas-identity');
+  const epigraph = atlas.querySelector('.atlas-epigraph');
   const mapCenter = atlas.querySelector('.atlas-intro');
   const svg = atlas.querySelector('.atlas-lines');
   const detail = atlas.querySelector('.atlas-detail');
@@ -295,7 +296,7 @@
   finePointer.addEventListener('change', updateMotion);
   window.addEventListener('resize', () => scheduleDraw());
   const resizeObserver = new ResizeObserver(() => scheduleDraw());
-  [atlas, identity, mapCenter, detail, ...controls].forEach(node => resizeObserver.observe(node));
+  [atlas, identity, epigraph, mapCenter, detail, ...controls].filter(Boolean).forEach(node => resizeObserver.observe(node));
   function suspend() {
     cancelAnimations();
     if (frame) cancelAnimationFrame(frame);
@@ -311,16 +312,23 @@
   });
   hint.textContent = '选择一个主题，沿着关联走进具体材料。';
   updateMotion();
-  document.fonts.ready.then(() => {
+  function playEntrance(force = false) {
     draw();
-    if (!canMove() || interacted || !isVisible()) return;
+    if (!canMove() || (!force && interacted) || !isVisible()) return;
+    cancelAnimations();
     const center = mapCenter.getBoundingClientRect();
     [mapCenter].forEach((node, index) => animate(node, [
       {opacity: 0, translate: '0 14px'}, {opacity: 1, translate: '0 0'}
     ], {duration: 750, delay: index * 65, fill: 'backwards', easing: 'cubic-bezier(.22,1,.36,1)'}));
+    const identityBaseDelay = mobile.matches ? 160 : 650;
+    const identityDuration = mobile.matches ? 550 : 850;
+    const identityStep = mobile.matches ? 55 : 85;
     [...identity.children].forEach((node, index) => animate(node, [
       {opacity: 0, translate: '12px 16px'}, {opacity: 1, translate: '0 0'}
-    ], {duration: 850, delay: 650 + index * 85, fill: 'backwards', easing: 'cubic-bezier(.22,1,.36,1)'}));
+    ], {duration: identityDuration, delay: identityBaseDelay + index * identityStep, fill: 'backwards', easing: 'cubic-bezier(.22,1,.36,1)'}));
+    if (epigraph) animate(epigraph, [
+      {opacity: 0, translate: '-10px 14px'}, {opacity: 1, translate: '0 0'}
+    ], {duration: identityDuration, delay: identityBaseDelay + 90, fill: 'backwards', easing: 'cubic-bezier(.22,1,.36,1)'});
     surfaces.forEach(({surface}, index) => {
       const rect = surface.getBoundingClientRect();
       const dx = mobile.matches ? 0 : (center.left + center.width / 2 - rect.left - rect.width / 2) * .42;
@@ -335,5 +343,22 @@
       {strokeDasharray: '1', strokeDashoffset: 0, opacity: from === 'center' ? .55 : .24}
     ], {duration: 900, delay: 320 + index * 35, fill: 'backwards', easing: 'cubic-bezier(.22,1,.36,1)'}));
     scheduleDraw(1550);
+  }
+  document.fonts.ready.then(() => {
+    draw();
+    if (!document.documentElement.classList.contains('is-prelude-active')) {
+      playEntrance(false);
+    }
+  });
+  window.addEventListener('portfolio:prelude-start', () => {
+    if (selected) select(null);
+    cancelAnimations();
+  });
+  window.addEventListener('portfolio:prelude-unfold', event => {
+    if (event.detail?.immediate) {
+      draw();
+      return;
+    }
+    document.fonts.ready.then(() => playEntrance(!!event.detail?.replay));
   });
 })();

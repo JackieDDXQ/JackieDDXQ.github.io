@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>扫码充电 · 和包出行充电（Figma 复刻预览）</title>
+  <meta name="description" content="金科-特来电项目植入 App 端「扫码充电 · 沿湖大道充电站」Figma 设计稿前端复刻预览。">
+  <meta name="theme-color" content="#1e2228">
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./preview.css">
+  <link rel="stylesheet" href="./scan-charge.css">
+</head>
+<body>
+  <header class="preview-toolbar" aria-label="单页预览导航">
+    <div class="preview-toolbar-left">
+      <a class="preview-back" href="./index.html#scan-charge">← 返回演示台</a>
+      <span class="preview-badge">主流程 3/7 · 扫码充电</span>
+    </div>
+    <div class="preview-toolbar-right">
+      <div class="preview-step-links">
+        <a class="preview-step-link" href="./order-starting.html">扫码 → 启动中</a>
+        <a class="preview-step-link" href="./order-confirming.html">结果未知 → 确认中</a>
+        <a class="preview-step-link" href="./order-failed.html">失败 → 启动失败</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="preview-stage">
+    <div class="phone-frame phone-frame--dark" role="region" aria-label="扫码充电页面预览">
+      <article class="sc-screen">
+        <!-- Camera preview background -->
+        <div class="sc-camera-bg" aria-hidden="true">
+          <img src="./assets/scan/a59dbef0691c06d1.png" alt="">
+        </div>
+        <div class="sc-dimmer" aria-hidden="true"></div>
+
+        <!-- Status bar + Nav -->
+        <header class="sc-header">
+          <div class="sc-statusbar" aria-hidden="true">
+            <p class="sc-status-time">9:41</p>
+            <img class="sc-status-cellular" src="./assets/scan/35fac24ea6aa036a.svg" width="17" height="11" alt="">
+            <img class="sc-status-wifi" src="./assets/scan/4f31b65bc0a225c2.svg" width="16" height="11" alt="">
+            <div class="sc-status-battery">
+              <div class="sc-battery-border"></div>
+              <img class="sc-battery-cap" src="./assets/scan/a9bdc15081ddce21.svg" width="2" height="4" alt="">
+              <div class="sc-battery-fill"></div>
+            </div>
+          </div>
+          <div class="sc-navbar">
+            <a class="sc-close-btn" href="./station-detail.html" data-flow-back aria-label="关闭扫码并返回上一页">
+              <img src="./assets/scan/f94db0580ed9785d.svg" width="24" height="24" alt="">
+            </a>
+            <h1 class="sc-nav-title">扫码充电</h1>
+          </div>
+        </header>
+
+        <!-- Instructions -->
+        <section class="sc-instructions" aria-label="扫码指引">
+          <p class="sc-station-label">沿湖大道充电站</p>
+          <p class="sc-main-prompt">扫描充电枪二维码</p>
+          <p class="sc-sub-prompt">插好充电枪后，将二维码对准框内</p>
+        </section>
+
+        <!-- QR Viewfinder (clickable to simulate successful scan) -->
+        <a class="sc-viewfinder" href="./order-starting.html" aria-label="点击模拟扫码支付完成进入启动中">
+          <span class="sc-corner sc-corner--h sc-tl-h"></span>
+          <span class="sc-corner sc-corner--v sc-tl-v"></span>
+          <span class="sc-corner sc-corner--h sc-tr-h"></span>
+          <span class="sc-corner sc-corner--v sc-tr-v"></span>
+          <span class="sc-corner sc-corner--h sc-bl-h"></span>
+          <span class="sc-corner sc-corner--v sc-bl-v"></span>
+          <span class="sc-corner sc-corner--h sc-br-h"></span>
+          <span class="sc-corner sc-corner--v sc-br-v"></span>
+          <img class="sc-scan-line" src="./assets/scan/0d8ae1c6f398eee2.png" width="275" height="2" alt="">
+        </a>
+
+        <a class="sc-demo-pill" href="./order-starting.html">点击取景框模拟扫码 → 启动中</a>
+
+        <!-- Alternatives -->
+        <div class="sc-actions">
+          <button type="button" class="sc-action-btn" id="open-code-modal">
+            <span class="sc-action-circle">
+              <img src="./assets/scan/330767a6270be6b5.svg" width="28" height="28" alt="" aria-hidden="true">
+            </span>
+            <span>输入编码</span>
+          </button>
+          <button type="button" class="sc-action-btn" data-toast="预览模式：打开相册识别充电枪二维码">
+            <span class="sc-action-circle">
+              <img src="./assets/scan/337ee5ed78ca6f99.svg" width="28" height="28" alt="" aria-hidden="true">
+            </span>
+            <span>选择照片</span>
+          </button>
+        </div>
+
+        <div class="sc-home-indicator" aria-hidden="true">
+          <span class="sc-home-pill"></span>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- Manual charger code modal -->
+  <div class="app-modal-backdrop" id="code-modal" role="dialog" aria-modal="true" aria-labelledby="code-modal-title" hidden>
+    <div class="app-sheet">
+      <div class="app-sheet-header">
+        <h2 class="app-sheet-title" id="code-modal-title">输入充电枪编码</h2>
+        <button type="button" class="app-sheet-close" id="close-code-modal" aria-label="关闭弹窗">×</button>
+      </div>
+      <form class="app-sheet-body" id="code-form">
+        <label for="charger-code">请输入枪体二维码下方的终端编号（示例：101）</label>
+        <input class="sc-code-input" id="charger-code" type="text" placeholder="例如：101" value="101">
+        <button type="submit" class="app-sheet-cta">确认并进入启动中 →</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="app-toast" id="app-toast" role="status" aria-live="polite"></div>
+
+  <script src="./flow-nav.js"></script>
+  <script>
+    (function () {
+      const toast = document.getElementById('app-toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2200);
+      }
+
+      document.addEventListener('click', (e) => {
+        const el = e.target.closest('[data-toast]');
+        if (el) showToast(el.getAttribute('data-toast'));
+      });
+
+      const modal = document.getElementById('code-modal');
+      const openBtn = document.getElementById('open-code-modal');
+      const closeBtn = document.getElementById('close-code-modal');
+      const form = document.getElementById('code-form');
+      const input = document.getElementById('charger-code');
+
+      function openModal() {
+        modal.hidden = false;
+        requestAnimationFrame(() => modal.classList.add('is-open'));
+        input.focus();
+      }
+      function closeModal() {
+        modal.classList.remove('is-open');
+        setTimeout(() => { modal.hidden = true; openBtn.focus(); }, 220);
+      }
+
+      openBtn.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (window.ChuxingFlowNav) window.ChuxingFlowNav.go('./order-starting.html');
+        else location.href = './order-starting.html';
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -31,6 +31,10 @@ items.push(...[{"id":"packaging","title":"同一份资源，怎样成为不同�
 Object.assign(previews,{"packaging":{"category":"decision","lead":"资源可以复用，权益的包装和领取规则分别定义。","foot":"依据现有案例整理"},"policy":{"category":"structure","lines":[["时间限制","限定可办理窗口"],["数量限制","控制适用范围的额度"],["用户限制","次数与黑名单条件"]]},"roles":{"category":"structure","lines":[["供应商","供给与履约"],["运营商 / 渠道","套餐合作与办理"],["用户","领取与到账结果"]]},"choices":{"category":"practice","lead":"按领取方式组织用户触点","lines":[["01","自动下发"],["02","主动领取"],["03","选择权益"]],"foot":"根据案例中的领取方式整理"},"guide":{"category":"practice","lead":"从产品定义到团队使用","lines":[["01","新品上架步骤"],["02","关键编码规范"],["03","业务操作指南"]],"foot":"案例已提及，原始交付材料待补充"},"complexity":{"category":"reflection","lead":"一次普通调整，还需要找到最懂系统的那个人吗？","foot":"共创思考 · 尚未验证"}});
 Object.assign(contentTags,{"packaging":{"business":["权益配置"],"topic":["资源与包装"],"method":["分层设计"],"actors":["运营"],"status":["方案整理"],"format":["设计说明"]},"policy":{"business":["渠道办理"],"topic":["规则边界"],"method":["约束建模"],"actors":["运营商","渠道","运营"],"status":["规则示意"],"format":["规则示意"]},"roles":{"business":["全链路"],"topic":["协作边界"],"method":["角色分析"],"actors":["供应商","运营商","渠道","用户"],"status":["关系示意"],"format":["角色关系"]},"choices":{"business":["用户领取"],"topic":["选择与反馈"],"method":["场景设计"],"actors":["用户"],"status":["场景示意"],"format":["场景对照"]},"guide":{"business":["运营交付"],"topic":["知识传递"],"method":["流程标准化"],"actors":["运营","研发"],"status":["原件待补充"],"format":["交付线索"]},"complexity":{"business":["运营交付"],"topic":["复杂度与可用性"],"method":["任务成本分析"],"actors":["运营"],"status":["思考提案"],"format":["开放札记"]}});
 for(const [id,links] of Object.entries({map:['packaging','roles'],rules:['policy','choices'],journey:['choices'],supply:['packaging'],manual:['complexity'],thought:['complexity']})){const item=items.find(i=>i.id===id);item.related=[...new Set([...item.related,...links])];}
+items.push({"id":"dashboard","title":"跨三系统指标，怎样收拢到一张看板？","type":"探索原型","caption":"推广、结算与核销对账，四级配置链路排障与 AI 异常归因探索。","sets":["project"],"source":"来源：跨系统数据运营中心探索原型（名称与数值已脱敏为模拟数据）。","body":"<p>灵霄记录推广与办理，万象承接库存、配置与结算，云仓维护供给与核销。若只在单系统里各自看数，跨后台对账与异常定位仍要靠人工拼接。</p><h3>跨系统口径与留存下钻</h3><p>看板把规模、成本、效率收拢进同一指标口径与资金关联条，并加入每日新订留存与 M0–M12 月度队列矩阵，帮助把近期退订变化追回具体产品与渠道。</p><h3>四级链路排障与 AI 分阶段设想</h3><p>链路管理页将「权益配置 → 库存池 → 商品规格 → 供应商主备优先级」铺开在同一行展开视图里定位断链；AI 助手页按「运营简报 → 现象/根因/建议闭环 → NL2SQL 查询规划」分阶段验证交互设想，属于能力拓展探索，不等同于已上线成效。</p>","related":["map","guide","complexity"]});
+Object.assign(previews,{"dashboard":{"category":"decision","lead":"把灵霄推广、万象结算与云仓核销放进同一口径，并沿四级配置链路定位异常。","foot":"跨系统探索原型 · 脱敏模拟数据"}});
+Object.assign(contentTags,{"dashboard":{"business":["数据运营"],"topic":["跨系统对账与链路诊断"],"method":["指标统一与AI探索"],"actors":["运营","商务"],"status":["脱敏原型"],"format":["交互看板"]}});
+for(const [id,links] of Object.entries({map:['dashboard'],guide:['dashboard'],complexity:['dashboard']})){const item=items.find(i=>i.id===id);item.related=[...new Set([...item.related,...links])];}
 function cardTags(i){const tags=contentTags[i.id];return ['business','topic','status'].map(d=>tags[d].map(t=>'<span class="facet-tag" title="'+tagDimensions[d]+'：'+t+'"><small>'+tagDimensions[d]+'</small>'+t+'</span>').join('')).join('');}
 function detailTags(i){return Object.entries(tagDimensions).map(([d,label])=>contentTags[i.id][d].length?'<div class="tag-dimension"><small>'+label+'</small><div>'+contentTags[i.id][d].map(t=>'<span class="topic-chip">'+t+'</span>').join('')+'</div></div>':'').join('');}
 function preview(i){const p=previews[i.id],c=categories[p.category];let inner='';if(p.category==='structure')inner=`<div class="preview-table">${p.lines.map(([a,b])=>`<div><span>${a}</span><strong>${b}</strong></div>`).join('')}</div>`;if(p.category==='practice')inner=`<strong class="practice-title">${p.lead}</strong><div class="practice-steps">${p.lines.map(([a,b])=>`<div><small>${a}</small><span>${b}</span></div>`).join('')}</div><small class="preview-foot">${p.foot}</small>`;if(p.category==='decision'||p.category==='reflection')inner=`<p class="preview-statement">${p.lead}</p><small class="preview-foot">${p.foot}</small>`;return `<div class="surface uniform ${p.category}"><div class="preview-label"><span class="category-tag">${c.name}</span>${cardTags(i)}</div>${inner}</div>`;}
@@ -42,6 +46,7 @@ items.find(item=>item.id==="map").body += "<p class=\"reader-evidence\"><a href=
 items.find(item=>item.id==="supply").body += "<p class=\"reader-evidence\"><a href=\"./prototypes/rights-management/depot/dist/index.html\" target=\"_blank\" rel=\"noopener\">查看云仓供给原型 ↗</a></p>";
 items.find(item=>item.id==="packaging").body += "<p class=\"reader-evidence\"><a href=\"./prototypes/rights-management/omni/dist/index.html\" target=\"_blank\" rel=\"noopener\">查看万象权益原型 ↗</a></p>";
 items.find(item=>item.id==="policy").body += "<p class=\"reader-evidence\"><a href=\"./prototypes/rights-management/cel/frontend/dist/index.html\" target=\"_blank\" rel=\"noopener\">查看灵霄策略原型 ↗</a></p>";
+items.find(item=>item.id==="dashboard").body += "<p class=\"reader-evidence\"><a href=\"./prototypes/rights-management/dashboard/index.html\" target=\"_blank\" rel=\"noopener\">查看跨系统数据运营中心原型（脱敏演示） ↗</a> · <a href=\"./prototypes/rights-management/dashboard/index.html#ai\" target=\"_blank\" rel=\"noopener\">直达 AI 探索页 ↗</a></p>";
 // A case detail adds evidence and context instead of repeating its cover.
 visuals.supply='';
 items.find(item=>item.id==='supply').body=`
@@ -153,14 +158,14 @@ const folderViews={
  delivery:{label:'跟随一张权益',note:'从用户所见，回到供给，再走向交付。',groups:[
   ['用户看见什么','先理解领取体验与用户行动。',['journey','choices','rules']],
   ['权益从哪里来','追溯供给来源、包装与经营选择。',['supply','map','packaging','manual','thought']],
-  ['怎样到达用户','把规则、参与方与日常操作接起来。',['policy','roles','guide','complexity']]]},
+  ['怎样到达用户','把规则、参与方与日常运营排障接起来。',['policy','roles','guide','complexity','dashboard']]]},
  change:{label:'理解业务差异',note:'从变化的条件，到稳定的对象，再到设计的边界。',groups:[
   ['供给的变化','价格、补货与账期，影响实际选择。',['supply','manual']],
-  ['稳定的业务表达','用对象、规则与状态承接变化。',['map','packaging','policy','rules']],
+  ['稳定的业务表达','用对象、规则、口径与状态承接变化。',['map','packaging','policy','rules','dashboard']],
   ['系统与人的边界','回到使用者，检验抽象的成本。',['thought','complexity','roles','guide','journey','choices']]]},
  team:{label:'走进团队工作',note:'从共同理解，到操作执行，再回到反思。',groups:[
   ['建立共同理解','参与方需要对齐对象和边界。',['roles','map','packaging']],
-  ['让方案可以执行','将业务判断带入配置、流程和交付。',['guide','policy','manual','supply']],
+  ['让方案可以执行','将业务判断带入配置、流程、指标监控与交付。',['guide','dashboard','policy','manual','supply']],
   ['回到真实使用','从用户行动和操作成本继续追问。',['journey','choices','rules','complexity','thought']]]}
 };
 let folderView='delivery',folderSwitch=0;

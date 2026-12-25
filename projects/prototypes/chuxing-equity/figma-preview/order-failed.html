@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>订单详情 · 启动失败（Figma 复刻预览）</title>
+  <meta name="description" content="金科-特来电项目植入 App 端「订单详情-启动失败」Figma 设计稿前端复刻预览。">
+  <meta name="theme-color" content="#e6f2ff">
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./preview.css">
+  <link rel="stylesheet" href="./order.css">
+</head>
+<body>
+  <header class="preview-toolbar" aria-label="单页预览导航">
+    <div class="preview-toolbar-left">
+      <a class="preview-back" href="./index.html#order-failed">← 返回演示台</a>
+      <span class="preview-badge">分支场景 · 启动失败</span>
+    </div>
+    <div class="preview-toolbar-right">
+      <div class="preview-step-links">
+        <a class="preview-step-link" href="./order-starting.html">重试 → 启动中</a>
+        <a class="preview-step-link" href="./refund-detail.html?reason=cancel">取消 → 全额退款</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="preview-stage">
+    <div class="phone-frame" role="region" aria-label="启动失败订单详情预览">
+      <article class="ord-screen ord-screen--fixed-h">
+        <div class="ord-top-bg" aria-hidden="true">
+          <img src="./assets/station/c0d72ea379194346.svg" width="375" height="586" alt="">
+        </div>
+
+        <header class="ord-header">
+          <div class="ord-statusbar" aria-hidden="true">
+            <p class="ord-status-time">9:41</p>
+            <img class="ord-status-cellular" src="./assets/station/3e53a42667b03793.svg" width="17" height="11" alt="">
+            <img class="ord-status-wifi" src="./assets/station/142384550c89e2f1.svg" width="16" height="11" alt="">
+            <div class="ord-status-battery">
+              <div class="ord-battery-border"></div>
+              <img class="ord-battery-cap" src="./assets/station/df91f70f7db22ffd.svg" width="2" height="4" alt="">
+              <div class="ord-battery-fill"></div>
+            </div>
+          </div>
+          <div class="ord-navbar">
+            <a class="ord-nav-back" href="./station-list.html" data-flow-back aria-label="返回上一页">
+              <img src="./assets/list/0efe84779726375d.svg" width="24" height="24" alt="">
+            </a>
+          </div>
+        </header>
+
+        <div class="ord-stack ord-stack--has-bar">
+          <!-- Hero status -->
+          <div class="ord-hero-status">
+            <div class="ord-circle-badge ord-circle-badge--orange" aria-hidden="true">
+              <img src="./assets/order/118923fe292980ee.svg" width="16" height="16" alt="">
+            </div>
+            <h1 class="ord-status-title">启动失败</h1>
+            <p class="ord-status-sub">枪口通讯异常，请重试原枪或换枪</p>
+          </div>
+
+          <!-- Fee card -->
+          <section class="ord-card ord-card--tight" aria-labelledby="fail-fee-title">
+            <div class="ord-card-head">
+              <h2 class="ord-card-title" id="fail-fee-title">费用信息</h2>
+              <span class="ord-tag-blue">预付费</span>
+            </div>
+            <div class="ord-row">
+              <span class="ord-row-key">预付费</span>
+              <span class="ord-row-val ord-row-val--num">¥100.00</span>
+            </div>
+          </section>
+
+          <!-- Order info card -->
+          <section class="ord-card ord-card--tight" aria-labelledby="fail-ord-title">
+            <h2 class="ord-card-title" id="fail-ord-title">订单信息</h2>
+            <div class="ord-rows">
+              <div class="ord-row">
+                <span class="ord-row-key">订单编号</span>
+                <span class="ord-row-val">
+                  <span>ORDER0101</span>
+                  <span class="ord-vsep" aria-hidden="true"></span>
+                  <button type="button" class="ord-copy-btn" data-copy="ORDER0101">复制</button>
+                </span>
+              </div>
+              <div class="ord-row">
+                <span class="ord-row-key">支付时间</span>
+                <span class="ord-row-val">2026.03.09 21:29:32</span>
+              </div>
+              <div class="ord-row">
+                <span class="ord-row-key">充电站</span>
+                <a class="ord-link-row" href="./station-detail.html">
+                  <span>沿湖大道充电站</span>
+                  <img src="./assets/station/182b4b68de7d8201.svg" width="6" height="12" alt="" aria-hidden="true">
+                </a>
+              </div>
+              <div class="ord-row">
+                <span class="ord-row-key">充电终端</span>
+                <a class="ord-link-row" href="./station-terminals.html">
+                  <span>101号直流</span>
+                  <img src="./assets/station/182b4b68de7d8201.svg" width="6" height="12" alt="" aria-hidden="true">
+                </a>
+              </div>
+              <div class="ord-row">
+                <span class="ord-row-key">开票单位</span>
+                <span class="ord-row-val">北京觉观科技有限公司</span>
+              </div>
+              <div class="ord-row">
+                <span class="ord-row-key">开票及客服电话</span>
+                <a class="ord-phone-link" href="tel:400300001">
+                  <span>400-300-001</span>
+                  <img src="./assets/order/91fa70cddead6bb6.svg" width="16" height="16" alt="" aria-hidden="true">
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <footer class="ord-bottom-bar">
+          <div class="ord-dual-bar">
+            <button type="button" class="ord-btn-cancel" id="open-cancel-modal">取消订单</button>
+            <a class="ord-btn-retry" href="./order-starting.html">重试原枪</a>
+          </div>
+          <div class="ord-home-indicator" aria-hidden="true">
+            <span class="ord-home-pill"></span>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <!-- Cancel confirmation sheet -->
+  <div class="app-modal-backdrop" id="cancel-modal" role="dialog" aria-modal="true" aria-labelledby="cancel-modal-title" hidden>
+    <div class="app-sheet">
+      <div class="app-sheet-header">
+        <h2 class="app-sheet-title" id="cancel-modal-title">取消订单并全额退款？</h2>
+        <button type="button" class="app-sheet-close" id="close-cancel-modal" aria-label="关闭弹窗">×</button>
+      </div>
+      <div class="app-sheet-body">
+        <p style="margin:0;">本次充电未成功启动，取消后预付款 <strong>¥100.00</strong> 将在原订单内全额原路退回和包账户。</p>
+        <div class="ord-sheet-actions">
+          <button type="button" class="ord-btn-secondary" id="keep-order">暂不取消</button>
+          <a class="ord-btn-primary" href="./refund-detail.html?reason=cancel">确认取消并退款</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-toast" id="app-toast" role="status" aria-live="polite"></div>
+
+  <script src="./flow-nav.js"></script>
+  <script>
+    (function () {
+      const toast = document.getElementById('app-toast');
+      let t = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('is-visible');
+        clearTimeout(t);
+        t = setTimeout(() => toast.classList.remove('is-visible'), 2000);
+      }
+
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.copy;
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(val).catch(() => {});
+          showToast(`已复制订单编号：${val}`);
+        });
+      });
+
+      const modal = document.getElementById('cancel-modal');
+      const openBtn = document.getElementById('open-cancel-modal');
+      const closeBtn = document.getElementById('close-cancel-modal');
+      const keepBtn = document.getElementById('keep-order');
+      function open() { modal.hidden = false; requestAnimationFrame(() => modal.classList.add('is-open')); keepBtn.focus(); }
+      function close() { modal.classList.remove('is-open'); setTimeout(() => { modal.hidden = true; openBtn.focus(); }, 220); }
+      openBtn.addEventListener('click', open);
+      closeBtn.addEventListener('click', close);
+      keepBtn.addEventListener('click', close);
+      modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) close(); });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>订单详情 · 已完成（Figma 复刻预览）</title>
+  <meta name="description" content="金科-特来电项目植入 App 端「订单详情-已完成」Figma 设计稿前端复刻预览。">
+  <meta name="theme-color" content="#e6f2ff">
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./preview.css">
+  <link rel="stylesheet" href="./order.css">
+</head>
+<body>
+  <header class="preview-toolbar" aria-label="单页预览导航">
+    <div class="preview-toolbar-left">
+      <a class="preview-back" href="./index.html#order-completed">← 返回演示台</a>
+      <span class="preview-badge">主流程 7/7 · 已完成</span>
+    </div>
+    <div class="preview-toolbar-right">
+      <div class="preview-step-links">
+        <a class="preview-step-link" href="./refund-detail.html?reason=diff">查看退款</a>
+        <a class="preview-step-link" href="./overtime-fee.html">超时占位费</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="preview-stage">
+    <div class="phone-frame" role="region" aria-label="已完成订单详情预览">
+      <article class="ord-screen ord-screen--completed">
+        <div class="ord-top-bg" aria-hidden="true">
+          <img src="./assets/station/c0d72ea379194346.svg" width="375" height="586" alt="">
+        </div>
+
+        <header class="ord-header">
+          <div class="ord-statusbar" aria-hidden="true">
+            <p class="ord-status-time">9:41</p>
+            <img class="ord-status-cellular" src="./assets/station/3e53a42667b03793.svg" width="17" height="11" alt="">
+            <img class="ord-status-wifi" src="./assets/station/142384550c89e2f1.svg" width="16" height="11" alt="">
+            <div class="ord-status-battery">
+              <div class="ord-battery-border"></div>
+              <img class="ord-battery-cap" src="./assets/station/df91f70f7db22ffd.svg" width="2" height="4" alt="">
+              <div class="ord-battery-fill"></div>
+            </div>
+          </div>
+          <div class="ord-navbar">
+            <a class="ord-nav-back" href="./station-list.html" data-flow-back aria-label="返回上一页">
+              <img src="./assets/list/0efe84779726375d.svg" width="24" height="24" alt="">
+            </a>
+          </div>
+        </header>
+
+        <div class="ord-stack">
+          <!-- Hero status -->
+          <div class="ord-hero-status">
+            <img class="ord-status-badge" src="./assets/order/adaf01465b1c2773.svg" width="48" height="48" alt="已完成图标">
+            <h1 class="ord-status-title">已完成</h1>
+          </div>
+
+          <!-- Charging info card -->
+          <section class="ord-card" aria-labelledby="done-chg-title">
+            <h2 class="ord-card-title" id="done-chg-title">充电信息</h2>
+            <div class="ord-timeline">
+              <div class="ord-tl-col ord-tl-col--start">
+                <span class="ord-tl-pill ord-tl-pill--blue">开始</span>
+                <div>
+                  <p class="ord-tl-date">08月23日</p>
+                  <p class="ord-tl-time">10:00:00</p>
+                </div>
+              </div>
+
+              <div class="ord-tl-mid">
+                <span class="ord-tl-label ord-tl-label--dark">主动终止</span>
+                <div class="ord-tl-line-row" aria-hidden="true">
+                  <span class="ord-tl-dot ord-tl-dot--blue"></span>
+                  <img class="ord-tl-dash" src="./assets/order/be35945b595aab83.svg" alt="">
+                  <span class="ord-tl-dot ord-tl-dot--orange"></span>
+                </div>
+                <span class="ord-tl-duration ord-tl-duration--dark">00时32分</span>
+              </div>
+
+              <div class="ord-tl-col ord-tl-col--end">
+                <span class="ord-tl-pill ord-tl-pill--orange">结束</span>
+                <div>
+                  <p class="ord-tl-date">08月23日</p>
+                  <p class="ord-tl-time">10:32:00</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ord-row">
+              <span class="ord-row-key">充电度数</span>
+              <span class="ord-row-val ord-row-val--num">28.10<span class="ord-row-val--unit">度</span></span>
+            </div>
+          </section>
+
+          <!-- Fee info card -->
+          <section class="ord-card" aria-labelledby="done-fee-title">
+            <div class="ord-card-head">
+              <h2 class="ord-card-title" id="done-fee-title">费用信息</h2>
+              <span class="ord-tag-blue">预付费</span>
+            </div>
+            <div class="ord-rows">
+              <div class="ord-row">
+                <span class="ord-row-key">预付费</span>
+                <span class="ord-row-val ord-row-val--num">¥100.00</span>
+              </div>
+              <div class="ord-row">
+                <span class="ord-row-key">充电费用</span>
+                <button type="button" class="ord-expand-btn" id="toggle-fee-detail" aria-expanded="false" aria-controls="fee-detail-box">
+                  <span>¥40.20</span>
+                  <img class="ord-expand-arrow" src="./assets/order/10ef5bf9d709f938.svg" width="6" height="12" alt="" aria-hidden="true">
+                </button>
+              </div>
+              <div class="ord-fee-breakdown" id="fee-detail-box" hidden>
+                <div class="ord-fee-subrow"><span>电费（示意拆分）</span><span>¥26.80</span></div>
+                <div class="ord-fee-subrow"><span>服务费（示意拆分）</span><span>¥13.40</span></div>
+              </div>
+              <div class="ord-row">
+                <span class="ord-row-key">尊享会员优惠</span>
+                <span class="ord-row-val ord-row-val--discount">-¥10.00</span>
+              </div>
+              <div class="ord-row">
+                <span class="ord-row-key">优惠券</span>
+                <span class="ord-row-val ord-row-val--discount">-¥0.00</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="ord-total-row">
+                <span class="ord-total-key">实付</span>
+                <span class="ord-total-val">¥30.20</span>
+              </div>
+              <a class="ord-refund-strip" href="./refund-detail.html?reason=diff" style="text-decoration:none;">
+                <span class="ord-refund-left">
+                  <img src="./assets/order/c2f78c4eb8e697b8.svg" width="18" height="18" alt="" aria-hidden="true">
+                  <span>预付¥100.00，剩余¥69.80已退款</span>
+                </span>
+                <img src="./assets/station/182b4b68de7d8201.svg" width="6" height="12" alt="" aria-hidden="true">
+              </a>
+            </div>
+          </section>
+
+          <!-- Order info card -->
+          <section class="ord-card ord-card--tight" aria-labelledby="done-ord-title">
+            <h2 class="ord-card-title" id="done-ord-title">订单信息</h2>
+            <div class="ord-rows">
+              <div class="ord-row">
+                <span class="ord-row-key">订单编号</span>
+                <span class="ord-row-val">
+                  <span>ORDER0101</span>
+                  <span class="ord-vsep" aria-hidden="true"></span>
+                  <button type="button" class="ord-copy-btn" data-copy="ORDER0101">复制</button>
+                </span>
+              </div>
+              <div class="ord-row">
+                <span class="ord-row-key">支付时间</span>
+                <span class="ord-row-val">2026.03.09 21:29:32</span>
+              </div>
+              <div class="ord-row">
+                <span class="ord-row-key">充电站</span>
+                <a class="ord-link-row" href="./station-detail.html">
+                  <span>沿湖大道充电站</span>
+                  <img src="./assets/station/182b4b68de7d8201.svg" width="6" height="12" alt="" aria-hidden="true">
+                </a>
+              </div>
+              <div class="ord-row">
+                <span class="ord-row-key">充电终端</span>
+                <a class="ord-link-row" href="./station-detail.html#section-terminals">
+                  <span>101号直流</span>
+                  <img src="./assets/station/182b4b68de7d8201.svg" width="6" height="12" alt="" aria-hidden="true">
+                </a>
+              </div>
+              <div class="ord-row">
+                <span class="ord-row-key">开票单位</span>
+                <span class="ord-row-val">北京觉观科技有限公司</span>
+              </div>
+              <div class="ord-row">
+                <span class="ord-row-key">开票及客服电话</span>
+                <a class="ord-phone-link" href="tel:400300001">
+                  <span>400-300-001</span>
+                  <img src="./assets/order/91fa70cddead6bb6.svg" width="16" height="16" alt="" aria-hidden="true">
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="ord-home-indicator ord-home-indicator--transparent" aria-hidden="true">
+          <span class="ord-home-pill"></span>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <div class="app-toast" id="app-toast" role="status" aria-live="polite"></div>
+
+  <script src="./flow-nav.js"></script>
+  <script>
+    (function () {
+      const toast = document.getElementById('app-toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2000);
+      }
+
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.copy;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).catch(() => {});
+          }
+          showToast(`已复制订单编号：${val}`);
+        });
+      });
+
+      // Expand/collapse fee breakdown
+      const toggleBtn = document.getElementById('toggle-fee-detail');
+      const detailBox = document.getElementById('fee-detail-box');
+      toggleBtn.addEventListener('click', () => {
+        const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+        toggleBtn.setAttribute('aria-expanded', String(!expanded));
+        detailBox.hidden = expanded;
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>订单详情 · 充电中（Figma 复刻预览）</title>
+  <meta name="description" content="金科-特来电项目植入 App 端「订单详情-充电中」Figma 设计稿前端复刻预览。">
+  <meta name="theme-color" content="#e6f2ff">
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./preview.css">
+  <link rel="stylesheet" href="./order.css">
+</head>
+<body>
+  <header class="preview-toolbar" aria-label="单页预览导航">
+    <div class="preview-toolbar-left">
+      <a class="preview-back" href="./index.html#order-charging">← 返回演示台</a>
+      <span class="preview-badge">主流程 5/7 · 充电中</span>
+    </div>
+    <div class="preview-toolbar-right">
+      <div class="preview-step-links">
+        <a class="preview-step-link" href="./order-starting.html">← 启动中</a>
+        <a class="preview-step-link" href="./order-settling.html">结束 → 账单生成中</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="preview-stage">
+    <div class="phone-frame" role="region" aria-label="充电中订单详情预览">
+      <article class="ord-screen">
+        <div class="ord-top-bg" aria-hidden="true">
+          <img src="./assets/station/c0d72ea379194346.svg" width="375" height="586" alt="">
+        </div>
+
+        <header class="ord-header">
+          <div class="ord-statusbar" aria-hidden="true">
+            <p class="ord-status-time">9:41</p>
+            <img class="ord-status-cellular" src="./assets/station/3e53a42667b03793.svg" width="17" height="11" alt="">
+            <img class="ord-status-wifi" src="./assets/station/142384550c89e2f1.svg" width="16" height="11" alt="">
+            <div class="ord-status-battery">
+              <div class="ord-battery-border"></div>
+              <img class="ord-battery-cap" src="./assets/station/df91f70f7db22ffd.svg" width="2" height="4" alt="">
+              <div class="ord-battery-fill"></div>
+            </div>
+          </div>
+          <div class="ord-navbar">
+            <a class="ord-nav-back" href="./station-list.html" data-flow-back aria-label="返回上一页">
+              <img src="./assets/list/0efe84779726375d.svg" width="24" height="24" alt="">
+            </a>
+          </div>
+        </header>
+
+        <div class="ord-stack ord-stack--has-bar">
+          <!-- Hero status -->
+          <div class="ord-hero-status">
+            <img class="ord-status-badge" src="./assets/order/f7a2e717c8340470.svg" width="48" height="48" alt="充电中图标">
+            <h1 class="ord-status-title">充电中</h1>
+          </div>
+
+          <!-- Charging info card -->
+          <section class="ord-card" aria-labelledby="chg-info-title">
+            <h2 class="ord-card-title" id="chg-info-title">充电信息</h2>
+            <div class="ord-timeline">
+              <div class="ord-tl-col ord-tl-col--start">
+                <span class="ord-tl-pill ord-tl-pill--blue">开始</span>
+                <div>
+                  <p class="ord-tl-date">08月23日</p>
+                  <p class="ord-tl-time">10:00:00</p>
+                </div>
+              </div>
+
+              <div class="ord-tl-mid">
+                <span class="ord-tl-label">充电中</span>
+                <div class="ord-tl-line-row" aria-hidden="true">
+                  <span class="ord-tl-dot ord-tl-dot--blue"></span>
+                  <img class="ord-tl-dash" src="./assets/order/feef270b8a92efe9.svg" alt="">
+                  <span class="ord-tl-dot ord-tl-dot--grey"></span>
+                </div>
+                <span class="ord-tl-duration">00时32分</span>
+              </div>
+
+              <div class="ord-tl-col ord-tl-col--end">
+                <span class="ord-tl-pill ord-tl-pill--grey">结束</span>
+                <div>
+                  <p class="ord-tl-date ord-tl-date--muted">-</p>
+                  <p class="ord-tl-time ord-tl-time--muted">-</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="ord-row">
+              <span class="ord-row-key">充电度数</span>
+              <span class="ord-row-val ord-row-val--num">28.10<span class="ord-row-val--unit">度</span></span>
+            </div>
+          </section>
+
+          <!-- Fee info card -->
+          <section class="ord-card ord-card--tight" aria-labelledby="fee-info-title">
+            <div class="ord-card-head">
+              <h2 class="ord-card-title" id="fee-info-title">费用信息</h2>
+              <span class="ord-tag-blue">预付费</span>
+            </div>
+            <div class="ord-rows">
+              <div class="ord-row">
+                <span class="ord-row-key">预付费</span>
+                <span class="ord-row-val ord-row-val--num">¥100.00</span>
+              </div>
+              <div class="ord-row">
+                <span class="ord-row-key">预估电费</span>
+                <span class="ord-row-val ord-row-val--num">¥36.80</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Order info card -->
+          <section class="ord-card ord-card--tight" aria-labelledby="ord-info-title">
+            <h2 class="ord-card-title" id="ord-info-title">订单信息</h2>
+            <div class="ord-rows">
+              <div class="ord-row">
+                <span class="ord-row-key">订单编号</span>
+                <span class="ord-row-val">
+                  <span>ORDER0101</span>
+                  <span class="ord-vsep" aria-hidden="true"></span>
+                  <button type="button" class="ord-copy-btn" data-copy="ORDER0101">复制</button>
+                </span>
+              </div>
+              <div class="ord-row">
+                <span class="ord-row-key">支付时间</span>
+                <span class="ord-row-val">2026.03.09 21:29:32</span>
+              </div>
+              <div class="ord-row">
+                <span class="ord-row-key">充电站</span>
+                <a class="ord-link-row" href="./station-detail.html">
+                  <span>沿湖大道充电站</span>
+                  <img src="./assets/station/182b4b68de7d8201.svg" width="6" height="12" alt="" aria-hidden="true">
+                </a>
+              </div>
+              <div class="ord-row">
+                <span class="ord-row-key">充电终端</span>
+                <a class="ord-link-row" href="./station-detail.html#section-terminals">
+                  <span>101号直流</span>
+                  <img src="./assets/station/182b4b68de7d8201.svg" width="6" height="12" alt="" aria-hidden="true">
+                </a>
+              </div>
+              <div class="ord-row">
+                <span class="ord-row-key">开票单位</span>
+                <span class="ord-row-val">北京觉观科技有限公司</span>
+              </div>
+              <div class="ord-row">
+                <span class="ord-row-key">开票及客服电话</span>
+                <a class="ord-phone-link" href="tel:400300001">
+                  <span>400-300-001</span>
+                  <img src="./assets/order/91fa70cddead6bb6.svg" width="16" height="16" alt="" aria-hidden="true">
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <footer class="ord-bottom-bar">
+          <div class="ord-bottom-inner">
+            <button type="button" class="ord-stop-btn" id="open-stop-modal">结束充电</button>
+          </div>
+          <div class="ord-home-indicator" aria-hidden="true">
+            <span class="ord-home-pill"></span>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <!-- Stop charging secondary confirmation sheet -->
+  <div class="app-modal-backdrop" id="stop-modal" role="dialog" aria-modal="true" aria-labelledby="stop-modal-title" hidden>
+    <div class="app-sheet">
+      <div class="app-sheet-header">
+        <h2 class="app-sheet-title" id="stop-modal-title">确认结束充电？</h2>
+        <button type="button" class="app-sheet-close" id="close-stop-modal" aria-label="关闭弹窗">×</button>
+      </div>
+      <div class="app-sheet-body">
+        <p style="margin:0;">当前已充电 <strong>28.10 度</strong>（预估 ¥36.80）。结束充电后将等待供应方回传最终账单，再完成优惠计算与预付款差额退款。</p>
+        <div class="ord-sheet-actions">
+          <button type="button" class="ord-btn-secondary" id="cancel-stop">继续充电</button>
+          <a class="ord-btn-primary" href="./order-settling.html">确认结束</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-toast" id="app-toast" role="status" aria-live="polite"></div>
+
+  <script src="./flow-nav.js"></script>
+  <script>
+    (function () {
+      const toast = document.getElementById('app-toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2000);
+      }
+
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.copy;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).catch(() => {});
+          }
+          showToast(`已复制订单编号：${val}`);
+        });
+      });
+
+      const modal = document.getElementById('stop-modal');
+      const openBtn = document.getElementById('open-stop-modal');
+      const closeBtn = document.getElementById('close-stop-modal');
+      const cancelBtn = document.getElementById('cancel-stop');
+
+      function openModal() {
+        modal.hidden = false;
+        requestAnimationFrame(() => modal.classList.add('is-open'));
+        cancelBtn.focus();
+      }
+      function closeModal() {
+        modal.classList.remove('is-open');
+        setTimeout(() => { modal.hidden = true; openBtn.focus(); }, 220);
+      }
+
+      openBtn.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+      cancelBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+    })();
+  </script>
+</body>
+</html>

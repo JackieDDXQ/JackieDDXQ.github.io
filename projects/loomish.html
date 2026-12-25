@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Loomish 织愿 · 共享心愿单小程序 · Jackie Hou</title>
+  <meta name="description" content="Loomish 织愿共享心愿单微信小程序：奶油粉紫手账视觉、3 层物理拖拽叠卡、按分类独立分享链接、好友认领防重与防剧透遮罩。">
+  <meta name="theme-color" content="#edf0f4">
+  <meta property="og:title" content="Loomish 织愿 · 共享心愿单小程序 · Jackie Hou">
+  <meta property="og:description" content="把「想要什么」变成好友可以认领、也不会剧透惊喜的共享心愿单微信小程序。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles/collection.css">
+  <link rel="stylesheet" href="../assets/styles/mini-tools.css?v=20261218-1">
+  <script src="../assets/scripts/collection.js" defer></script>
+  <script src="../assets/scripts/cases/mini-tool-page.js?v=20261218-1" defer></script>
+</head>
+<body class="collection-home tool-case-page tool-case-loomish">
+<a class="skip-link" href="#main-content">跳转到主要内容</a>
+<header class="collection-header">
+  <a class="collection-brand" href="../index.html" aria-label="Jackie Hou 首页"><b>J<i>·</i>H</b><span>Jackie Hou / 工作与思考</span></a>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="collection-navigation">菜单 ＋</button>
+  <nav class="collection-nav" id="collection-navigation" aria-label="主导航">
+    <a href="../index.html">首页</a>
+    <a href="../projects.html" aria-current="page">项目</a>
+    <a href="../about.html">关于</a>
+    <a class="contact-link" href="../contact.html">联系我 ↗</a>
+  </nav>
+</header>
+
+<main id="main-content" class="tool-case-main">
+  <div class="tool-breadcrumb">
+    <a href="../projects.html">← 返回项目索引</a>
+    <span>MINI TOOL / 02 · LOOMISH 织愿</span>
+    <a href="myfitness.html">上一个小工具：MyFitness →</a>
+  </div>
+
+  <section class="tool-hero" aria-labelledby="tool-title">
+    <div>
+      <p class="eyebrow">INDEPENDENT MINI TOOL / 02</p>
+      <h1 id="tool-title">Loomish 织愿<br>把「想要什么」变成好友可以认领、也能保住惊喜的共享心愿单</h1>
+      <p class="tool-hero-lead">平时朋友或伴侣互送礼物常遇到两个尴尬：收礼的人直接甩购物链接太生硬，送礼的人又怕买重或猜不准喜好。Loomish 织愿就是为了解决这件事做的微信小程序——把心愿做成有手账温度的翻页卡片，让主人按分类发给不同朋友，好友在线认领防撞单，同时还能留住拆礼物的惊喜感。</p>
+    </div>
+    <aside class="tool-status-card" aria-label="项目状态摘要">
+      <div class="tool-status-row" style="margin-bottom:0">
+        <span class="tool-platform">微信小程序</span>
+        <span class="tool-status"><i class="tool-status-dot" aria-hidden="true"></i>体验版已上线</span>
+      </div>
+      <dl>
+        <div><dt>当前版本</dt><dd>微信小程序体验版</dd></div>
+        <div><dt>核心场景</dt><dd>心愿整理 · 分类共享 · 认领防重</dd></div>
+        <div><dt>担任角色</dt><dd>独立产品定义、交互设计与落地</dd></div>
+        <div><dt>页面结构</dt><dd>心愿首页 / 分类文件夹 / 共享礼单 / 个人空间</dd></div>
+      </dl>
+      <p class="tool-status-note">围绕熟人送礼与日常心愿整理持续打磨的体验版项目，目前已完整跑通从免登录体验、分类分享到好友认领防重的闭环。</p>
+    </aside>
+  </section>
+
+  <section aria-labelledby="screens-title">
+    <div class="tool-section-bar">
+      <div>
+        <h2 id="screens-title">核心界面一览 <small>4 SCREENS</small></h2>
+        <p class="tool-section-note">围绕心愿浏览、分类整理、好友共享认领与实现纪念构建的四屏核心体验</p>
+      </div>
+      <div class="screen-tabs" data-screen-tabs role="group" aria-label="高亮查看界面" hidden>
+        <button type="button" data-screen-target="screen-deck" aria-pressed="true">01 心愿叠卡</button>
+        <button type="button" data-screen-target="screen-categories" aria-pressed="false">02 分类文件夹</button>
+        <button type="button" data-screen-target="screen-share" aria-pressed="false">03 共享与认领</button>
+        <button type="button" data-screen-target="screen-detail" aria-pressed="false">04 心愿编辑与实现</button>
+      </div>
+    </div>
+
+    <div class="phone-gallery">
+      <article class="phone-stage-item" data-screen-id="screen-deck">
+        <div class="phone-frame lm-frame" aria-label="心愿首页与三层叠卡界面示意">
+          <div class="phone-notch"><span>我的心愿单</span><span class="phone-capsule">••• · ◎</span></div>
+          <div class="phone-screen-body">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="font-size:12px">Loomish · 织愿</strong>
+              <div style="display:flex;gap:4px"><span class="lm-pill">清单</span><span class="lm-pill">共享</span></div>
+            </div>
+            <div class="lm-bento-3">
+              <div><small>待认领</small><strong>04</strong></div>
+              <div><small>已认领</small><strong>02</strong></div>
+              <div><small>已实现</small><strong>01</strong></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:9px;color:#7b728c">
+              <span>心愿卡片</span>
+              <span class="lm-pill" style="background:#fff4e8;color:#b2622b">已遮罩剧透</span>
+            </div>
+            <div class="lm-deck-stage">
+              <div class="lm-deck-back"></div>
+              <div class="lm-deck-front">
+                <div class="lm-deck-media">
+                  <div class="lm-pill-row">
+                    <span class="lm-pill lm-pill-pink">最想要</span>
+                    <span class="lm-pill">数码</span>
+                    <span class="lm-pill">¥499</span>
+                  </div>
+                  <div class="lm-pill-row">
+                    <span class="lm-pill lm-pill-mint">● 已被神秘认领</span>
+                  </div>
+                </div>
+                <div class="lm-deck-body">
+                  <strong>机械键盘</strong>
+                  <p>87 键，茶轴，白灰配色，敲字手感超舒服</p>
+                  <div class="lm-deck-foot">
+                    <span>1 / 7 · 左右滑动</span>
+                    <span class="lm-peach-btn">查看详情</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-caption">
+          <h3>01 / 心愿首页与 3 层叠卡</h3>
+          <p>上方用 Bento 卡片汇总待认领/已认领/已实现数量并支持一键筛选；下方 3 层跟手拖拽叠卡聚焦单件礼物，并可随时切换手账平铺视图。</p>
+        </div>
+      </article>
+
+      <article class="phone-stage-item" data-screen-id="screen-categories">
+        <div class="phone-frame lm-frame" aria-label="分类文件夹与皮肤定制界面示意">
+          <div class="phone-notch"><span>分类整理</span><span class="phone-capsule">••• · ◎</span></div>
+          <div class="phone-screen-body">
+            <div class="lm-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px">
+                <strong style="font-size:12px">新建分类与卡面皮肤</strong>
+                <span class="lm-peach-btn">＋ 新建</span>
+              </div>
+              <div class="lm-swatches" style="display:flex;gap:6px;align-items:center">
+                <span style="width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#ffe39b,#f59f67)"></span>
+                <span style="width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#dad4ff,#8f9efa)"></span>
+                <span style="width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#ffd8e6,#f288ad)"></span>
+                <span style="width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#c9f7e5,#63caaa)"></span>
+                <span style="width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#cdeaff,#72b3f9)"></span>
+              </div>
+            </div>
+            <div class="lm-cat-card" style="border-radius:14px;padding:11px;background:linear-gradient(135deg,#e2f2ff 0%,#eef5ff 100%);border:1px solid #d7e6f8">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div><strong style="font-size:13px">数码</strong><span style="font-size:9px;color:#5a6c82;display:block">3 个心愿 · 晴空冰蓝</span></div>
+                <span class="lm-pill">查看心愿 →</span>
+              </div>
+            </div>
+            <div class="lm-cat-card" style="border-radius:14px;padding:11px;background:linear-gradient(135deg,#ffebd6 0%,#fff5ea 100%);border:1px solid #f7dfc7">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div><strong style="font-size:13px">生活</strong><span style="font-size:9px;color:#7d6048;display:block">2 个心愿 · 蜜桃星愿</span></div>
+                <span class="lm-pill">查看心愿 →</span>
+              </div>
+            </div>
+            <div class="lm-cat-card" style="border-radius:14px;padding:11px;background:linear-gradient(135deg,#dff8ee 0%,#eefcf6 100%);border:1px solid #ccebdc">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div><strong style="font-size:13px">书籍</strong><span style="font-size:9px;color:#4a7363;display:block">2 个心愿 · 海盐薄荷</span></div>
+                <span class="lm-pill">查看心愿 →</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="phone-caption">
+          <h3>02 / 分类文件夹与 7 套皮肤</h3>
+          <p>把不同场景的礼物收进文件夹卡片，支持调整排序与自选 7 套渐变卡面皮肤，也能进入「全部心愿」按价格或实现进度查看。</p>
+        </div>
+      </article>
+
+      <article class="phone-stage-item" data-screen-id="screen-share">
+        <div class="phone-frame lm-frame" aria-label="共享礼单与好友认领防重界面示意">
+          <div class="phone-notch"><span>好友心愿</span><span class="phone-capsule">••• · ◎</span></div>
+          <div class="phone-screen-body">
+            <div class="lm-share-hero">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                <span class="lm-pill">LOOMISH · 织愿</span>
+                <span class="lm-pill lm-pill-mint">已认领 42%</span>
+              </div>
+              <strong style="display:block;font-size:14px">我的生日愿望清单</strong>
+              <span style="font-size:9.5px;color:#7b728c">只读礼单 · 好友认领防重</span>
+            </div>
+            <div class="lm-card">
+              <div class="lm-pill-row" style="margin-bottom:6px"><span class="lm-pill lm-pill-pink">最想要</span><span class="lm-pill lm-pill-mint">好朋友阿明 已认领</span></div>
+              <strong style="font-size:12px">机械键盘</strong>
+              <div style="font-size:9.5px;color:#7b728c;margin-top:4px">品牌官方店 · 87键茶轴款</div>
+            </div>
+            <div class="lm-card">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div>
+                  <strong style="font-size:12px;display:block">手冲咖啡壶套装</strong>
+                  <span style="font-size:9.5px;color:#7b728c">生活 · ¥328 · 待认领</span>
+                </div>
+                <span class="lm-peach-btn">我来送</span>
+              </div>
+            </div>
+            <div class="lm-card" style="background:#f9f6fc;font-size:9.5px;color:#625679">
+              主人可按全部分类创建多条独立链接，随时预览好友视角或一键停止共享。
+            </div>
+          </div>
+        </div>
+        <div class="phone-caption">
+          <h3>03 / 按分类共享与认领防重</h3>
+          <p>支持为不同朋友生成相互独立的只读礼单链接；好友点进链接直接认领，避免撞单，主人侧随时可停用历史链接。</p>
+        </div>
+      </article>
+
+      <article class="phone-stage-item" data-screen-id="screen-detail">
+        <div class="phone-frame lm-frame" aria-label="心愿编辑与实现状态界面示意">
+          <div class="phone-notch"><span>心愿详情</span><span class="phone-capsule">••• · ◎</span></div>
+          <div class="phone-screen-body">
+            <div class="lm-list-hero">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div><strong>✨ 这个心愿已实现</strong><small>实现日期：2026-12-14</small></div>
+                <span class="lm-pill lm-pill-mint">已纪念</span>
+              </div>
+            </div>
+            <div class="lm-card">
+              <div style="font-size:9px;color:#8b8399;margin-bottom:6px">想要程度刻度</div>
+              <div class="lm-tabs"><span class="is-on">3 · 最想要</span><span>2 · 蛮喜欢</span><span>1 · 随缘攒</span></div>
+            </div>
+            <div class="lm-card">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
+                <strong style="font-size:12px">《设计中的设计》</strong>
+                <span style="font-size:11px;font-weight:700;color:#362f42">¥ 68</span>
+              </div>
+              <p style="margin:0;font-size:9.5px;color:#7b728c;line-height:1.5">想重温原研哉的设计哲学，精装版更好看</p>
+              <div class="lm-pill-row" style="margin-top:8px"><span class="lm-pill">书籍</span><span class="lm-pill">支持复制商品链接</span></div>
+            </div>
+            <div class="lm-card" style="display:flex;justify-content:space-between;align-items:center">
+              <span style="font-size:10px;color:#4d455c">防剧透遮罩（隐藏认领人）</span>
+              <span class="lm-pill lm-pill-pink">已开启</span>
+            </div>
+          </div>
+        </div>
+        <div class="phone-caption">
+          <h3>04 / 心愿编辑与实现纪念</h3>
+          <p>记录想要程度、参考价格、购买链接与心动备注；愿望实现后「标记已实现」并保留日期，也可在个人空间统一配置隐私偏好。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="decision-section" aria-labelledby="decisions-title">
+    <div class="tool-section-bar">
+      <div>
+        <h2 id="decisions-title">缘起、目的与关键产品判断 <small>PRODUCT THINKING</small></h2>
+        <p class="tool-section-note">从熟人送礼怕买重、直接要礼物太生硬的日常烦恼出发，围绕仪式感、隐私分寸与协作边界作出取舍</p>
+      </div>
+    </div>
+    <div class="decision-grid">
+      <article class="decision-card">
+        <div class="decision-kicker"><span>01 / ORIGIN &amp; ONBOARDING</span><span>降低第一步门槛</span></div>
+        <h3>先让用户点开就能翻卡片，不让登录墙挡住灵光一闪</h3>
+        <p>记心愿往往是一瞬间的念头，如果刚打开就强制注册并面对空白表单，大多数人会直接退出。因此登录页在提供微信一键登录与邮箱验证码的同时，专门放了「暂不登录，先体验 Loomish 织愿」入口，先让用户感受到体验再决定是否同步云端。</p>
+        <div class="decision-delta">目的：用「先体验、后绑定」承接灵感，再通过账号沉淀好友共享能力</div>
+      </article>
+
+      <article class="decision-card">
+        <div class="decision-kicker"><span>02 / SURPRISE &amp; COLLABORATION</span><span>防撞单与不剧透</span></div>
+        <h3>用「翻页叠卡」做仪式感，用「防剧透遮罩」保住拆礼惊喜</h3>
+        <p>普通待办清单太像工作表格，不够像一份礼物。首页做成 3 层跟手拖拽叠卡（配合手账平铺切换），传递挑礼物的愉悦感；同时为解决“既要好友认领防买重、又不想提前知道是谁送的”矛盾，给主人侧设计了隐藏认领人的防剧透开关。</p>
+        <div class="decision-delta">角色视角：主人可遮罩认领人姓名，好友在只读礼单里认领防撞单</div>
+      </article>
+
+      <article class="decision-card">
+        <div class="decision-kicker"><span>03 / SHARE BOUNDARY</span><span>可控的分享范围</span></div>
+        <h3>按分类拆出多份独立共享链接，发给不同圈子不尴尬</h3>
+        <p>给家人、同事、伴侣或朋友看的心愿往往不一样，把所有心愿打包成一条链接反而不敢转发。因此支持按「全部心愿」或「单个分类」生成多份互不干扰的分享链接，并随时预览好友视角或手动停用历史分享。</p>
+        <div class="decision-delta">分享控制：一份心愿库，按关系远近灵活切分不同的只读礼单</div>
+      </article>
+
+      <article class="decision-card">
+        <div class="decision-kicker"><span>04 / BROWSING &amp; MEMORY</span><span>整理与实现闭环</span></div>
+        <h3>既方便送礼人按心意筛选，也留住自己实现后的纪念时刻</h3>
+        <p>挑选礼物时，送礼人关心参考预算、购买备注和想要程度（随缘攒 / 蛮喜欢 / 最想要）；愿望收到或自己买到后，主人点击「标记已实现」会记入实现日期，配合 7 套可自定义渐变文件夹皮肤让整理本身更有温度。</p>
+        <div class="decision-delta">双端体验：主人打理心愿与纪念时刻，好友省心认领并一键复制商品链接</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="tool-notes" aria-labelledby="notes-title">
+    <h2 id="notes-title">场景细节与体验补充</h2>
+    <p>围绕真实送礼分享与日常管理场景，补齐几项容易被忽略的细节处理。</p>
+    <details>
+      <summary>好友浏览与未登录看图的权限分寸</summary>
+      <p>好友收到微信分享卡片后无需先填表注册即可直接浏览清单文字、参考预算和认领状态；对于包含自定义图片的心愿单，未登录访客浏览时提供轻量的「登录看图」提示，在打开速度与图片隐私之间取得平衡。</p>
+    </details>
+    <details>
+      <summary>从叠卡浏览到全清单、分类管理的多路径检索</summary>
+      <p>首页的 3 层叠卡适合心情浏览与惊喜感，当心愿数量变多时，用户可切换到「全部心愿」按实现进度筛选，或从「分类整理」直接按自定义文件夹查看，并支持在详情与平铺卡片中一键复制商品链接。</p>
+    </details>
+    <details>
+      <summary>体验模式与云端账号的平滑衔接</summary>
+      <p>在免登录体验模式下，首页顶部与个人空间保留轻盈的示例提醒条，明确告知当前改动仅在本地预览；需要保存个人心愿或发给好友认领时，可随时点击「去登录」切入云端同步空间。</p>
+    </details>
+  </section>
+
+  <nav class="tool-bottom-nav" aria-label="继续浏览">
+    <a href="myfitness.html">← 上一个小工具：MyFitness</a>
+    <a href="../projects.html">返回项目索引 ↑</a>
+    <a href="../index.html#collections">回到首页项目区 ↗</a>
+  </nav>
+</main>
+
+<footer class="collection-footer">
+  <span>© 2026 Jackie Hou</span>
+  <span>独立小工具 · Loomish 织愿</span>
+  <a href="#main-content">回到顶部 ↑</a>
+</footer>
+</body>
+</html>

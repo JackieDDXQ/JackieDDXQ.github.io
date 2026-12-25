@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>充电订单列表 · 和包出行（原型预览）</title>
+  <meta name="description" content="金科-特来电项目植入 App 端「充电订单列表」交互原型（基于已复刻设计规范及 Figma 1:18981 缓存字段结构构建）。">
+  <meta name="theme-color" content="#e6f2ff">
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./preview.css">
+  <link rel="stylesheet" href="./order.css">
+</head>
+<body>
+  <header class="preview-toolbar" aria-label="单页预览导航">
+    <div class="preview-toolbar-left">
+      <a class="preview-back" href="./index.html#order-list">← 返回演示台</a>
+      <span class="preview-badge">配套页 · 充电订单列表</span>
+    </div>
+    <div class="preview-toolbar-right">
+      <div class="preview-step-links">
+        <a class="preview-step-link" href="./station-list.html">← 找站首页</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="preview-stage">
+    <div class="phone-frame" role="region" aria-label="充电订单列表预览">
+      <article class="ol-screen">
+        <div class="ord-top-bg" aria-hidden="true">
+          <img src="./assets/station/c0d72ea379194346.svg" width="375" height="586" alt="">
+        </div>
+
+        <header class="ord-header">
+          <div class="ord-statusbar" aria-hidden="true">
+            <p class="ord-status-time">9:41</p>
+            <img class="ord-status-cellular" src="./assets/station/3e53a42667b03793.svg" width="17" height="11" alt="">
+            <img class="ord-status-wifi" src="./assets/station/142384550c89e2f1.svg" width="16" height="11" alt="">
+            <div class="ord-status-battery">
+              <div class="ord-battery-border"></div>
+              <img class="ord-battery-cap" src="./assets/station/df91f70f7db22ffd.svg" width="2" height="4" alt="">
+              <div class="ord-battery-fill"></div>
+            </div>
+          </div>
+          <div class="ord-navbar">
+            <a class="ord-nav-back" href="./station-list.html" data-flow-back aria-label="返回上一页">
+              <img src="./assets/list/0efe84779726375d.svg" width="24" height="24" alt="">
+            </a>
+            <h1 class="ol-navbar-title">和包出行</h1>
+          </div>
+        </header>
+
+        <!-- Category tabs from 1:18981 metadata -->
+        <div class="ol-cat-strip" role="group" aria-label="订单服务分类">
+          <button type="button" class="ol-cat-chip" aria-pressed="false" data-cat="公交地铁">公交地铁</button>
+          <button type="button" class="ol-cat-chip" aria-pressed="false" data-cat="加油">加油</button>
+          <button type="button" class="ol-cat-chip" aria-pressed="true" data-cat="充电">充电</button>
+          <button type="button" class="ol-cat-chip" aria-pressed="false" data-cat="洗车">洗车</button>
+          <button type="button" class="ol-cat-chip" aria-pressed="false" data-cat="ETC">ETC</button>
+          <button type="button" class="ol-cat-chip" aria-pressed="false" data-cat="代驾">代驾</button>
+        </div>
+
+        <section class="ol-list-stack" aria-label="充电订单记录">
+          <!-- Gold member strip -->
+          <a class="ol-vip-strip" href="./membership-center.html">
+            <span class="ol-vip-left">
+              <img src="./assets/list/a1e0b3a50df24acb.svg" width="18" height="16" alt="" aria-hidden="true">
+              <span>会员充电最高享 <strong>91</strong> 折</span>
+            </span>
+            <span class="ol-vip-right">
+              <span>去开通</span>
+              <img src="./assets/list/933559989076b50b.svg" width="16" height="16" alt="" aria-hidden="true">
+            </span>
+          </a>
+
+          <p class="ol-section-label">进行中 / 待处理</p>
+
+          <a class="ol-card" href="./order-charging.html">
+            <div class="ol-card-top">
+              <span class="ol-card-kind"><span class="ol-card-dot"></span>充电订单 · 预付费</span>
+              <span class="ol-state-text">充电中</span>
+            </div>
+            <div class="ol-card-mid">
+              <div>
+                <h2 class="ol-card-station">沿湖大道充电站</h2>
+                <p class="ol-card-meta">101号直流 · 已充电量 28.10 度</p>
+              </div>
+              <div class="ol-card-price">
+                <strong>¥36.80</strong>
+                <span>预估费用</span>
+              </div>
+            </div>
+            <div class="ol-card-foot">
+              <span>充电时长 00时32分</span>
+              <span class="ol-card-action">查看进度 ›</span>
+            </div>
+          </a>
+
+          <a class="ol-card" href="./order-confirming.html">
+            <div class="ol-card-top">
+              <span class="ol-card-kind"><span class="ol-card-dot ol-card-dot--warn"></span>充电订单 · 预付费</span>
+              <span class="ol-state-text ol-state-text--warn">启动结果确认中</span>
+            </div>
+            <div class="ol-card-mid">
+              <div>
+                <h2 class="ol-card-station">沿湖大道充电站</h2>
+                <p class="ol-card-meta">101号直流 · 正在核验原启动流水</p>
+              </div>
+              <div class="ol-card-price">
+                <strong>¥100.00</strong>
+                <span>已支付</span>
+              </div>
+            </div>
+            <div class="ol-card-foot">
+              <span>2026.03.09 21:29:32</span>
+              <span class="ol-card-action">查询结果 ›</span>
+            </div>
+          </a>
+
+          <a class="ol-card" href="./overtime-fee.html">
+            <div class="ol-card-top">
+              <span class="ol-card-kind"><span class="ol-card-dot ol-card-dot--warn"></span>超时占位费 · 独立单据</span>
+              <span class="ol-state-text ol-state-text--warn">待付款</span>
+            </div>
+            <div class="ol-card-mid">
+              <div>
+                <h2 class="ol-card-station">沿湖大道充电站</h2>
+                <p class="ol-card-meta">关联 ORDER0101 · 计费 20 分钟</p>
+              </div>
+              <div class="ol-card-price">
+                <strong>¥4.00</strong>
+                <span>应付金额</span>
+              </div>
+            </div>
+            <div class="ol-card-foot">
+              <span>已减免 ¥2.00</span>
+              <span class="ol-card-action">去支付 ›</span>
+            </div>
+          </a>
+
+          <p class="ol-section-label">历史记录</p>
+
+          <a class="ol-card" href="./order-settling.html">
+            <div class="ol-card-top">
+              <span class="ol-card-kind"><span class="ol-card-dot"></span>充电订单 · 预付费</span>
+              <span class="ol-state-text">账单生成中</span>
+            </div>
+            <div class="ol-card-mid">
+              <div>
+                <h2 class="ol-card-station">沿湖大道充电站</h2>
+                <p class="ol-card-meta">101号直流 · 等待最终账单回传</p>
+              </div>
+              <div class="ol-card-price">
+                <strong>¥36.80</strong>
+                <span>预估费用</span>
+              </div>
+            </div>
+            <div class="ol-card-foot">
+              <span>2026.03.09 21:29:32</span>
+              <span class="ol-card-action">查看进度 ›</span>
+            </div>
+          </a>
+
+          <a class="ol-card" href="./order-completed.html">
+            <div class="ol-card-top">
+              <span class="ol-card-kind"><span class="ol-card-dot"></span>充电订单 · 预付费</span>
+              <span class="ol-state-text ol-state-text--done">已完成</span>
+            </div>
+            <div class="ol-card-mid">
+              <div>
+                <h2 class="ol-card-station">沿湖大道充电站</h2>
+                <p class="ol-card-meta">101号直流 · 28.10 度 · 已退 ¥69.80</p>
+              </div>
+              <div class="ol-card-price">
+                <strong>¥30.20</strong>
+                <span>实付金额</span>
+              </div>
+            </div>
+            <div class="ol-card-foot">
+              <span>2026.03.09 21:29:32</span>
+              <span class="ol-card-action">查看账单 ›</span>
+            </div>
+          </a>
+
+          <a class="ol-card" href="./order-failed.html">
+            <div class="ol-card-top">
+              <span class="ol-card-kind"><span class="ol-card-dot ol-card-dot--warn"></span>充电订单 · 预付费</span>
+              <span class="ol-state-text ol-state-text--warn">启动失败</span>
+            </div>
+            <div class="ol-card-mid">
+              <div>
+                <h2 class="ol-card-station">沿湖大道充电站</h2>
+                <p class="ol-card-meta">101号直流 · 枪口通讯异常</p>
+              </div>
+              <div class="ol-card-price">
+                <strong>¥100.00</strong>
+                <span>已支付</span>
+              </div>
+            </div>
+            <div class="ol-card-foot">
+              <span>2026.03.09 21:29:32</span>
+              <span class="ol-card-action">重试或取消 ›</span>
+            </div>
+          </a>
+        </section>
+
+        <div class="ord-home-indicator ord-home-indicator--transparent" aria-hidden="true">
+          <span class="ord-home-pill"></span>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <div class="app-toast" id="app-toast" role="status" aria-live="polite"></div>
+
+  <script src="./flow-nav.js"></script>
+  <script>
+    (function () {
+      const toast = document.getElementById('app-toast');
+      let t = null;
+      document.querySelectorAll('.ol-cat-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const cat = chip.dataset.cat;
+          if (cat !== '充电') {
+            toast.textContent = `当前仅演示「充电」订单状态，${cat}分类未复刻`;
+            toast.classList.add('is-visible');
+            clearTimeout(t);
+            t = setTimeout(() => toast.classList.remove('is-visible'), 2000);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

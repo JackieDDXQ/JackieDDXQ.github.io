@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>车生活 · 找站首页（Figma 复刻预览）</title>
+  <meta name="description" content="金科-特来电项目植入 App 端「电站列表-(非会员)有会员条」Figma 设计稿前端复刻预览。">
+  <meta name="theme-color" content="#e6f2ff">
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./preview.css">
+  <link rel="stylesheet" href="./station-list.css">
+</head>
+<body>
+  <header class="preview-toolbar" aria-label="单页预览导航">
+    <div class="preview-toolbar-left">
+      <a class="preview-back" href="./index.html#station-list">← 返回演示台</a>
+      <span class="preview-badge">主流程 1/7 · 找站首页</span>
+    </div>
+    <div class="preview-toolbar-right">
+      <div class="preview-step-links">
+        <a class="preview-step-link" href="./station-detail.html">电站详情 →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="preview-stage">
+    <div class="phone-frame" role="region" aria-label="车生活找站首页预览">
+      <article class="sl-screen">
+        <!-- Ambient top blue wash -->
+        <div class="sl-top-bg" aria-hidden="true">
+          <img src="./assets/list/f9e2082c2589ffa0.svg" width="375" height="586" alt="">
+        </div>
+
+        <!-- Status bar + Nav + Service tabs -->
+        <header class="sl-header">
+          <div class="sl-statusbar" aria-hidden="true">
+            <p class="sl-status-time">9:41</p>
+            <img class="sl-status-cellular" src="./assets/list/0ef0aeaff7cb48cf.svg" width="17" height="11" alt="">
+            <img class="sl-status-wifi" src="./assets/list/a015a9150bab9bd3.svg" width="16" height="11" alt="">
+            <img class="sl-status-battery" src="./assets/list/a275e398d0bc5f56.svg" width="25" height="12" alt="">
+          </div>
+          <div class="sl-navbar">
+            <a class="sl-nav-back" href="./index.html#station-list" target="_top" data-home-back aria-label="返回上一级">
+              <img src="./assets/list/0efe84779726375d.svg" width="24" height="24" alt="">
+            </a>
+            <h1 class="sl-nav-title">车生活</h1>
+          </div>
+          <div class="sl-service-tabs" role="tablist" aria-label="车生活服务分类">
+            <button type="button" class="sl-service-tab" role="tab" aria-selected="true" data-service="充电">
+              充电
+              <img class="sl-service-tab-arc" src="./assets/list/451a4a79f2fba5f5.svg" width="16" height="7" alt="" aria-hidden="true">
+            </button>
+            <button type="button" class="sl-service-tab" role="tab" aria-selected="false" data-service="加油">
+              加油
+              <img class="sl-service-tab-arc" src="./assets/list/451a4a79f2fba5f5.svg" width="16" height="7" alt="" aria-hidden="true">
+            </button>
+            <button type="button" class="sl-service-tab" role="tab" aria-selected="false" data-service="洗车">
+              洗车
+              <img class="sl-service-tab-arc" src="./assets/list/451a4a79f2fba5f5.svg" width="16" height="7" alt="" aria-hidden="true">
+            </button>
+          </div>
+        </header>
+
+        <!-- Map Area -->
+        <section class="sl-map-area" aria-label="附近充电站地图">
+          <div class="sl-map-img-wrap" aria-hidden="true">
+            <img src="./assets/list/4bd3d6158b22a45a.png" alt="">
+          </div>
+
+          <!-- Search + Filter pills -->
+          <div class="sl-map-controls">
+            <label class="sl-search-bar">
+              <img src="./assets/list/cc682094fd7f28a9.svg" width="16" height="16" alt="" aria-hidden="true">
+              <span class="sr-only">搜索电站名称或地址</span>
+              <input class="sl-search-input" id="station-search" type="search" placeholder="搜索电站名称或地址">
+            </label>
+            <div class="sl-filter-row" role="group" aria-label="电站筛选">
+              <button type="button" class="sl-filter-pill" data-toast="预览模式：距离/区域筛选（当前 5km 内）">
+                <span>距离/区域</span>
+                <img src="./assets/list/030e3d21681b99c6.svg" width="8" height="8" alt="" aria-hidden="true">
+              </button>
+              <button type="button" class="sl-filter-pill" data-toast="预览模式：已按综合排序展示">
+                <span>综合排序</span>
+                <img src="./assets/list/030e3d21681b99c6.svg" width="8" height="8" alt="" aria-hidden="true">
+              </button>
+              <button type="button" class="sl-filter-pill" id="filter-open-only" aria-pressed="false">
+                <span>站点筛选</span>
+                <img src="./assets/list/030e3d21681b99c6.svg" width="8" height="8" alt="" aria-hidden="true">
+              </button>
+            </div>
+          </div>
+
+          <!-- Map Price Pins -->
+          <button type="button" class="sl-pin" style="left:235px;top:104px;" aria-label="站点价格 0.7400 元">
+            <img class="sl-pin-bg" src="./assets/list/a03f3fe033ecc633.svg" width="111" height="51" alt="">
+            <span class="sl-pin-inner">
+              <img src="./assets/list/ee99251b191b3437.svg" width="20" height="20" alt="">
+              <span class="sl-pin-price">0.7400</span><span class="sl-pin-unit">元</span>
+            </span>
+          </button>
+          <button type="button" class="sl-pin" style="left:29px;top:114px;" aria-label="站点价格 0.7400 元">
+            <img class="sl-pin-bg" src="./assets/list/a03f3fe033ecc633.svg" width="111" height="51" alt="">
+            <span class="sl-pin-inner">
+              <img src="./assets/list/ee99251b191b3437.svg" width="20" height="20" alt="">
+              <span class="sl-pin-price">0.7400</span><span class="sl-pin-unit">元</span>
+            </span>
+          </button>
+          <button type="button" class="sl-pin is-active" style="left:157px;top:148px;" aria-label="当前选中站点 0.7400 元">
+            <img class="sl-pin-bg sl-pin-bg--active" src="./assets/list/594bc47cab3784f9.svg" width="113" height="53" alt="">
+            <span class="sl-pin-inner">
+              <img src="./assets/list/5ccdc6b96753cb4a.svg" width="20" height="20" alt="">
+              <span class="sl-pin-price">0.7400</span><span class="sl-pin-unit">元</span>
+            </span>
+          </button>
+          <button type="button" class="sl-pin" style="left:45px;top:199px;" aria-label="站点价格 0.7400 元">
+            <img class="sl-pin-bg" src="./assets/list/a03f3fe033ecc633.svg" width="111" height="51" alt="">
+            <span class="sl-pin-inner">
+              <img src="./assets/list/ee99251b191b3437.svg" width="20" height="20" alt="">
+              <span class="sl-pin-price">0.7400</span><span class="sl-pin-unit">元</span>
+            </span>
+          </button>
+          <button type="button" class="sl-pin" style="left:214px;top:187px;" aria-label="站点价格 0.7400 元">
+            <img class="sl-pin-bg" src="./assets/list/a03f3fe033ecc633.svg" width="111" height="51" alt="">
+            <span class="sl-pin-inner">
+              <img src="./assets/list/ee99251b191b3437.svg" width="20" height="20" alt="">
+              <span class="sl-pin-price">0.7400</span><span class="sl-pin-unit">元</span>
+            </span>
+          </button>
+
+          <!-- Map right utility buttons -->
+          <div class="sl-map-tools">
+            <button type="button" class="sl-map-tool-btn" aria-label="定位当前位置" data-toast="已定位至示例位置：武汉市洪山区">
+              <img src="./assets/list/26d013f5be9e9f16.svg" width="24" height="24" alt="">
+            </button>
+            <button type="button" class="sl-map-tool-btn" aria-label="切换大地图模式" data-toast="预览模式：可切换大地图视图">
+              <img src="./assets/list/f417674ff079682d.svg" width="16" height="16" alt="">
+              <span>大地图</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Bottom Sheet Station List -->
+        <section class="sl-sheet" aria-label="附近充电站列表">
+          <div class="sl-sheet-handle" aria-hidden="true"></div>
+          <div class="sl-sheet-stack">
+            <!-- Member Promo Banner -->
+            <a class="sl-vip-strip" href="./membership-center.html">
+              <span class="sl-vip-strip-left">
+                <img class="sl-vip-strip-icon" src="./assets/list/a1e0b3a50df24acb.svg" width="20" height="18" alt="" aria-hidden="true">
+                <span class="sl-vip-strip-text">会员充电最高享<strong>91</strong>折</span>
+              </span>
+              <span class="sl-vip-strip-right">
+                <span>去开通</span>
+                <img src="./assets/list/933559989076b50b.svg" width="18" height="18" alt="" aria-hidden="true">
+              </span>
+            </a>
+
+            <!-- Station Card 1 (Selected) -->
+            <a class="sl-station-card is-selected" href="./station-detail.html" data-status="open" data-name="沿湖大道充电站 武汉市洪山区洪山街道武汉理工大学南湖新校区">
+              <div class="sl-station-top">
+                <div class="sl-thumb">
+                  <img src="./assets/station/bc7fd4653b268c2e.png" alt="沿湖大道充电站实景缩略图">
+                </div>
+                <div class="sl-station-body">
+                  <h2 class="sl-station-name">沿湖大道充电站</h2>
+                  <div class="sl-station-tags">
+                    <span>正常营业</span>
+                    <span class="sl-vsep" aria-hidden="true"></span>
+                    <span>公共</span>
+                  </div>
+                  <div class="sl-address-row">
+                    <p class="sl-address">武汉市洪山区洪山街道武汉理工大学南湖新校区</p>
+                    <span class="sl-dist-chip">3.2km <img src="./assets/list/4001e06fd3455737.svg" width="12" height="12" alt="" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="sl-station-foot">
+                <div class="sl-price-wrap">
+                  <span class="sl-price-num">0.7400</span>
+                  <span class="sl-price-unit">元/度</span>
+                </div>
+                <div class="sl-gun-badges">
+                  <span class="sl-gun-stat"><img src="./assets/list/489b9c248629eb44.svg" width="16" height="16" alt="快充">闲<strong>8</strong><span class="sl-total">/12</span></span>
+                  <span class="sl-gun-stat"><img src="./assets/list/acdb6bedb2871faa.svg" width="16" height="16" alt="慢充">闲<strong>16</strong><span class="sl-total">/24</span></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Station Card 2 -->
+            <a class="sl-station-card" href="./station-detail.html" data-status="open" data-name="沿湖大道充电站 武汉市洪山区洪山街道武汉理工大学南湖新校区">
+              <div class="sl-station-top">
+                <div class="sl-thumb">
+                  <img src="./assets/station/bc7fd4653b268c2e.png" alt="沿湖大道充电站实景缩略图">
+                </div>
+                <div class="sl-station-body">
+                  <h2 class="sl-station-name">沿湖大道充电站</h2>
+                  <div class="sl-station-tags">
+                    <span>正常营业</span>
+                    <span class="sl-vsep" aria-hidden="true"></span>
+                    <span>公共</span>
+                  </div>
+                  <div class="sl-address-row">
+                    <p class="sl-address">武汉市洪山区洪山街道武汉理工大学南湖新校区</p>
+                    <span class="sl-dist-chip">3.2km <img src="./assets/list/4001e06fd3455737.svg" width="12" height="12" alt="" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="sl-station-foot">
+                <div class="sl-price-wrap">
+                  <span class="sl-price-num">0.7400</span>
+                  <span class="sl-price-unit">元/度</span>
+                </div>
+                <div class="sl-gun-badges">
+                  <span class="sl-gun-stat"><img src="./assets/list/489b9c248629eb44.svg" width="16" height="16" alt="快充">闲<strong>8</strong><span class="sl-total">/12</span></span>
+                  <span class="sl-gun-stat"><img src="./assets/list/acdb6bedb2871faa.svg" width="16" height="16" alt="慢充">闲<strong>16</strong><span class="sl-total">/24</span></span>
+                </div>
+              </div>
+            </a>
+
+            <!-- Station Card 3 (Maintenance) -->
+            <a class="sl-station-card" href="#maintenance" data-status="maintenance" data-name="沿湖大道充电站 维护中" data-toast="该电站正在维护中，暂不支持扫码启充">
+              <div class="sl-station-top">
+                <div class="sl-thumb">
+                  <img src="./assets/station/bc7fd4653b268c2e.png" alt="沿湖大道充电站维护状态缩略图">
+                </div>
+                <div class="sl-station-body">
+                  <h2 class="sl-station-name">沿湖大道充电站</h2>
+                  <div class="sl-station-tags">
+                    <span class="sl-status-warn">维护中</span>
+                    <span class="sl-vsep" aria-hidden="true"></span>
+                    <span>公共</span>
+                  </div>
+                  <div class="sl-address-row">
+                    <p class="sl-address">武汉市洪山区洪山街道武汉理工大学南湖新校区</p>
+                    <span class="sl-dist-chip">3.2km <img src="./assets/list/4001e06fd3455737.svg" width="12" height="12" alt="" aria-hidden="true"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="sl-station-foot">
+                <span class="sl-price-empty">暂无当前价格</span>
+                <div class="sl-gun-badges">
+                  <span class="sl-gun-stat"><img src="./assets/list/08f2ae6daac09740.svg" width="16" height="16" alt="快充维护">闲<strong>0</strong><span class="sl-total">/12</span></span>
+                  <span class="sl-gun-stat"><img src="./assets/list/8147388bb7ba6e01.svg" width="16" height="16" alt="慢充维护">闲<strong>0</strong><span class="sl-total">/24</span></span>
+                </div>
+              </div>
+            </a>
+
+            <p class="sl-empty-state" id="sl-empty" hidden>未找到匹配的充电站，试试清空关键词或关闭筛选。</p>
+          </div>
+        </section>
+
+        <!-- Floating Scan + Records Buttons -->
+        <div class="sl-fab-stack" aria-label="快捷入口">
+          <a class="sl-fab sl-fab--scan" href="./scan-charge.html">
+            <img src="./assets/list/30f7aa85a75af0cb.svg" width="21" height="21" alt="" aria-hidden="true">
+            <span style="margin-top:3px;">扫码充电</span>
+          </a>
+          <a class="sl-fab sl-fab--records" href="./order-list.html">
+            <img src="./assets/list/822ef9c17704480a.svg" width="28" height="28" alt="" aria-hidden="true">
+            <span>充电记录</span>
+          </a>
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <nav class="sl-tabbar" aria-label="App 主导航">
+          <div class="sl-tabbar-bg-wrap">
+            <img class="sl-tabbar-subtract" src="./assets/list/a877f90c54aae4e3.svg" width="403" height="77" alt="" aria-hidden="true">
+            <div class="sl-tab-items">
+              <button type="button" class="sl-tab-item" data-toast="预览模式：公共出行频道">
+                <span class="sl-tab-icon-wrap">
+                  <img src="./assets/list/01f78c08b30c9e86.svg" width="25" height="23" alt="" style="transform:rotate(-30deg);">
+                </span>
+                <span>公共出行</span>
+              </button>
+              <button type="button" class="sl-tab-item" data-toast="预览模式：共享出行频道">
+                <span class="sl-tab-icon-wrap">
+                  <img src="./assets/list/6021bf362f8c587c.svg" width="24" height="24" alt="">
+                </span>
+                <span>共享出行</span>
+              </button>
+              <span class="sl-tab-item--spacer" aria-hidden="true"></span>
+              <button type="button" class="sl-tab-item is-active" aria-current="page">
+                <span class="sl-tab-icon-wrap">
+                  <img src="./assets/list/d3e2a59291bfa943.svg" width="24" height="24" alt="">
+                </span>
+                <span>车生活</span>
+              </button>
+              <button type="button" class="sl-tab-item" data-toast="预览模式：我的页面">
+                <span class="sl-tab-icon-wrap">
+                  <img src="./assets/list/ced274fb0f5d8b0d.svg" width="17" height="20" alt="">
+                </span>
+                <span>我的</span>
+              </button>
+            </div>
+            <button type="button" class="sl-lingxi" aria-label="AI 灵犀助手" data-toast="预览模式：唤醒 AI 灵犀助手">
+              <span class="sl-lingxi-mask">
+                <img src="./assets/list/e1f6b60502ff507b.png" alt="">
+              </span>
+            </button>
+          </div>
+          <div class="sl-home-indicator" aria-hidden="true">
+            <span class="sl-home-pill"></span>
+          </div>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <div class="app-toast" id="app-toast" role="status" aria-live="polite"></div>
+
+  <script src="./flow-nav.js"></script>
+  <script>
+    (function () {
+      const toast = document.getElementById('app-toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2200);
+      }
+
+      document.addEventListener('click', (e) => {
+        const el = e.target.closest('[data-toast]');
+        if (el) {
+          if (el.getAttribute('href') === '#maintenance') e.preventDefault();
+          showToast(el.getAttribute('data-toast'));
+        }
+      });
+
+      // Service tabs
+      document.querySelectorAll('.sl-service-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const svc = tab.dataset.service;
+          if (svc !== '充电') {
+            showToast(`当前仅复刻「充电」场景，${svc}模块待补`);
+            return;
+          }
+          document.querySelectorAll('.sl-service-tab').forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+        });
+      });
+
+      // Map pins highlight
+      const pins = Array.from(document.querySelectorAll('.sl-pin'));
+      pins.forEach((pin) => {
+        pin.addEventListener('click', () => {
+          pins.forEach((p) => p.classList.remove('is-active'));
+          pin.classList.add('is-active');
+          showToast('已定位地图选中站点：沿湖大道充电站（0.7400 元/度）');
+        });
+      });
+
+      // Search & open-only filter
+      const searchInput = document.getElementById('station-search');
+      const openOnlyBtn = document.getElementById('filter-open-only');
+      const cards = Array.from(document.querySelectorAll('.sl-station-card'));
+      const emptyEl = document.getElementById('sl-empty');
+      let openOnly = false;
+
+      function applyFilter() {
+        const q = searchInput.value.trim().toLowerCase();
+        let visible = 0;
+        cards.forEach((card) => {
+          const matchQ = !q || card.dataset.name.toLowerCase().includes(q);
+          const matchS = !openOnly || card.dataset.status === 'open';
+          const show = matchQ && matchS;
+          card.hidden = !show;
+          if (show) visible++;
+        });
+        emptyEl.hidden = visible > 0;
+      }
+
+      searchInput.addEventListener('input', applyFilter);
+      openOnlyBtn.addEventListener('click', () => {
+        openOnly = !openOnly;
+        openOnlyBtn.setAttribute('aria-pressed', String(openOnly));
+        applyFilter();
+        showToast(openOnly ? '已筛选：仅看正常营业站点' : '已显示全部站点');
+      });
+    })();
+  </script>
+</body>
+</html>

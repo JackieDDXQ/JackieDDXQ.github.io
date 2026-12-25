@@ -5,7 +5,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const canMove = () => !reduced.matches && !document.documentElement.classList.contains('home-motion-off');
   const active = new Map();
-  const selector = '.featured-folder, .project-folder, .question-card, .home-chapter .chapter-intro, .home-ai .chapter-intro, .path-stops > li, .method-readings > a, .ai-notes > article, .quiet-note';
+  const selector = '.featured-folder, .project-folder, .tool-folder, .question-card, .home-chapter .chapter-intro, .home-ai .chapter-intro, .path-stops > li, .method-readings > a, .ai-notes > article, .quiet-note';
   const targets = [...shell.querySelectorAll(selector)].filter(target => !target.closest('.home-ai'));
   const cancelAll = () => {
     [...active.values()].forEach(animation => animation.cancel());
@@ -29,7 +29,14 @@
       animation.onfinish = animation.oncancel = () => active.delete(entry.target);
     });
   }, {threshold: .08, rootMargin: '0px 0px -24px 0px'});
-  targets.forEach(target => observer.observe(target));
+  const startObserving = () => {
+    targets.forEach(target => observer.observe(target));
+  };
+  if (document.documentElement.classList.contains('is-prelude-active')) {
+    window.addEventListener('portfolio:prelude-unfold', startObserving, {once: true});
+  } else {
+    startObserving();
+  }
   document.addEventListener('portfolio:motionchange', event => {
     if (!event.detail.enabled) cancelAll();
   });

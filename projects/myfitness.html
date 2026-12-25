@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MyFitness · 训练与饮食记录小程序 · Jackie Hou</title>
+  <meta name="description" content="MyFitness 训练健康记录微信小程序：从 5 Tab 精简为 4 Tab，打通训练打卡、运动消耗、饮食热量与体测联动，并完成整套 UI/UX 重构。">
+  <meta name="theme-color" content="#edf0f4">
+  <meta property="og:title" content="MyFitness · 训练与饮食记录小程序 · Jackie Hou">
+  <meta property="og:description" content="为日常力量训练与饮食管理制作的微信小程序，目前体验版已上线。">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles/collection.css">
+  <link rel="stylesheet" href="../assets/styles/mini-tools.css?v=20261218-1">
+  <script src="../assets/scripts/collection.js" defer></script>
+  <script src="../assets/scripts/cases/mini-tool-page.js?v=20261218-1" defer></script>
+</head>
+<body class="collection-home tool-case-page">
+<a class="skip-link" href="#main-content">跳转到主要内容</a>
+<header class="collection-header">
+  <a class="collection-brand" href="../index.html" aria-label="Jackie Hou 首页"><b>J<i>·</i>H</b><span>Jackie Hou / 工作与思考</span></a>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="collection-navigation">菜单 ＋</button>
+  <nav class="collection-nav" id="collection-navigation" aria-label="主导航">
+    <a href="../index.html">首页</a>
+    <a href="../projects.html" aria-current="page">项目</a>
+    <a href="../about.html">关于</a>
+    <a class="contact-link" href="../contact.html">联系我 ↗</a>
+  </nav>
+</header>
+
+<main id="main-content" class="tool-case-main">
+  <div class="tool-breadcrumb">
+    <a href="../projects.html">← 返回项目索引</a>
+    <span>MINI TOOL / 01 · MYFITNESS</span>
+    <a href="loomish.html">下一个小工具：Loomish 织愿 →</a>
+  </div>
+
+  <section class="tool-hero" aria-labelledby="tool-title">
+    <div>
+      <p class="eyebrow">INDEPENDENT MINI TOOL / 01</p>
+      <h1 id="tool-title">MyFitness<br>从自己健身房记录太麻烦出发，做一个低阻力的训练饮食工具</h1>
+      <p class="tool-hero-lead">平时做力量训练同时还要管饮食、看体测，市面上的工具不是社区太重、广告太多，就是把训练、饮食、体测拆得太碎。于是做了一个完全贴合自己习惯的微信小程序——目的很简单：打开就能快速记下今天练了什么、对照吃了多少，并让身体数据直接反哺饮食目标。</p>
+    </div>
+    <aside class="tool-status-card" aria-label="项目状态摘要">
+      <div class="tool-status-row" style="margin-bottom:0">
+        <span class="tool-platform">微信小程序</span>
+        <span class="tool-status"><i class="tool-status-dot" aria-hidden="true"></i>体验版已上线</span>
+      </div>
+      <dl>
+        <div><dt>当前版本</dt><dd>微信小程序体验版</dd></div>
+        <div><dt>核心场景</dt><dd>力量训练记录 · 热量平衡 · 体测追踪</dd></div>
+        <div><dt>担任角色</dt><dd>独立产品定义、交互重构与实现</dd></div>
+        <div><dt>结构收拢</dt><dd>训练 / 饮食 / 体测 / 我的（4 模块）</dd></div>
+      </dl>
+      <p class="tool-status-note">围绕个人高频记录习惯持续迭代，目前已完整跑通从训练打卡、饮食估算到体测联动的日常闭环。</p>
+    </aside>
+  </section>
+
+  <section aria-labelledby="screens-title">
+    <div class="tool-section-bar">
+      <div>
+        <h2 id="screens-title">核心界面一览 <small>4 SCREENS</small></h2>
+        <p class="tool-section-note">围绕日常训练、热量记录、体测联动与单次复训梳理的四屏核心界面</p>
+      </div>
+      <div class="screen-tabs" data-screen-tabs role="group" aria-label="高亮查看界面" hidden>
+        <button type="button" data-screen-target="screen-train" aria-pressed="true">01 训练看板</button>
+        <button type="button" data-screen-target="screen-diet" aria-pressed="false">02 饮食收支</button>
+        <button type="button" data-screen-target="screen-body" aria-pressed="false">03 体测联动</button>
+        <button type="button" data-screen-target="screen-detail" aria-pressed="false">04 详情复训</button>
+      </div>
+    </div>
+
+    <div class="phone-gallery">
+      <article class="phone-stage-item" data-screen-id="screen-train">
+        <div class="phone-frame" aria-label="训练首页界面示意">
+          <div class="phone-notch"><span>训练</span><span class="phone-capsule">••• · ◎</span></div>
+          <div class="phone-screen-body">
+            <div class="mf-seg"><span class="is-on">训练记录</span><span>动作进度</span></div>
+            <div class="mf-hero-card">
+              <div class="mf-hero-head"><span>12 月 16 日 周三</span><span class="mf-pill-btn">＋ 记运动</span></div>
+              <div class="mf-hero-big">3 <small>/ 4 次 · 本周训练</small></div>
+              <div class="mf-progress-bar"><i></i></div>
+              <div class="mini-week-dots">
+                <span class="is-on">一</span><span>二</span><span class="is-on">三</span><span>四</span><span class="is-on">五</span><span>六</span><span>日</span>
+              </div>
+              <div class="mf-bento-3">
+                <div><small>今日训练</small><strong>已打卡</strong></div>
+                <div><small>本周次数</small><strong>3 次</strong></div>
+                <div><small>今日消耗</small><strong>310 kcal</strong></div>
+              </div>
+            </div>
+            <div class="mf-card">
+              <div class="mf-card-head"><strong>第 28 次</strong><span class="mf-badge-green">最新</span></div>
+              <div style="font-size:10px;color:#6b7280">今天 19:30–20:30 · 5 个动作</div>
+              <div class="mf-tag-row"><span>背部 · 核心</span><span>强度 0.75</span></div>
+            </div>
+          </div>
+          <div class="phone-tabbar"><span class="is-active">训练</span><span>饮食</span><span>体测</span><span>我的</span></div>
+        </div>
+        <div class="phone-caption">
+          <h3>01 / 训练首页与动作进度</h3>
+          <p>顶部用分段胶囊把「训练记录」和「动作进度」收拢在一起；深墨绿 Hero 卡直接露出本周频率、7 日圆点打卡和今日运动消耗。</p>
+        </div>
+      </article>
+
+      <article class="phone-stage-item" data-screen-id="screen-diet">
+        <div class="phone-frame" aria-label="饮食与热量收支界面示意">
+          <div class="phone-notch"><span>饮食</span><span class="phone-capsule">••• · ◎</span></div>
+          <div class="phone-screen-body">
+            <div class="mf-card" style="padding:8px 12px;display:flex;justify-content:space-between;align-items:center;border-radius:99px">
+              <span style="font-weight:600">2026-12-16</span>
+              <span class="mf-badge-green">切换日期 ▾</span>
+            </div>
+            <div class="mf-card">
+              <div class="mf-diet-hero">
+                <div class="mf-ring"><span>74%</span></div>
+                <div style="flex:1;min-width:0">
+                  <div class="mf-card-head" style="margin-bottom:3px"><span style="font-size:10px;color:#6b7280">今日摄入 / 目标</span><span class="mf-badge-green">调整目标</span></div>
+                  <div style="font-size:18px;font-weight:700;line-height:1.1">1,640 <small style="font-size:10px;color:#8a94a6;font-weight:400">/ 2,200 kcal</small></div>
+                  <div style="margin-top:6px"><span class="mf-badge-green">净盈余</span></div>
+                </div>
+              </div>
+              <div class="mf-split-2">
+                <div class="mf-box-intake"><small>饮食摄入</small><strong>1,640 kcal</strong></div>
+                <div class="mf-box-burn"><small>运动消耗 · 去记录 ›</small><strong>310 kcal</strong></div>
+              </div>
+            </div>
+            <div class="mf-card">
+              <div class="mf-card-head"><strong>营养素分布</strong><span style="font-size:9px;color:#8a94a6">蛋白 / 碳水 / 脂肪</span></div>
+              <div class="mf-macro"><div class="mf-macro-head"><span>蛋白质</span><span>124g · 34%</span></div><div class="mf-macro-track"><i style="width:34%;background:#10b981"></i></div></div>
+              <div class="mf-macro"><div class="mf-macro-head"><span>碳水化合物</span><span>165g · 45%</span></div><div class="mf-macro-track"><i style="width:45%;background:#f59e0b"></i></div></div>
+              <div class="mf-macro"><div class="mf-macro-head"><span>脂肪</span><span>48g · 21%</span></div><div class="mf-macro-track"><i style="width:21%;background:#6366f1"></i></div></div>
+            </div>
+          </div>
+          <div class="phone-tabbar"><span>训练</span><span class="is-active">饮食</span><span>体测</span><span>我的</span></div>
+        </div>
+        <div class="phone-caption">
+          <h3>02 / 热量收支与目标联动</h3>
+          <p>移除饮食页里重复的运动录入表单，仅保留可跳转回训练页的消耗摘要；调整目标时自动根据最新体测数据给出推荐热量。</p>
+        </div>
+      </article>
+
+      <article class="phone-stage-item" data-screen-id="screen-body">
+        <div class="phone-frame" aria-label="体测记录界面示意">
+          <div class="phone-notch"><span>体测</span><span class="phone-capsule">••• · ◎</span></div>
+          <div class="phone-screen-body">
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:#4b5563;padding:0 2px"><span>最新体测</span><span>12月14日</span></div>
+            <div class="mf-card">
+              <div class="mf-body-3">
+                <div><small>体重 kg</small><strong>68.4</strong></div>
+                <div><small>体脂率 %</small><strong>16.8</strong></div>
+                <div><small>肌肉量 kg</small><strong>53.2</strong></div>
+              </div>
+              <div class="mf-metric-grid">
+                <div><small>基础代谢</small><strong>1,640 kcal</strong></div>
+                <div><small>BMI（自动算）</small><strong>22.1</strong></div>
+                <div><small>骨骼肌</small><strong>31.5 kg</strong></div>
+                <div><small>内脏脂肪等级</small><strong>7</strong></div>
+              </div>
+            </div>
+            <div class="mf-card">
+              <div class="mf-card-head"><strong>历史记录</strong><span style="font-size:9px;color:#8a94a6">横向 Pill 摘要</span></div>
+              <div style="font-size:10px;color:#6b7280;margin-bottom:4px">12月01日</div>
+              <div class="mf-tag-row"><span>体重 69.1kg</span><span>体脂 17.4%</span><span>肌肉 52.8kg</span></div>
+            </div>
+          </div>
+          <div class="phone-tabbar"><span>训练</span><span>饮食</span><span class="is-active">体测</span><span>我的</span></div>
+        </div>
+        <div class="phone-caption">
+          <h3>03 / 体测指标与跨模块同步</h3>
+          <p>用 3 列主数字 + 2 列指标网格替代扁平表单堆叠；保存体重时自动同步本地基准体重，同时服务于运动消耗估算和热量目标。</p>
+        </div>
+      </article>
+
+      <article class="phone-stage-item" data-screen-id="screen-detail">
+        <div class="phone-frame" aria-label="训练详情与复训界面示意">
+          <div class="phone-notch"><span>训练详情</span><span class="phone-capsule">••• · ◎</span></div>
+          <div class="phone-screen-body">
+            <div class="mf-hero-card">
+              <div class="mf-hero-head">
+                <span class="mf-pill-btn">训练记录</span>
+                <div style="display:flex;gap:5px"><span class="mf-repeat-pill">再来一次</span><span class="mf-pill-btn">编辑</span></div>
+              </div>
+              <div class="mf-hero-big" style="margin-top:10px;font-size:26px">第 28 次</div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.68);margin-top:4px">12月16日 周三 · 19:30–20:30</div>
+              <div class="mf-bento-3" style="grid-template-columns:1fr 1fr">
+                <div><small>动作数</small><strong>5 个</strong></div>
+                <div><small>总容量</small><strong>4,280 kg</strong></div>
+              </div>
+            </div>
+            <div class="mf-card">
+              <div class="mf-card-head"><strong>高位下拉</strong><span class="mf-badge-green">主项</span></div>
+              <div style="font-size:10px;color:#4b5563">55 kg · 4 组 × 10 次</div>
+            </div>
+            <div class="mf-card">
+              <div class="mf-card-head"><strong>坐姿划船</strong><span style="font-size:9px;color:#6b7280">辅项</span></div>
+              <div style="font-size:10px;color:#4b5563">45 kg · 4 组 × 12 次</div>
+            </div>
+          </div>
+          <div class="phone-tabbar"><span class="is-active">训练</span><span>饮食</span><span>体测</span><span>我的</span></div>
+        </div>
+        <div class="phone-caption">
+          <h3>04 / 详情复训与全量编辑</h3>
+          <p>右上角「再来一次」以当天日期自动预填原训练动作、肌群和强度；「编辑」支持增删改动作，并用显式空值标记安全清空字段。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="decision-section" aria-labelledby="decisions-title">
+    <div class="tool-section-bar">
+      <div>
+        <h2 id="decisions-title">缘起、目的与关键产品判断 <small>PRODUCT THINKING</small></h2>
+        <p class="tool-section-note">先想清楚为什么要做、不做什么，再围绕高频训练和饮食场景整理信息边界与交互顺序</p>
+      </div>
+    </div>
+    <div class="decision-grid">
+      <article class="decision-card">
+        <div class="decision-kicker"><span>01 / ORIGIN &amp; GOAL</span><span>为什么做</span></div>
+        <h3>从「记一次练和吃要切几个 App」出发，只保留个人真正用得上的闭环</h3>
+        <p>做这个工具的初衷是给自己减负：不需要社区晒照、课程推荐或陌生人排行榜，只需要在组间休息时快速记下动作和重量，当天顺手看清摄入与消耗是否匹配，再隔周回看体测变化。</p>
+        <div class="decision-delta">目标取舍：聚焦「记得快、看得清」，刻意不引入社交和重度内容功能</div>
+      </article>
+
+      <article class="decision-card">
+        <div class="decision-kicker"><span>02 / STRUCTURE</span><span>收拢入口</span></div>
+        <h3>把「动作进度」并回「训练」，让记录与复盘发生在同一处</h3>
+        <p>早期按数据维度拆了 5 个底部标签页，导致记完训练还得切换入口才看得到动作进步曲线。重新梳理动线后，把「进度」收拢为训练首页顶部的切换开关，记录和看趋势不再割裂。</p>
+        <div class="decision-delta">结构收敛：5 个平铺入口 → 4 个清晰场景（训练 · 饮食 · 体测 · 我的）</div>
+      </article>
+
+      <article class="decision-card">
+        <div class="decision-kicker"><span>03 / DATA BOUNDARY</span><span>职责归位</span></div>
+        <h3>运动消耗归还训练页，体测数据自动反哺饮食热量目标</h3>
+        <p>之前饮食页也能单独记运动消耗，用户自己都容易分不清有氧该去哪边录。于是把「记运动」统一收归训练页，饮食页专注收支对比；同时让体测保存的体重与基础代谢自动换算出每日推荐热量，省去手动查公式。</p>
+        <div class="decision-delta">数据联动：体测一次录入，同时支撑运动消耗估算与饮食目标设定</div>
+      </article>
+
+      <article class="decision-card">
+        <div class="decision-kicker"><span>04 / SCENARIO FRICTION</span><span>高频减负</span></div>
+        <h3>用「再来一次」和历史带入，压低健身房里的输入成本</h3>
+        <p>力量训练周期往往会重复相似动作组合。在训练详情加入「再来一次」，直接沿用上次动作清单开启当天训练；单条动作也支持从历史记录挑选并一键填入上次重量与组次，尽量少打字。</p>
+        <div class="decision-delta">现场细节：浏览长列表下滑时自动让位底部加号按钮，避免遮挡末条记录</div>
+      </article>
+    </div>
+  </section>
+
+  <section class="tool-notes" aria-labelledby="notes-title">
+    <h2 id="notes-title">使用体验与边界补充</h2>
+    <p>围绕日常实际使用中的异常情况与扩展方式，补齐几项容易被忽略的小设计。</p>
+    <details>
+      <summary>无社区、无复杂计划商城：为什么保持功能克制</summary>
+      <p>自用工具最容易在迭代过程中越做越重。因此每次新增卡片或图表前先问一个问题：这件事在训练前后 30 秒内会不会真的用到？不能直接服务于「快速记录」或「当下判断（今天还差多少练/吃）」的功能统一克制不做。</p>
+    </details>
+    <details>
+      <summary>从旧版工具风到清晰阅读层级的视觉改版</summary>
+      <p>初期版本的输入框、按钮和列表边界都比较杂乱，数字缺乏主次。第二轮重构把「本周目标进度」「今日热量缺口/盈余」「最新体重体脂」推到首屏大字区，让状态一眼可读，同时重绘统一的底部导航图标强化模块识别度。</p>
+    </details>
+    <details>
+      <summary>弱网加载、空状态与误操作兜底</summary>
+      <p>健身房地下室信号常常不稳定，页面完整区分了登录校验、加载中、首次空状态引导与报错重试；编辑历史训练动作时支持安全清空旧记录的重量或备注字段，不会因为误留空值导致保存失败。</p>
+    </details>
+  </section>
+
+  <nav class="tool-bottom-nav" aria-label="继续浏览">
+    <a href="company-website.html">← 上一个独立项目：觉观科技官网</a>
+    <a href="../projects.html">返回项目索引 ↑</a>
+    <a href="loomish.html">下一个小工具：Loomish 织愿 →</a>
+  </nav>
+</main>
+
+<footer class="collection-footer">
+  <span>© 2026 Jackie Hou</span>
+  <span>独立小工具 · MyFitness</span>
+  <a href="#main-content">回到顶部 ↑</a>
+</footer>
+</body>
+</html>
