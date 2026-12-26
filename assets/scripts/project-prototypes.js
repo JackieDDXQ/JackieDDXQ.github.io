@@ -53,6 +53,11 @@
     const hash = location.hash;
     if (hash === '#prototypes' || hash === '#prototype-collections') {
       protoViewBtn.click();
+      const target = document.getElementById('collections') || panel;
+      if (target) {
+        const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        requestAnimationFrame(() => target.scrollIntoView({ behavior, block: 'start' }));
+      }
     }
   };
 

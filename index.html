@@ -5,14 +5,14 @@
   <title>Jackie Hou · 工作与思考</title>
   <meta name="description" content="Jackie Hou 的产品工作与思考。从具体项目、业务判断和实践材料，探索复杂系统里的角色、规则与关系。">
   <meta name="theme-color" content="#edf0f4"><meta property="og:title" content="Jackie Hou · 工作与思考"><meta property="og:description" content="从一件具体的事，开始理解一个系统。"><meta property="og:type" content="website">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/styles/collection.css"><link rel="stylesheet" href="assets/styles/home-atlas.css?v=20260915-tablet-row"><script src="assets/scripts/collection.js" defer></script><script src="assets/scripts/home-atlas.js?v=20260915-composition" defer></script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/styles/collection.css?v=20261226-1"><link rel="stylesheet" href="assets/styles/home-atlas.css?v=20260915-tablet-row"><script src="assets/scripts/collection.js" defer></script><script src="assets/scripts/home-atlas.js?v=20260915-composition" defer></script>
   <link rel="stylesheet" href="assets/styles/home-content.css?v=20260918-motion-control">
   <link rel="stylesheet" href="assets/styles/mini-tools.css?v=20261218-1">
   <link rel="stylesheet" href="assets/styles/home-prelude.css?v=20261218-7">
-  <link rel="stylesheet" href="assets/styles/prototype-discovery.css?v=20261224-1">
+  <link rel="stylesheet" href="assets/styles/prototype-discovery.css?v=20261226-1">
   <script>(() => { const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches; let paused = false, seen = false; try { paused = localStorage.getItem('portfolio:hero-motion') === 'off'; seen = sessionStorage.getItem('portfolio:prelude-seen') === '1'; } catch {} const nav = performance.getEntriesByType?.('navigation')?.[0]; const isReload = nav?.type === 'reload'; const force = new URLSearchParams(location.search).get('prelude') === '1'; document.documentElement.classList.add('has-prelude'); if (!reduced && !paused && !location.hash && (force || !seen || isReload)) document.documentElement.classList.add('is-prelude-active'); })();</script>
   <script src="assets/scripts/home-ai-motion.js?v=20260918-motion-control" defer></script>
-  <script src="assets/scripts/home-motion.js?v=20260918-motion-control" defer></script>
+  <script src="assets/scripts/home-motion.js?v=20261226-1" defer></script>
   <script src="assets/scripts/home-prelude.js?v=20261218-1" defer></script>
 </head>
 <body class="collection-home">
@@ -40,7 +40,7 @@
 <header class="collection-header">
   <a class="collection-brand" href="index.html" aria-label="Jackie Hou 首页"><b>J<i>·</i>H</b><span>Jackie Hou / 工作与思考</span></a>
   <button class="menu-button" aria-expanded="false" aria-controls="collection-navigation" type="button">菜单 ＋</button>
-  <nav class="collection-nav" id="collection-navigation" aria-label="主导航"><a href="index.html" aria-current="page">首页</a><a href="projects.html">项目</a><a href="about.html">关于</a><a class="contact-link" href="contact.html">联系我 ↗</a></nav>
+  <nav class="collection-nav" id="collection-navigation" aria-label="主导航"><a href="index.html" aria-current="page">首页</a><a href="projects.html">项目</a><a class="nav-proto-link" href="projects.html#prototypes"><i class="nav-proto-dot" aria-hidden="true"></i>原型</a><a href="about.html">关于</a><a class="contact-link" href="contact.html">联系我 ↗</a></nav>
 </header>
 <main id="main-content" class="home-shell">
   <section class="home-atlas" id="home-atlas" aria-label="Jackie Hou 的工作与思考地图">
@@ -69,13 +69,13 @@
     <div class="atlas-bottom"><p class="atlas-hint" aria-live="polite">每个主题，都通向一份具体的材料。</p><a href="#collections">浏览项目收藏 <span aria-hidden="true">↓</span></a></div>
   </section>
   <section id="collections" class="collection-section" aria-labelledby="collections-title">
-    <div class="section-bar"><h2 id="collections-title">工作与思考 <small>SELECTED COLLECTIONS</small></h2><div class="section-bar-actions"><a class="proto-shelf-link" href="projects.html#prototypes"><i class="proto-dot" aria-hidden="true"></i>可交互原型展柜 <span aria-hidden="true">↗</span></a><div class="view-toggle" data-home-views role="group" aria-label="选择浏览方式" hidden><button type="button" data-home-view="projects" aria-pressed="true" aria-controls="project-collections">按项目浏览</button><button type="button" data-home-view="questions" aria-pressed="false" aria-controls="question-collections">从问题进入</button></div></div></div>
+    <div class="section-bar"><h2 id="collections-title">工作与思考 <small>SELECTED COLLECTIONS</small></h2><div class="section-bar-actions"><a class="proto-shelf-link" href="projects.html#prototypes"><i class="proto-dot" aria-hidden="true"></i>可交互原型展柜 · 13 <span aria-hidden="true">↗</span></a><div class="view-toggle" data-home-views role="group" aria-label="选择浏览方式" hidden><button type="button" data-home-view="projects" aria-pressed="true" aria-controls="project-collections">按项目浏览</button><button type="button" data-home-view="questions" aria-pressed="false" aria-controls="question-collections">从问题进入</button></div></div></div>
     <div id="project-collections" data-home-panel="projects">
       <article class="featured-folder">
-        <div class="featured-copy"><p class="eyebrow">运营商权益全链路管理平台</p><h3>一张权益背后的系统</h3><p>用户领取一份会员权益，背后连接着多种供给、权益配置、套餐与渠道。从一件具体的事，进入整个业务。</p><div class="featured-meta"><span>产品经理</span><span>已接入 28 个二级单位</span><span class="proto-badge"><i class="proto-dot" aria-hidden="true"></i>可体验 · 3 系统 60 页 + 数据看板</span></div><div class="featured-actions"><a class="soft-link" href="projects/rights-management.html">打开项目收藏 <span aria-hidden="true">↗</span></a><a class="proto-direct-link" href="projects/prototypes/rights-management/index.html" target="_blank" rel="noopener">直接体验原型 <span aria-hidden="true">↗</span></a></div></div>
+        <div class="featured-copy"><p class="eyebrow">运营商权益全链路管理平台</p><h3>一张权益背后的系统</h3><p>用户领取一份会员权益，背后连接着多种供给、权益配置、套餐与渠道。从一件具体的事，进入整个业务。</p><div class="featured-meta"><span>产品经理</span><span>已接入 28 个二级单位</span><span class="proto-badge"><i class="proto-dot" aria-hidden="true"></i>可体验 · 3 系统 60 页 + 数据看板</span></div><div class="featured-actions"><a class="proto-direct-link" href="projects/prototypes/rights-management/index.html" target="_blank" rel="noopener"><i class="proto-dot" aria-hidden="true"></i>直接体验原型 <span aria-hidden="true">↗</span></a><a class="soft-link" href="projects/rights-management.html">打开项目收藏 <span aria-hidden="true">↗</span></a></div></div>
         <div class="featured-preview" aria-label="项目内容预览">
           <a class="preview-sheet" href="projects/rights-management.html#project/map"><small>结构 / 关系示意 <span aria-hidden="true">↗</span></small><h4>从供给，<br>到业务表达。</h4><dl><div><dt>来源</dt><dd>官方 / 第三方</dd></div><div><dt>内部对象</dt><dd>标准商品规格</dd></div><div><dt>对外表达</dt><dd>权益 / 套餐</dd></div></dl><span class="sheet-footer">一份资源如何被组织</span></a>
-          <a class="preview-sheet sheet-quote" href="projects/rights-management.html#project/supply"><small>实践 / 供给选择 <span aria-hidden="true">↗</span></small><h4>同一张月卡，<br>不止一种选择。</h4><p>报价之外，<br>还有补货、返点，<br>以及付款条件。</p><span class="sheet-footer">从已确认的工作方式出发</span></a>
+          <a class="preview-sheet preview-shot preview-proto-shot" href="projects/prototypes/rights-management/dashboard/index.html" target="_blank" rel="noopener"><small>实时原型 / 数据运营中心 <span aria-hidden="true">↗</span></small><div class="preview-proto-frame"><div class="preview-proto-bar" aria-hidden="true"><i></i><i></i><i></i><span>dashboard / 4 页签</span></div><img src="assets/images/prototypes/rights-dashboard.jpg" alt="运营商权益跨系统数据运营中心原型预览" width="960" height="600" loading="lazy"><span class="preview-proto-pill"><i class="proto-dot" aria-hidden="true"></i>可交互</span></div><span class="sheet-footer"><span>含脱敏演示数据 · 点击体验</span><span aria-hidden="true">→</span></span></a>
         </div>
       </article>
       <div class="project-grid">
@@ -97,6 +97,95 @@
           <a class="preview-sheet sheet-quote" href="projects/company-website.html"><small>实现路径 / 三个阶段 <span aria-hidden="true">↗</span></small><h4>从业务判断，<br>到独立交付。</h4><p>业务理解 → 表达设计<br>→ 独立完成上线。</p><span class="sheet-footer">从业务判断到可运行产品</span></a>
         </div>
       </article>
+      <section class="proto-showcase-shelf" aria-labelledby="home-proto-title">
+        <div class="proto-showcase-head">
+          <div class="proto-showcase-title">
+            <h3 id="home-proto-title">精选可交互原型 <small>LIVE PROTOTYPES</small></h3>
+            <p>不止看文字拆解，可以直接点开操作真实界面：含脱敏演示数据，免登录浏览</p>
+          </div>
+          <a class="home-proto-all-btn" href="projects.html#prototypes"><i class="proto-dot" aria-hidden="true"></i>浏览全部 13 项原型 <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="home-proto-grid">
+          <article class="proto-card home-proto-card">
+            <a class="proto-card-link" href="projects/prototypes/rights-management/dashboard/index.html" target="_blank" rel="noopener">
+              <div class="proto-thumb proto-thumb--desktop">
+                <img src="assets/images/prototypes/rights-dashboard.jpg" alt="跨系统数据运营中心原型截图" width="960" height="600" loading="lazy">
+                <span class="proto-thumb-tag proto-thumb-tag--mint">数据看板 · 4 页签</span>
+              </div>
+              <div class="proto-card-body">
+                <div class="proto-card-kicker"><span>权益全链路平台</span><span>HTML / SVG</span></div>
+                <h4>跨系统数据运营中心</h4>
+                <p>统一口径核算毛利，支持四级链路排障与异常归因简报。</p>
+              </div>
+              <div class="proto-card-foot">
+                <div class="proto-card-foot-inner">
+                  <span class="proto-card-meta">建议桌面端浏览</span>
+                  <span class="proto-open-btn">直接体验 ↗</span>
+                </div>
+              </div>
+            </a>
+          </article>
+          <article class="proto-card home-proto-card">
+            <a class="proto-card-link" href="projects/prototypes/chuxing-equity/figma-preview/index.html" target="_blank" rel="noopener">
+              <div class="proto-thumb proto-thumb--desktop">
+                <img src="assets/images/prototypes/chuxing-figma.jpg" alt="和包充电 Figma 交互原型工作台截图" width="960" height="600" loading="lazy">
+                <span class="proto-thumb-tag proto-thumb-tag--mint">H5 工作台 · 14 页</span>
+              </div>
+              <div class="proto-card-body">
+                <div class="proto-card-kicker"><span>和包 × 特来电</span><span>Figma 1:1 演示</span></div>
+                <h4>和包充电交互工作台</h4>
+                <p>内置手机模拟器与平铺总览，覆盖 7 步主流程与异常分支。</p>
+              </div>
+              <div class="proto-card-foot">
+                <div class="proto-card-foot-inner">
+                  <span class="proto-card-meta">含交互 / 平铺模式</span>
+                  <span class="proto-open-btn">直接体验 ↗</span>
+                </div>
+              </div>
+            </a>
+          </article>
+          <article class="proto-card home-proto-card">
+            <a class="proto-card-link" href="projects/prototypes/multi-tenant-mall/shopping-mall/mobile/index.html" target="_blank" rel="noopener">
+              <div class="proto-thumb proto-thumb--mobile">
+                <div class="proto-phone-frame">
+                  <img src="assets/images/prototypes/mtm-mobile.jpg" alt="会员订阅商城移动端首页截图" width="540" height="960" loading="lazy">
+                </div>
+                <span class="proto-thumb-tag proto-thumb-tag--mint">移动端 H5 · 11 页</span>
+              </div>
+              <div class="proto-card-body">
+                <div class="proto-card-kicker"><span>多租户会员商城</span><span>用户端移动端</span></div>
+                <h4>会员中心与权益领取</h4>
+                <p>完整演示浏览套餐、查看周期约定与权益详情领取链路。</p>
+              </div>
+              <div class="proto-card-foot">
+                <div class="proto-card-foot-inner">
+                  <span class="proto-card-meta">手机或窄窗更佳</span>
+                  <span class="proto-open-btn">直接体验 ↗</span>
+                </div>
+              </div>
+            </a>
+          </article>
+          <article class="proto-card home-proto-card">
+            <a class="proto-card-link" href="projects/prototypes/physical-mall/emall/index.html" target="_blank" rel="noopener">
+              <div class="proto-thumb proto-thumb--desktop">
+                <img src="assets/images/prototypes/emall-admin.jpg" alt="实物商城管理后台上架管理截图" width="960" height="600" loading="lazy">
+                <span class="proto-thumb-tag">Web 后台 · 7 页</span>
+              </div>
+              <div class="proto-card-body">
+                <div class="proto-card-kicker"><span>实物商城产品</span><span>商品与履约后台</span></div>
+                <h4>商品上架与核销管理</h4>
+                <p>覆盖品牌门店、批量导入、配送与到店自提核销记录管理。</p>
+              </div>
+              <div class="proto-card-foot">
+                <div class="proto-card-foot-inner">
+                  <span class="proto-card-meta">建议桌面端浏览</span>
+                  <span class="proto-open-btn">直接体验 ↗</span>
+                </div>
+              </div>
+            </a>
+          </article>
+        </div>
+      </section>
       <section class="tools-shelf" aria-labelledby="mini-tools-title">
         <div class="tools-shelf-head">
           <h3 id="mini-tools-title">独立小工具 <small>INDEPENDENT MINI TOOLS</small></h3>
